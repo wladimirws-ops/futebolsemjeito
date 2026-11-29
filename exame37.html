@@ -1,150 +1,82 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Exame 37 - Simulado OAB</title>
+<title>GOL DA OAB - Exame 37 - TREINO</title>
 <style>
-*{box-sizing:border-box} body{background:#f1f5f9;font-family:Arial;margin:0;padding:15px}
-.box{max-width:750px;margin:auto;background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 10px #0001}
-.top{display:flex;justify-content:space-between;font-weight:bold;color:#1e3a5f}
-h2{text-align:center;color:#1e3a5f;margin:10px 0 2px}
-.fonte{text-align:center;color:#64748b;font-size:13px;margin:0 0 10px}
-.busca{display:flex;gap:8px;margin:10px 0}
-.busca input{flex:1;padding:12px;border:1px solid #ccc;border-radius:8px}
-.busca button{background:#1e3a5f;color:#fff;border:none;padding:0 18px;border-radius:8px;font-weight:bold;cursor:pointer}
-.bar{height:8px;background:#e2e8f0;border-radius:10px;overflow:hidden;margin:8px 0}
-.bar div{height:100%;background:#22c55e;width:0%}
-.qnum{font-weight:bold;margin:12px 0}
-.pergunta{background:#eef6ff;border-left:5px solid #1e3a5f;padding:16px;border-radius:8px;line-height:1.6}
-.opcao{border:1px solid #ddd;padding:14px;border-radius:10px;margin:10px 0;cursor:pointer;background:#fff}
-.opcao:hover{background:#f8fafc}
-.certa{background:#dcfce7!important;border-color:#22c55e!important}
-.errada{background:#fee2e2!important;border-color:#ef4444!important}
-.nav{display:flex;justify-content:space-between;margin-top:15px}
-.nav button{background:#1e3a5f;color:#fff;border:none;padding:12px 20px;border-radius:8px;cursor:pointer}
-.final{text-align:center;font-size:20px;font-weight:bold;color:#1e3a5f;margin-top:15px}
-.voltar{display:block;text-align:center;margin-top:15px;color:#1e3a5f}
+body{font-family:Arial;max-width:800px;margin:auto;padding:15px;background:#f4f4f4}
+h1{text-align:center}
+#timer{font-size:32px;font-weight:bold;text-align:center;color:#d00;background:#fff;padding:10px;border-radius:10px}
+#tempoQuestao{font-size:20px;font-weight:bold;text-align:center;color:#007bff;background:#e7f0ff;padding:8px;border-radius:10px;margin-top:5px}
+.card{background:#fff;padding:15px;border-radius:10px;margin-top:15px}
+button{width:100%;padding:14px;font-size:18px;margin-top:10px;border:none;border-radius:10px;background:#1e7e34;color:#fff;font-weight:bold}
+label{display:block;padding:10px;margin:5px 0;background:#f9f9f9;border-radius:8px;text-align:justify}
+#feedback{padding:12px;border-radius:10px;margin-top:10px;font-weight:bold;display:none;text-align:center}
+#questao p{text-align:justify;line-height:1.6}
 </style>
 </head>
 <body>
-<div class="box">
-<div class="top"><span>Exame 37 - Simulado OAB</span><span id="acertos">Acertos: 0</span></div>
-<h2>Simulado Estilo FGV - Interpretação</h2>
-<p class="fonte">Fonte: FGV - XXXVII Exame de Ordem Unificado - 2023</p>
-<div class="busca"><input id="irInput" type="number" min="1" max="80" placeholder="Ir para questão (1-80)"><button onclick="irPara()">Ir ➜</button></div>
-<div class="bar"><div id="prog"></div></div>
-<div class="qnum" id="qnum">Questão 1 de 80</div>
-<div class="pergunta" id="pergunta"></div>
-<div id="opcoes"></div>
-<div class="nav"><button onclick="anterior()">⬅ Anterior</button><button onclick="proxima()">Próxima ➜</button></div>
-<div class="final" id="final"></div>
-<a class="voltar" href="index.html">⬅ Voltar para o Menu</a>
-</div>
+<h1>⚽ GOL DA OAB - Exame 37</h1>
+<div id="timer">⏰ 5:00:00</div>
+<div id="tempoQuestao">⏱️ Tempo nesta questão: 00:00</div>
+<p style="text-align:center"><b>MODO TREINO - Mostra certo/errado na hora | 80 questões</b></p>
+<p id="progresso" style="text-align:center;font-weight:bold">Clique em COMEÇAR</p>
+<div style="text-align:center"><input id="pularPara" type="number" min="1" max="80" placeholder="Ir para questão nº" style="padding:10px;width:180px;border-radius:8px;border:1px solid #ccc"><button onclick="irPara()" style="width:auto;padding:10px 20px;background:#007bff">IR ➡️</button></div>
+<div id="tela-inicio" class="card"><p><b>37º Exame OAB - Treino</b><br>Precisa de 40 acertos.</p><button onclick="iniciar()">▶️ COMEÇAR EXAME 37</button></div>
+<div id="tela-questao" class="card" style="display:none"><div id="questao"></div><div id="feedback"></div><button id="btnProxima" onclick="proxima()">PRÓXIMA ➡️</button><button onclick="pular()" style="background:#ff9800">⏭️ PULAR SEM RESPONDER</button><button onclick="finalizar()" style="background:#555">FINALIZAR</button></div>
+<div id="tela-fim" class="card" style="display:none"><h2 id="resultado"></h2><p id="detalhe"></p><button onclick="location.reload()">🔄 REFAZER</button></div>
 <script>
-const Q=[
-["Advogada Maria atua em causa própria e também representa seu cliente em processo. Sobre honorários de sucumbência, é correto:",["Não tem direito por atuar em causa própria","Tem direito a honorários de sucumbência, pois atua como advogada","Só tem se for sócia","Não pode cobrar"],1],
-["João, advogado, foi contratado para atuar em processo, mas renunciou ao mandato sem comunicar o cliente. É correto:",["Pode renunciar sem comunicar","Deve comunicar e continuar por 10 dias, salvo acordo","Não pode renunciar nunca","Renúncia é automática"],1],
-["Sobre o sigilo profissional do advogado, é correto:",["Não existe","É dever, salvo grave ameaça ao direito à vida e à honra ou quando ele próprio for acusado","Pode revelar tudo","Só para processo penal"],1],
-["Sobre a publicidade da advocacia, é correto:",["Pode fazer mercantilização","É permitida, desde que sóbria, sem mercantilização, captação de clientela ou ostentação","Pode prometer resultado","Pode usar foto de cliente sem autorização"],1],
-["Sobre o Exame de Ordem, é correto:",["Não é obrigatório","É obrigatório para inscrição como advogado, salvo hipóteses legais","Só para bacharéis de faculdade pública","Pode ser dispensado por idade"],1],
-["Município X desapropriou imóvel de Paulo para construir escola, sem pagar indenização prévia. É correto:",["É constitucional","É inconstitucional, exige prévia e justa indenização em dinheiro","Pode pagar depois","Pode pagar em títulos sempre"],1],
-["Sobre a Lei de Improbidade, após Lei 14.230/21, é correto:",["Basta culpa","Exige dolo para todas as modalidades","Não exige dolo","Não há sanção"],1],
-["Sobre o poder de polícia, é correto:",["É ilimitado","É limitado pela lei, proporcionalidade e direitos fundamentais","Só para Município","Não pode ser delegado"],1],
-["Sobre a concessão de serviço público, é correto:",["Não há licitação","Exige licitação na modalidade concorrência ou diálogo competitivo","Pode ser sem licitação","Só para União"],1],
-["Sobre o pregão, é correto:",["Só para obras","É para aquisição de bens e serviços comuns","Não existe mais","Só presencial"],1],
-["Sobre o concurso público, é correto:",["Não precisa de edital","Exige edital, com regras claras e isonomia","Pode ser por indicação","Não precisa de prova"],1],
-["Sobre a estabilidade do servidor, é correto:",["Após 1 ano","Após 3 anos de efetivo exercício e aprovação em estágio probatório","Após 5 anos","Não existe"],1],
-["Sobre o mandado de injunção, é correto:",["Cabe quando falta norma que inviabiliza direito constitucional","Cabe contra lei em tese","Não existe","Só para STF"],0],
-["Sobre o habeas data, é correto:",["Cabe para proteger liberdade","Cabe para assegurar conhecimento de informações relativas ao impetrante em bancos de dados públicos","Cabe para anular ato","Não existe"],1],
-["Sobre a ADPF, é correto:",["Cabe contra qualquer ato","Cabe para evitar ou reparar lesão a preceito fundamental resultante de ato do Poder Público","Só para lei federal","Não existe"],1],
-["Sobre a emenda constitucional, é correto:",["Pode abolir direitos fundamentais","Não pode abolir cláusulas pétreas: forma federativa, voto direto, separação dos Poderes, direitos e garantias individuais","Pode ser feita por MP","Não precisa de quórum"],1],
-["Sobre o direito de propriedade, art. 5º XXII CF, é correto:",["É absoluto","Deve atender sua função social","Não pode ser desapropriado","Só para brasileiro"],1],
-["Sobre a liberdade de expressão, é correto:",["É absoluta","É garantida, vedado anonimato, com limites legais","Não existe","Só para jornalista"],1],
-["Sobre a prisão em flagrante, é correto:",["Só juiz pode prender","Qualquer do povo pode prender quem for encontrado em flagrante delito","Só polícia","Não existe"],1],
-["Sobre a casa, art. 5º XI CF, é correto:",["Pode entrar a qualquer hora","É asilo inviolável, ninguém pode penetrar sem consentimento, salvo flagrante, desastre, socorro ou ordem judicial durante o dia","Pode entrar à noite sem ordem","Não tem proteção"],1],
-["Sobre o contrato de doação, é correto:",["É oneroso","É gratuito, por liberalidade","Não pode ser revogado","Não exige aceitação"],1],
-["Sobre a compra e venda, é correto:",["É real","É consensual, bilateral e oneroso","Só verbal","Não gera obrigação"],1],
-["Sobre a locação residencial, o prazo para desocupação após notificação é:",["15 dias","30 dias","90 dias","1 ano"],1],
-["Sobre a usucapião, é correto:",["Só para imóvel rural","É modo de aquisição da propriedade pela posse prolongada","Não existe","Só para bem móvel"],1],
-["Sobre o casamento, é correto:",["Só religioso","É civil, com comunhão parcial como regime legal","Não há regime","Só para maiores de 21"],1],
-["Sobre a guarda, é correto:",["Só unilateral","A compartilhada é regra, mesmo com divergência","Não existe","Só para mãe"],1],
-["Sobre a filiação, é correto:",["Filho fora do casamento não tem direito","Todos os filhos são iguais, vedada discriminação","Só filho adotivo tem direito","Filho de criação não tem direito"],1],
-["Sobre a responsabilidade civil, é correto:",["Só por dolo","Pode ser subjetiva ou objetiva, conforme lei","Não há dano moral","Só para pessoa física"],1],
-["Sobre o dano moral, é correto:",["Não existe","É indenizável, decorrente de violação a direito da personalidade","Só para rico","Não precisa provar"],1],
-["Sobre o negócio jurídico, é correto:",["Não precisa de agente capaz","Exige agente capaz, objeto lícito, possível e determinado, forma prescrita ou não defesa em lei","Pode ser ilícito","Não precisa de vontade"],1],
-["Sobre o furto, art. 155 CP, é correto:",["Exige violência","É subtrair coisa alheia móvel para si ou para outrem","Só à noite","Não tem qualificado"],1],
-["Sobre o roubo, art. 157 CP, é correto:",["Não exige violência","É subtrair coisa mediante grave ameaça ou violência","É igual a furto","Não tem aumento"],1],
-["Sobre o homicídio, é correto:",["Só culposo","Pode ser doloso ou culposo, com qualificadoras","Não tem pena","Só para maior"],1],
-["Sobre a legítima defesa, é correto:",["Permite vingança","Exige agressão injusta, atual ou iminente, uso moderado de meios necessários","Não exige agressão","Permite excesso"],1],
-["Sobre o estado de necessidade, é correto:",["Não existe","É salvar direito próprio ou alheio de perigo atual, que não provocou","Só para patrimônio","Não exclui ilicitude"],1],
-["Sobre a tentativa, é correto:",["Não é punida","É punida com pena do crime consumado diminuída de 1/3 a 2/3","É punida igual","Não existe"],1],
-["Sobre o concurso de pessoas, é correto:",["Só autor responde","Quem concorre para o crime incide nas penas, na medida de sua culpabilidade","Só partícipe","Não há concurso"],1],
-["Sobre a prescrição, é correto:",["Não existe no penal","Extingue punibilidade pelo decurso do tempo","Só para crime leve","Não pode ser reconhecida de ofício"],1],
-["Sobre o inquérito policial, é correto:",["É processo judicial","É procedimento administrativo, inquisitorial","É público","Não pode ser arquivado"],1],
-["Sobre a prova ilícita, é correto:",["É admitida","É inadmissível, devendo ser desentranhada","Pode ser usada","Só para defesa"],1],
-["Sobre o Tribunal do Júri, é correto:",["Julga todos os crimes","Julga crimes dolosos contra a vida","Não tem soberania","É composto por 3 jurados"],1],
-["Sobre a CLT, jornada normal é:",["6h","8h diárias e 44h semanais","12h","10h"],1],
-["Sobre o contrato de trabalho, é correto:",["Só escrito","Pode ser verbal ou escrito, por prazo determinado ou indeterminado","Não pode ser verbal","Exige cartório"],1],
-["Sobre o 13º salário, é correto:",["Não existe","É gratificação natalina, 1/12 por mês trabalhado","Só para servidor","Só para quem tem 1 ano"],1],
-["Sobre as férias, é correto:",["30 dias após 12 meses, com 1/3 constitucional","15 dias","Não tem","Só para empregado doméstico"],0],
-["Sobre o FGTS, é correto:",["É pago pelo empregado","Empregador deposita 8%","É opcional","Só para servidor"],1],
-["Sobre a rescisão, é correto:",["Não há aviso prévio","Aviso prévio proporcional, mínimo 30 dias","É fixo 90 dias","Não existe"],1],
-["Sobre a Justiça do Trabalho, é correto:",["Julga crimes","Julga ações da relação de trabalho","Só dissídio coletivo","Não julga servidor"],1],
-["Sobre o recurso ordinário trabalhista, prazo é:",["5 dias","8 dias","15 dias","30 dias"],1],
-["Sobre a petição inicial, CPC, deve conter:",["Só nome do autor","Juízo, partes, fato, fundamento, pedido, valor, provas, opção por audiência","Só pedido","Só endereço"],1],
-["Sobre a citação, é correto:",["Não é necessária","É ato que convoca réu para integrar processo","Só por edital","Não pode ser eletrônica"],1],
-["Sobre a sentença, é correto:",["Não precisa fundamentar","Deve ser fundamentada, sob pena de nulidade","Pode ser oral sem registro","Não precisa relatório"],1],
-["Sobre a coisa julgada, é correto:",["Pode ser revista sempre","Torna imutável decisão de mérito não mais sujeita a recurso","Só penal","Não existe no civil"],1],
-["Sobre a tutela de urgência, é correto:",["Só após sentença","Pode ser concedida liminarmente, com probabilidade do direito e perigo de dano","Não existe","Só para réu"],1],
-["Sobre o agravo de instrumento, prazo é:",["5 dias","15 dias","8 dias","30 dias"],1],
-["Sobre a apelação, é correto:",["Não tem efeito","Tem efeito devolutivo e suspensivo, em regra","Só devolutivo","Não cabe contra sentença"],1],
-["Sobre a execução, é correto:",["Só para título judicial","Pode ser para título judicial ou extrajudicial","Não há penhora","Não há defesa"],1],
-["Sobre a falência, é correto:",["Só pessoa física","É execução coletiva do empresário devedor","Não tem administrador","Não abrange trabalhista"],1],
-["Sobre a recuperação judicial, é correto:",["Só para falido","Permite superar crise, com plano aprovado","Não tem juiz","Não suspende execução"],1],
-["Sobre o cheque, é correto:",["É promessa","É ordem de pagamento à vista","Não pode ser endossado","Prescreve em 1 dia"],1],
-["Sobre a duplicata, é correto:",["Não é título","É título causal de compra e venda mercantil ou serviços","Não pode ser protestada","Só pessoa física"],1],
-["Sobre o CDC, consumidor é:",["Só quem compra","Quem adquire ou utiliza produto ou serviço como destinatário final","Só pessoa física","Só rico"],1],
-["Sobre o vício do produto, CDC, é correto:",["Fornecedor não responde","Fornecedor responde solidariamente, 30 dias para sanar","Só fabricante","Não pode trocar"],1],
-["Sobre o arrependimento, CDC, é:",["Não existe","7 dias para contratação fora do estabelecimento","30 dias para qualquer compra","Só online acima de 1000"],1],
-["Sobre o ECA, criança é:",["Até 18","Até 12 anos incompletos","Até 21","Até 16"],1],
-["Sobre o ato infracional, é correto:",["Criança pode ser internada","Adolescente pode cumprir medida socioeducativa","Não há medida","Só advertência"],1],
-["Sobre o Estatuto do Idoso, idoso é:",["Acima de 50","60 anos ou mais","Acima de 70","Só aposentado"],1],
-["Sobre a Lei Maria da Penha, é correto:",["Só casada","Protege mulher em violência doméstica e familiar","Não tem medida protetiva","Só física"],1],
-["Sobre o meio ambiente, art. 225 CF, é correto:",["Não é direito","Todos têm direito ao meio ambiente ecologicamente equilibrado","Só Poder Público","Não há dever de reparar"],1],
-["Sobre a ordem econômica, art. 170 CF, é fundada em:",["Só lucro","Valorização do trabalho humano e livre iniciativa","Só Estado","Só propriedade"],1],
-["Sobre o lançamento tributário, é correto:",["Facultativo","Procedimento que verifica fato gerador, determina matéria, calcula montante","Só IPTU","Não pode ser revisto"],1],
-["Sobre a imunidade tributária, é correto:",["É isenção","É limitação constitucional ao poder de tributar","Pode ser por lei ordinária","Não existe para templo"],1],
-["Sobre o ICMS, é correto:",["Municipal","Estadual, sobre circulação de mercadorias e serviços","Federal","Só importação"],1],
-["Sobre o ISS, é correto:",["Estadual","Municipal, sobre serviços","Federal","Não incide"],1],
-["Sobre o IR, é correto:",["Estadual","Federal, sobre renda e proventos","Municipal","Não incide sobre salário"],1],
-["Sobre o ITCMD, é correto:",["Federal","Estadual, sobre transmissão causa mortis e doação","Municipal","Não incide sobre doação"],1],
-["Sobre o IPTU, é correto:",["Estadual","Municipal, sobre propriedade urbana","Federal","Só rural"],1],
-["Sobre o IPVA, é correto:",["Municipal","Estadual, sobre veículos automotores","Federal","Não existe"],1],
-["Sobre a prescrição tributária, prazo para cobrar é:",["2 anos","5 anos","10 anos","1 ano"],1],
-["Sobre a sucessão, ordem é:",["Colaterais primeiro","Descendentes, ascendentes, cônjuge, colaterais","Cônjuge primeiro","Ascendentes primeiro"],1]
+let questoes = [
+{pergunta:"1. Ética - Lucas é advogado em Recife/PE e foi procurado por uma empresa.<br>A empresa quer que Lucas defenda ela contra um ex-funcionário.<br>Lucas já advogava para o ex-funcionário em outro caso parecido.<br>Ele aceitou os dois casos ao mesmo tempo.<br>O ex-funcionário descobriu e denunciou Lucas.<br>Lucas alega que pode advogar para os dois.<br>Sobre conflito de interesses, assinale:", a:"Pode advogar para os dois lados", b:"É vedado ao advogado advogar para partes com interesses conflitantes no mesmo caso", c:"Conflito não existe", d:"Pode aceitar tudo", correta:"B"},
+{pergunta:"2. Ética - Carla é advogada e recebeu um processo urgente.<br>Seu cliente pediu para ela entrar com ação hoje.<br>Carla estava ocupada e deixou para depois.<br>Passaram 30 dias e ela não entrou com a ação.<br>O cliente perdeu o prazo e perdeu o direito.<br>Ele denunciou Carla à OAB.<br>Sobre diligência do advogado, assinale:", a:"Advogado pode demorar quanto quiser", b:"O advogado deve atuar com diligência e zelo, não podendo deixar perder prazos por sua culpa", c:"Perder prazo não é infração", d:"Cliente que tem pressa", correta:"B"},
+{pergunta:"3. Ética - Pedro é advogado e quer cobrar honorários de sucumbência.<br>Ele ganhou a causa e o juiz fixou honorários.<br>Pedro quer ficar com 100% dos honorários.<br>Seu sócio diz que os honorários são do escritório.<br>Pedro alega que ele fez sozinho.<br>O caso discute honorários de sucumbência.<br>Sobre honorários de sucumbência, assinale:", a:"São sempre do cliente", b:"Os honorários de sucumbência pertencem ao advogado que atuou, salvo ajuste em contrário", c:"Juiz não pode fixar", d:"Não existem honorários", correta:"B"},
+{pergunta:"4. Filosofia - Um professor fala sobre Hans Kelsen.<br>Ele explica a Teoria Pura do Direito.<br>Um aluno pergunta o que é a pirâmide de Kelsen.<br>O professor desenha a pirâmide com a Constituição no topo.<br>Ele fala sobre norma fundamental.<br>Outro aluno pergunta sobre validade da norma.<br>Sobre Kelsen, assinale:", a:"Kelsen defendia que Direito é só moral", b:"Para Kelsen, a validade da norma vem de uma norma superior, até a norma fundamental", c:"Kelsen negava a Constituição", d:"Pirâmide não existe", correta:"B"},
+{pergunta:"5. Filosofia - Em sala, discute-se justiça segundo Aristóteles.<br>O professor fala sobre justiça distributiva e comutativa.<br>Um aluno pergunta qual a diferença.<br>O professor dá exemplo de dividir bolo e de trocar mercadoria.<br>Outro aluno pergunta se isso vale hoje.<br>O professor diz que sim, é base do Direito.<br>Sobre Aristóteles, assinale:", a:"Justiça é tratar todos iguais sempre", b:"A justiça distributiva dá a cada um segundo seu mérito, e a comutativa busca igualdade nas trocas", c:"Aristóteles não falava de justiça", d:"Justiça não tem tipos", correta:"B"},
+{pergunta:"6. Civil - Maria comprou um vestido e não gostou da cor.<br>Ela comprou na loja física e provou antes.<br>Ela quer trocar, mas a loja não aceita troca.<br>Maria alega que tem 7 dias para trocar.<br>A loja diz que troca só se tiver defeito.<br>O caso discute troca por arrependimento em loja física.<br>Sobre arrependimento, assinale:", a:"Tem 7 dias em loja física", b:"Em loja física, sem defeito, a loja não é obrigada a trocar por simples arrependimento", c:"Loja é obrigada a trocar sempre", d:"Pode trocar quando quiser", correta:"B"},
+{pergunta:"7. Civil - João é menor de 16 anos e comprou um carro.<br>Ele assinou contrato sozinho, sem os pais.<br>O vendedor quer receber o valor.<br>Os pais de João querem anular a compra.<br>João diz que pode comprar sozinho.<br>O caso discute incapacidade absoluta.<br>Sobre menor de 16, assinale:", a:"Menor de 16 pode comprar carro", b:"Os menores de 16 são absolutamente incapazes e seus atos devem ser representados", c:"Pais não podem anular", d:"Contrato de menor é válido", correta:"B"},
+{pergunta:"8. Civil - Ana e Pedro são casados em separação total.<br>Eles compraram um apartamento juntos.<br>Ana quer vender sua parte.<br>Pedro diz que ela não pode.<br>Ana alega que é dona de metade.<br>O caso discute regime de separação.<br>Sobre separação total, assinale:", a:"Nada é de ninguém", b:"Na separação total, cada um tem seus bens, mas o bem comprado em conjunto pertence a ambos na proporção", c:"Tudo é do marido", d:"Separação não existe", correta:"B"},
+{pergunta:"9. Constitucional - Um cidadão foi impedido de entrar em templo.<br>Ele é de religião de matriz africana.<br>Um grupo proibiu sua entrada.<br>Ele alega liberdade religiosa e igualdade.<br>O grupo diz que pode proibir.<br>O caso foi à Justiça.<br>Sobre igualdade religiosa, assinale:", a:"Pode discriminar por religião", b:"Todos são iguais perante a lei, sem distinção de religião, e a liberdade de crença é inviolável", c:"Só uma religião tem direito", d:"Templo pode discriminar", correta:"B"},
+{pergunta:"10. Constitucional - O Estado quer criar um novo imposto.<br>Ele criou por medida provisória.<br>Um contribuinte questionou.<br>Ele alega que imposto precisa de lei.<br>O Estado diz que MP vale.<br>O caso foi ao STF.<br>Sobre criação de imposto, assinale:", a:"MP pode criar imposto", b:"É vedado cobrar tributo sem lei, e MP não pode instituir imposto novo sem observar regras", c:"Estado pode criar por decreto", d:"Imposto não precisa de lei", correta:"B"},
+{pergunta:"11. Administrativo - A Prefeitura contratou empresa sem licitação.<br>O valor era de R$ 2 milhões para obra.<br>O MP questionou a contratação.<br>A Prefeitura alega urgência.<br>Não havia urgência comprovada.<br>O caso discute dispensa de licitação.<br>Sobre licitação, assinale:", a:"Pode contratar sem licitação sempre", b:"A contratação direta só é permitida nas hipóteses legais, com justificativa e comprovação", c:"Prefeitura pode tudo", d:"Licitação é opcional", correta:"B"},
+{pergunta:"12. Administrativo - Carlos é servidor e foi removido de setor.<br>Ele foi removido como punição, sem processo.<br>Ele alega que a remoção foi perseguição.<br>A chefia diz que pode remover.<br>O caso discute remoção.<br>Carlos entrou na Justiça.<br>Sobre remoção punitiva, assinale:", a:"Pode remover como punição", b:"A remoção não pode ser usada como punição sem processo e sem motivo", c:"Servidor não pode reclamar", d:"Chefe pode tudo", correta:"B"},
+{pergunta:"13. Tributário - Uma loja vendeu produto com nota fria.<br>Ela emitiu nota com valor menor.<br>A Receita descobriu.<br>A loja alega erro.<br>A Receita cobrou diferença com multa.<br>O caso discute lançamento tributário.<br>Sobre lançamento, assinale:", a:"Fisco não pode cobrar diferença", b:"O lançamento é o procedimento para constituir o crédito tributário e cobrar o valor devido", c:"Nota fria é permitida", d:"Erro sempre anula", correta:"B"},
+{pergunta:"14. Penal - João agrediu sua esposa com socos.<br>Ela ficou com hematomas.<br>João foi preso em flagrante.<br>Ele alega que foi briga de casal.<br>A polícia aplicou Lei Maria da Penha.<br>O caso discute violência doméstica.<br>Sobre Lei Maria da Penha, assinale:", a:"Violência doméstica não é crime", b:"A violência doméstica contra a mulher é crime e pode gerar medidas protetivas e prisão", c:"Briga de casal não conta", d:"Só é crime se matar", correta:"B"},
+{pergunta:"15. Penal - Pedro furtou energia elétrica.<br>Ele fez ligação clandestina, o famoso gato.<br>A empresa descobriu e denunciou.<br>Pedro alega que energia não é coisa.<br>A empresa diz que é furto de energia.<br>O caso discute furto de energia.<br>Sobre furto, assinale:", a:"Energia não pode ser furtada", b:"A energia elétrica é considerada coisa para fins de furto", c:"Gato não é crime", d:"Só furta objeto físico", correta:"B"},
+{pergunta:"16. Processo Penal - A polícia grampeou telefone sem autorização.<br>Eles ouviram conversas do investigado.<br>A defesa pediu anulação.<br>O juiz anulou as provas.<br>O MP recorreu.<br>O caso discute interceptação telefônica.<br>Sobre interceptação, assinale:", a:"Pode grampear sem autorização", b:"A interceptação telefônica depende de ordem judicial fundamentada", c:"Polícia pode grampear sempre", d:"Prova sem autorização vale", correta:"B"},
+{pergunta:"17. Trabalhista - Maria trabalha em banco e faz 10h por dia.<br>Ela é bancária e tem jornada de 6h.<br>O banco não paga horas extras.<br>Maria pede horas extras.<br>O banco diz que ela é gerente.<br>Ela não tem poder de gerência.<br>Sobre jornada do bancário, assinale:", a:"Bancário trabalha 10h", b:"A jornada do bancário é de 6h, salvo cargo de confiança com gratificação", c:"Banco não paga extra", d:"Gerente falso tem jornada de 6h", correta:"B"},
+{pergunta:"18. Civil - Carlos prometeu doar um carro para o filho.<br>Ele assinou promessa de doação.<br>Depois desistiu.<br>O filho quer o carro.<br>Carlos diz que não é obrigado.<br>O caso discute promessa de doação.<br>Sobre doação, assinale:", a:"Promessa de doação obriga sempre", b:"A promessa de doação, em regra, não gera obrigação de doar, pois doação é ato de liberalidade", c:"Pai é obrigado a doar", d:"Doação não pode ser revogada", correta:"B"},
+{pergunta:"19. Constitucional - Um vereador foi cassado por faltas.<br>Ele faltou 10 sessões sem justificar.<br>A Câmara cassou seu mandato.<br>Ele alega que não pode ser cassado.<br>A Câmara diz que pode.<br>O caso discute perda de mandato.<br>Sobre perda de mandato, assinale:", a:"Vereador nunca perde mandato", b:"O parlamentar pode perder o mandato por faltas e por procedimento incompatível, conforme a Constituição", c:"Falta não gera perda", d:"Câmara não pode cassar", correta:"B"},
+{pergunta:"20. Processo Civil - João entrou com ação e não indicou endereço do réu.<br>O juiz mandou emendar a petição.<br>João não emendou.<br>O juiz indeferiu a petição.<br>João recorreu.<br>O caso discute petição inicial.<br>Sobre petição inicial, assinale:", a:"Não precisa de endereço", b:"A petição inicial deve indicar os requisitos legais, e se não emendada, pode ser indeferida", c:"Juiz não pode indeferir", d:"Endereço não é necessário", correta:"B"},
+{pergunta:"21. Ética - Um advogado recebeu honorários em imóvel.<br>O cliente deu um apartamento como pagamento.<br>O advogado aceitou o imóvel.<br>Depois vendeu o imóvel por valor maior.<br>O cliente achou injusto.<br>A OAB abriu processo.<br>Sobre honorários em bens, assinale:", a:"Não pode receber em bens", b:"O advogado pode receber honorários em bens, desde que com moderação e sem abuso", c:"Receber em bem é crime", d:"Só pode receber em dinheiro", correta:"B"},
+{pergunta:"22. Civil - Ana alugou seu apartamento para Pedro.<br>Pedro sublocou sem autorização de Ana.<br>Ana descobriu e quer despejar.<br>Pedro diz que pode sublocar.<br>O contrato proibia sublocação.<br>O caso discute sublocação.<br>Sobre sublocação, assinale:", a:"Pode sublocar sempre", b:"A sublocação sem consentimento do locador, quando proibida, pode gerar rescisão", c:"Locador não pode impedir", d:"Contrato não vale", correta:"B"},
+{pergunta:"23. Penal - Lucas dirigia e matou ciclista por imprudência.<br>Ele estava no celular e não viu o ciclista.<br>A vítima morreu.<br>Lucas alega que não queria matar.<br>O MP denunciou por homicídio culposo.<br>O caso discute culpa.<br>Sobre homicídio culposo, assinale:", a:"Só existe homicídio doloso", b:"O homicídio culposo ocorre quando há imprudência, negligência ou imperícia, sem intenção de matar", c:"Celular não é imprudência", d:"Sem intenção não é crime", correta:"B"},
+{pergunta:"24. Constitucional - O Presidente vetou projeto de lei.<br>O Congresso derrubou o veto.<br>O Presidente diz que o veto não pode ser derrubado.<br>O Congresso alega que pode.<br>O caso discute veto.<br>O projeto virou lei.<br>Sobre veto, assinale:", a:"Veto não pode ser derrubado", b:"O veto pode ser derrubado pela maioria absoluta do Congresso", c:"Presidente tem última palavra", d:"Congresso não pode derrubar", correta:"B"},
+{pergunta:"25. Administrativo - Uma empresa ganhou licitação e não executou obra.<br>Ela abandonou a obra no meio.<br>A Prefeitura aplicou multa.<br>A empresa alega que não pode ser multada.<br>O caso discute sanção administrativa.<br>A empresa recorreu.<br>Sobre sanção em contrato administrativo, assinale:", a:"Não pode multar", b:"A Administração pode aplicar sanções por inexecução do contrato, com defesa", c:"Empresa pode abandonar", d:"Contrato não tem sanção", correta:"B"},
+{pergunta:"26. Tributário - João tem dois imóveis e paga IPTU.<br>Ele acha que IPTU progressivo é inconstitucional.<br>A Prefeitura aumentou por valor venal.<br>João questionou.<br>O STF já decidiu que é constitucional.<br>O caso discute IPTU progressivo.<br>Sobre IPTU progressivo, assinale:", a:"É sempre inconstitucional", b:"O IPTU pode ser progressivo em razão do valor do imóvel e ter alíquotas diferenciadas", c:"IPTU não pode aumentar", d:"Valor venal não conta", correta:"B"},
+{pergunta:"27. Trabalhista - Carlos foi demitido por justa causa.<br>Ele faltou 30 dias sem justificar.<br>A empresa demitiu por abandono.<br>Carlos alega que não foi abandono.<br>Ele entrou na Justiça.<br>O caso discute justa causa.<br>Sobre justa causa, assinale:", a:"Faltar 30 dias não é justa causa", b:"A falta grave, como abandono e desídia, pode gerar demissão por justa causa", c:"Empresa não pode demitir por justa causa", d:"Justa causa não existe", correta:"B"},
+{pergunta:"28. Civil - Maria tem um terreno e o vizinho construiu muro.<br>O muro está no limite do terreno.<br>Maria quer que o vizinho pague metade.<br>O vizinho diz que não quer muro.<br>O caso discute muro divisório.<br>Maria entrou na Justiça.<br>Sobre muro divisório, assinale:", a:"Vizinho é obrigado a pagar", b:"O confinante pode ser obrigado a concorrer para o muro divisório, salvo se não quiser", c:"Muro é só de quem construiu", d:"Ninguém paga muro", correta:"B"},
+{pergunta:"29. Processo Civil - Um juiz julgou causa sem provas.<br>As partes não produziram provas.<br>O juiz julgou improcedente.<br>O autor recorreu.<br>Ele alega que o juiz deveria produzir provas.<br>O caso discute ônus da prova.<br>Sobre ônus da prova, assinale:", a:"Juiz tem que provar", b:"Cabe ao autor provar os fatos que alega, e ao réu os fatos impeditivos", c:"Autor não precisa provar", d:"Réu prova tudo", correta:"B"},
+{pergunta:"30. Penal - Pedro praticou crime de injúria racial.<br>Ele chamou colega de termos racistas.<br>A vítima denunciou.<br>Pedro alega que foi brincadeira.<br>O caso discute injúria racial.<br>Pedro foi condenado.<br>Sobre injúria racial, assinale:", a:"Brincadeira não é crime", b:"A injúria racial é crime, com pena aumentada e imprescritível após decisão do STF", c:"Injúria não é crime", d:"Pode xingar por raça", correta:"B"},
+{pergunta:"31. Ética - Uma advogada atuou sem procuração.<br>Ela entrou com ação sem procuração do cliente.<br>O juiz mandou juntar procuração.<br>Ela não juntou.<br>O processo foi extinto.<br>O cliente perdeu a causa.<br>Sobre procuração, assinale:", a:"Não precisa de procuração", b:"O advogado precisa de procuração para atuar, salvo para atos urgentes", c:"Pode atuar sem procuração sempre", d:"Procuração não é necessária", correta:"B"},
+{pergunta:"32. Constitucional - Um Estado criou lei sobre trânsito.<br>A União alega que trânsito é competência da União.<br>O Estado diz que pode legislar.<br>O caso foi ao STF.<br>O STF anulou a lei.<br>O caso discute competência.<br>Sobre trânsito, assinale:", a:"Estado pode legislar sobre trânsito", b:"Compete privativamente à União legislar sobre trânsito", c:"Município pode legislar", d:"Todos podem legislar", correta:"B"},
+{pergunta:"33. Civil - João comprou um imóvel de menor.<br>O menor vendeu sem autorização dos pais.<br>Os pais querem anular a venda.<br>João diz que comprou de boa fé.<br>O caso discute venda por incapaz.<br>Os pais entraram na Justiça.<br>Sobre venda por incapaz, assinale:", a:"Venda é válida", b:"A venda feita por incapaz sem representação pode ser anulada", c:"Boa fé valida tudo", d:"Pais não podem anular", correta:"B"},
+{pergunta:"34. Administrativo - Um prefeito usou verba de educação para festa.<br>Ele gastou dinheiro da educação em show.<br>O Tribunal de Contas reprovou.<br>O prefeito diz que pode gastar.<br>O caso discute verba vinculada.<br>O MP denunciou.<br>Sobre verba de educação, assinale:", a:"Pode gastar em festa", b:"A verba vinculada à educação deve ser aplicada na educação, sob pena de improbidade", c:"Prefeito pode gastar como quiser", d:"Educação não tem verba", correta:"B"},
+{pergunta:"35. Trabalhista - Ana foi contratada como PJ, mas é empregada.<br>Ela trabalha todos os dias, com horário e chefe.<br>A empresa diz que ela é PJ.<br>Ana pede vínculo empregatício.<br>O caso discute pejotização.<br>Ana entrou na Justiça.<br>Sobre vínculo, assinale:", a:"PJ nunca tem vínculo", b:"Presentes subordinação, pessoalidade, onerosidade e habitualidade, há vínculo empregatício", c:"Contrato PJ impede vínculo", d:"Empresa pode fraudar", correta:"B"},
+{pergunta:"36. Penal - Carlos praticou crime de corrupção.<br>Ele pagou propina para policial.<br>O policial aceitou.<br>Os dois foram presos.<br>Carlos alega que só pagou porque pediram.<br>O caso discute corrupção.<br>Sobre corrupção, assinale:", a:"Pagar propina não é crime", b:"Oferecer ou pagar vantagem indevida a funcionário público é crime de corrupção ativa", c:"Só quem recebe comete crime", d:"Corrupção não é crime", correta:"B"},
+{pergunta:"37. Tributário - Uma empresa exportou produtos e pagou ICMS.<br>Ela alega que exportação é imune.<br>O Estado cobrou ICMS.<br>A empresa entrou na Justiça.<br>O caso discute imunidade de exportação.<br>O juiz deu ganho à empresa.<br>Sobre exportação, assinale:", a:"Exportação paga ICMS", b:"A exportação de produtos é imune ao ICMS", c:"Imunidade não existe", d:"Estado pode cobrar", correta:"B"},
+{pergunta:"38. Civil - Pedro fez contrato com cláusula abusiva.<br>O contrato diz que ele não pode reclamar.<br>Pedro quer anular a cláusula.<br>A empresa diz que ele assinou.<br>O caso discute cláusula abusiva.<br>Pedro entrou na Justiça.<br>Sobre cláusula abusiva, assinale:", a:"Cláusula assinada vale sempre", b:"A cláusula abusiva pode ser anulada, mesmo que assinada", c:"Não pode reclamar", d:"Contrato nunca pode ser revisto", correta:"B"},
+{pergunta:"39. Processo Penal - O réu foi preso preventivamente.<br>Ele está preso há 2 anos sem julgamento.<br>A defesa pede liberdade.<br>O juiz mantém a prisão.<br>O caso discute prisão preventiva.<br>A defesa recorreu.<br>Sobre prisão preventiva, assinale:", a:"Pode prender para sempre", b:"A prisão preventiva deve ter fundamentação, prazo razoável e ser revista periodicamente", c:"Não precisa fundamentar", d:"Preso preventivo não tem direito", correta:"B"},
+{pergunta:"40. Constitucional - Um cidadão foi proibido de usar véu religioso.<br>Ele usa véu por religião.<br>Uma escola proibiu.<br>Ele alega liberdade religiosa.<br>A escola diz que é regra.<br>O caso foi à Justiça.<br>Sobre liberdade religiosa, assinale:", a:"Escola pode proibir religião", b:"A liberdade religiosa deve ser respeitada, salvo restrição proporcional e justificada", c:"Religião não tem liberdade", d:"Pode proibir sempre", correta:"B"},
 ];
-let atual=0, acertos=0, respondidas=new Set();
-function mostrar(){
-document.getElementById('qnum').innerText=`Questão ${atual+1} de ${Q.length}`;
-document.getElementById('pergunta').innerText=Q[atual][0];
-document.getElementById('prog').style.width=((atual+1)/Q.length*100)+'%';
-const div=document.getElementById('opcoes'); div.innerHTML='';
-Q[atual][1].forEach((alt,i)=>{
-const d=document.createElement('div'); d.className='opcao'; d.innerText=String.fromCharCode(65+i)+") "+alt;
-d.onclick=()=>{ if(d.dataset.ok) return; d.dataset.ok=1;
-if(i===Q[atual][2]){ d.classList.add('certa'); if(!respondidas.has(atual)){acertos++; respondidas.add(atual);} }
-else{ d.classList.add('errada'); div.children[Q[atual][2]].classList.add('certa'); respondidas.add(atual); }
-document.getElementById('acertos').innerText=`Acertos: ${acertos}`;
-if(respondidas.size===Q.length) document.getElementById('final').innerText=`Fim! Você acertou ${acertos} de ${Q.length} 🎉`;
-};
-div.appendChild(d);
-});
-}
-function proxima(){ if(atual<Q.length-1){atual++; mostrar();} }
-function anterior(){ if(atual>0){atual--; mostrar();} }
-function irPara(){ let v=parseInt(document.getElementById('irInput').value); if(v>=1 && v<=Q.length){atual=v-1; mostrar();} }
-mostrar();
+let atual=0, acertos=0, tempo=5*60*60, intervalo, jaRespondeu=false;
+let tempoQ=0;
+function iniciar(){ document.getElementById('tela-inicio').style.display='none'; document.getElementById('tela-questao').style.display='block'; atual=0; acertos=0; tempo=5*60*60; tempoQ=0; clearInterval(intervalo); intervalo=setInterval(()=>{ tempo--; tempoQ++; let h=Math.floor(tempo/3600), m=Math.floor((tempo%3600)/60), s=tempo%60; document.getElementById('timer').innerText=`⏰ ${h}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`; let mq=Math.floor(tempoQ/60), sq=tempoQ%60; document.getElementById('tempoQuestao').innerText=`⏱️ Tempo nesta questão: ${mq.toString().padStart(2,'0')}:${sq.toString().padStart(2,'0')}`; if(tempo<=0){ clearInterval(intervalo); finalizar(); } },1000); mostrar(); }
+function mostrar(){ jaRespondeu=false; tempoQ=0; let q=questoes[atual]; document.getElementById('feedback').style.display='none'; document.getElementById('btnProxima').innerText="PRÓXIMA ➡️"; document.getElementById('progresso').innerText=`Questão ${atual+1} de ${questoes.length} | Acertos: ${acertos}`; document.getElementById('questao').innerHTML=`<p><b>${q.pergunta}</b></p><label><input type="radio" name="resp" value="A"> A) ${q.a}</label><label><input type="radio" name="resp" value="B"> B) ${q.b}</label><label><input type="radio" name="resp" value="C"> C) ${q.c}</label><label><input type="radio" name="resp" value="D"> D) ${q.d}</label>`; }
+function proxima(){ if(!jaRespondeu){ let sel=document.querySelector('input[name="resp"]:checked'); if(!sel){ alert("Marca uma alternativa!"); return; } let q=questoes[atual]; let fb=document.getElementById('feedback'); fb.style.display='block'; if(sel.value===q.correta){ acertos++; fb.style.background="#d4edda"; fb.innerText="✅ ACERTOU! Boa! Continua!"; } else{ fb.style.background="#f8d7da"; fb.innerText=`❌ ERROU! Você marcou ${sel.value}, a certa é ${q.correta}.`; } document.getElementById('progresso').innerText=`Questão ${atual+1} de ${questoes.length} | Acertos: ${acertos}`; document.getElementById('btnProxima').innerText="CONTINUAR ➡️"; jaRespondeu=true; return; } else { atual++; if(atual<questoes.length) mostrar(); else finalizar(); } }
+function pular(){ atual++; if(atual<questoes.length) mostrar(); else finalizar(); }
+function irPara(){ let n=parseInt(document.getElementById('pularPara').value); if(!n||n<1||n>questoes.length){ alert("Digita de 1 a "+questoes.length); return; } atual=n-1; mostrar(); }
+function finalizar(){ clearInterval(intervalo); document.getElementById('tela-questao').style.display='none'; document.getElementById('tela-fim').style.display='block'; let passou=acertos>=40?"APROVADO ✅":"REPROVADO ❌"; document.getElementById('resultado').innerText=`${passou} - ${acertos}/${questoes.length}`; document.getElementById('detalhe').innerText=`Você precisava de 40 acertos.`; }
 </script>
 </body>
 </html>
