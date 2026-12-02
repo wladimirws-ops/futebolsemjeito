@@ -1,215 +1,36 @@
-{
-  "name": "oabgame",
-  "version": "1.0.0",
-  "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start"
-  },
-  "dependencies": {
-    "next": "14.2.5",
-    "react": "18.3.1",
-    "react-dom": "18.3.1"
-  }
-}/** @type {import('next').NextConfig} */
-const nextConfig = {
-  reactStrictMode: true,
-}
-module.exports = nextConfigimport '../styles/globals.css'
-import '../styles/exame37.css'
-
-export default function App({ Component, pageProps }) {
-  return <Component {...pageProps} />
-}import Link from 'next/link'
-
-export default function Home() {
-  return (
-    <div className="home">
-      <h1>🎮 OAB GAME</h1>
-      <p>Treine com as provas reais da OAB</p>
-
-      <div className="lista-exames">
-        <Link href="/exame37" className="card-exame">
-          <strong>37º Exame da OAB</strong>
-          <span>80 questões • 5 horas • Tipo 1 - Branca</span>
-          <span className="btn-jogar">JOGAR →</span>
-        </Link>
-
-        <div className="card-exame bloqueado">
-          <strong>38º Exame da OAB</strong>
-          <span>Em breve</span>
-        </div>
-
-        <div className="card-exame bloqueado">
-          <strong>39º Exame da OAB</strong>
-          <span>Em breve</span>
-        </div>
-      </div>
-    </div>
-  )
-}import { useState, useEffect } from 'react'
-import exame37 from '../data/exame37.json'
-
-export default function Exame37() {
-  const [atual, setAtual] = useState(0)
-  const [respostas, setRespostas] = useState({})
-  const [tempo, setTempo] = useState(5 * 60 * 60)
-  const [finalizado, setFinalizado] = useState(false)
-  const [mostrarGabarito, setMostrarGabarito] = useState(false)
-
-  useEffect(() => {
-    if (finalizado || tempo <= 0) return
-    const t = setInterval(() => setTempo(s => s - 1), 1000)
-    return () => clearInterval(t)
-  }, [finalizado, tempo])
-
-  const formatarTempo = (s) => {
-    const h = Math.floor(s / 3600)
-    const m = Math.floor((s % 3600) / 60)
-    const seg = s % 60
-    return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(seg).padStart(2,'0')}`
-  }
-
-  if (!exame37.questoes || exame37.questoes.length === 0) {
-    return <div className="page"><h2>Carregando Exame 37...</h2><p>Verifique se o arquivo data/exame37.json está no GitHub.</p></div>
-  }
-
-  const questao = exame37.questoes[atual]
-  const respondidas = Object.keys(respostas).length
-  const progresso = Math.round((respondidas / exame37.questoes.length) * 100)
-
-  function selecionar(letra) {
-    if (finalizado) return
-    setRespostas({ ...respostas, [questao.id]: letra })
-  }
-
-  function finalizar() {
-    if (!confirm(`Finalizar com ${respondidas}/${exame37.questoes.length} respondidas?`)) return
-    setFinalizado(true)
-    setMostrarGabarito(true)
-  }
-
-  function calcularAcertos() {
-    let acertos = 0
-    exame37.questoes.forEach(q => {
-      if (respostas[q.id] === q.correta) acertos++
-    })
-    return acertos
-  }
-
-  const acertos = finalizado ? calcularAcertos() : 0
-
-  return (
-    <div className="page">
-      <header className="topo">
-        <div>
-          <h1>37º Exame da OAB</h1>
-          <span>1ª Fase • Tipo 1 - Branca</span>
-        </div>
-        <div className="timer">⏱️ {formatarTempo(tempo)}</div>
-      </header>
-
-      <div className="progresso-wrap">
-        <div className="progresso-info">
-          <span>{respondidas}/{exame37.questoes.length} respondidas</span>
-          <span>{progresso}%</span>
-        </div>
-        <div className="progresso-bar">
-          <div className="progresso-fill" style={{ width: `${progresso}%` }} />
-        </div>
-      </div>
-
-      {finalizado && (
-        <div className="resultado">
-          <h2>{acertos >= 40 ? '🎉 APROVADO!' : '❌ REPROVADO'}</h2>
-          <p className="placar">Você acertou <strong>{acertos}</strong> de {exame37.questoes.length}</p>
-          <p>Precisava de 40 para passar</p>
-          <button onClick={() => { setFinalizado(false); setMostrarGabarito(true); }}>Revisar Gabarito</button>
-          <button className="ghost" onClick={() => window.location.reload()}>Refazer Simulado</button>
-        </div>
-      )}
-
-      <div className="questao-card">
-        <div className="questao-head">
-          <span className="badge-materia">{questao.materia}</span>
-          <span className="num">Questão {questao.id} / {exame37.questoes.length}</span>
-        </div>
-        <p className="enunciado">{questao.enunciado}</p>
-        <div className="alternativas">
-          {questao.alternativas.map(alt => {
-            const isSelecionada = respostas[questao.id] === alt.letra
-            const isCorreta = mostrarGabarito && alt.letra === questao.correta
-            const isErrada = mostrarGabarito && isSelecionada && alt.letra !== questao.correta
-            return (
-              <label key={alt.letra} className={`alternativa ${isSelecionada ? 'selecionada' : ''} ${isCorreta ? 'correta' : ''} ${isErrada ? 'errada' : ''}`}>
-                <input type="radio" name={`q-${questao.id}`} checked={isSelecionada} onChange={() => selecionar(alt.letra)} />
-                <span className="letra">{alt.letra})</span>
-                <span className="texto">{alt.texto}</span>
-                {isCorreta && <span className="icon">✅</span>}
-                {isErrada && <span className="icon">❌</span>}
-              </label>
-            )
-          })}
-        </div>
-        {mostrarGabarito && questao.comentario && <div className="comentario">💡 {questao.comentario}</div>}
-      </div>
-
-      <div className="botoes">
-        <button disabled={atual === 0} onClick={() => setAtual(atual - 1)}>← Anterior</button>
-        <button disabled={atual === exame37.questoes.length - 1} onClick={() => setAtual(atual + 1)}>Próxima →</button>
-        <button className="finalizar" onClick={finalizar}>Finalizar</button>
-      </div>
-
-      <div className="mapa">
-        <p>Mapa de Questões - clique para pular:</p>
-        <div className="grid-numeros">
-          {exame37.questoes.map((q, i) => (
-            <button key={q.id} className={`num-btn ${i === atual ? 'atual' : ''} ${respostas[q.id] ? 'respondida' : ''} ${mostrarGabarito && respostas[q.id] === q.correta ? 'acertou' : ''} ${mostrarGabarito && respostas[q.id] && respostas[q.id] !== q.correta ? 'errou' : ''}`} onClick={() => setAtual(i)}>
-              {q.id}
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
-  )
-}* { box-sizing: border-box; }
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>37º Exame da OAB - OAB GAME</title>
+<style>
+* { box-sizing: border-box; }
 body { margin: 0; font-family: sans-serif; background: #f2f4f7; }
-.home { max-width: 720px; margin: 0 auto; padding: 24px 16px; text-align: center; }
-.home h1 { font-size: 32px; }
-.lista-exames { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
-.card-exame { background: #fff; padding: 18px; border-radius: 14px; text-align: left; display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: #111; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-.card-exame.bloqueado { opacity: 0.5; }
-.btn-jogar { margin-top: 8px; color: #2563eb; font-weight: 800; }.page { max-width: 760px; margin: 0 auto; padding: 16px; font-family: sans-serif; background: #f2f4f7; min-height: 100vh; }
+.page { max-width: 760px; margin: 0 auto; padding: 16px; }
 .topo { display: flex; justify-content: space-between; align-items: center; background: #1e293b; color: #fff; padding: 16px 20px; border-radius: 14px; }
 .topo h1 { margin: 0; font-size: 22px; }
-.topo span { font-size: 13px; opacity: 0.8; }
-.timer { font-size: 22px; font-weight: 800; background: #fff; color: #1e293b; padding: 8px 14px; border-radius: 10px; }
+.timer { font-size: 20px; font-weight: 800; background: #fff; color: #1e293b; padding: 8px 14px; border-radius: 10px; }
 .progresso-wrap { margin: 16px 0; }
 .progresso-info { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
 .progresso-bar { height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
-.progresso-fill { height: 100%; background: #2563eb; transition: width 0.3s; }
-.questao-card { background: #fff; padding: 22px; border-radius: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+.progresso-fill { height: 100%; background: #2563eb; transition: width .3s; }
+.questao-card { background: #fff; padding: 22px; border-radius: 14px; }
 .questao-head { display: flex; justify-content: space-between; margin-bottom: 12px; }
 .badge-materia { background: #eef2ff; color: #4338ca; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; }
-.num { font-size: 13px; color: #64748b; font-weight: 700; }
 .enunciado { font-size: 17px; line-height: 1.65; white-space: pre-line; margin: 0; }
 .alternativas { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
 .alternativa { display: flex; align-items: flex-start; gap: 10px; padding: 13px 14px; background: #f8fafc; border-radius: 11px; cursor: pointer; border: 2px solid transparent; }
 .alternativa.selecionada { background: #eff6ff; border-color: #2563eb; }
 .alternativa.correta { background: #dcfce7; border-color: #16a34a; }
 .alternativa.errada { background: #fee2e2; border-color: #dc2626; }
-.alternativa input { margin-top: 4px; flex-shrink: 0; width: 19px; height: 19px; accent-color: #2563eb; }
+.alternativa input { margin-top: 4px; flex-shrink: 0; width: 19px; height: 19px; }
 .alternativa .letra { flex-shrink: 0; font-weight: 800; }
-.alternativa .texto { flex: 1; line-height: 1.55; word-break: break-word; overflow-wrap: break-word; }
-.alternativa .icon { flex-shrink: 0; }
-.comentario { margin-top: 14px; background: #fffbeb; padding: 12px; border-radius: 10px; line-height: 1.5; }
+.alternativa .texto { flex: 1; line-height: 1.55; word-break: break-word; }
 .botoes { display: flex; gap: 10px; margin-top: 16px; }
 .botoes button { padding: 12px 18px; border-radius: 10px; border: none; background: #fff; font-weight: 700; cursor: pointer; }
-.botoes button:disabled { opacity: 0.4; }
 .botoes .finalizar { background: #2563eb; color: #fff; margin-left: auto; }
 .mapa { background: #fff; padding: 16px; border-radius: 14px; margin-top: 16px; }
-.mapa p { font-size: 13px; font-weight: 700; margin: 0 0 10px; }
 .grid-numeros { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
 .num-btn { padding: 9px 0; border-radius: 8px; border: 1px solid #e2e8f0; background: #fff; cursor: pointer; font-weight: 700; }
 .num-btn.respondida { background: #dbeafe; border-color: #2563eb; }
@@ -217,49 +38,120 @@ body { margin: 0; font-family: sans-serif; background: #f2f4f7; }
 .num-btn.acertou { background: #dcfce7; }
 .num-btn.errou { background: #fee2e2; }
 .resultado { background: #fff; padding: 24px; border-radius: 14px; text-align: center; margin-bottom: 16px; }
-.resultado h2 { margin: 0; font-size: 26px; }
-.placar { font-size: 18px; }
-.resultado button { padding: 12px 20px; border-radius: 10px; border: none; background: #2563eb; color: #fff; font-weight: 700; cursor: pointer; margin: 6px; }
-.resultado .ghost { background: #e2e8f0; color: #1e293b; }
-@media (max-width: 600px) {
-  .grid-numeros { grid-template-columns: repeat(8, 1fr); }
-  .topo { flex-direction: column; gap: 10px; align-items: flex-start; }
-}{
-  "id": 37,
-  "titulo": "37º Exame da OAB - 1ª Fase",
-  "questoes": [
-    {
-      "id": 1,
-      "materia": "Ética",
-      "enunciado": "Exemplo - substitua pelo enunciado real da Q1...",
-      "alternativas": [
-        { "letra": "A", "texto": "Alternativa A..." },
-        { "letra": "B", "texto": "Alternativa B..." },
-        { "letra": "C", "texto": "Alternativa C..." },
-        { "letra": "D", "texto": "Alternativa D..." }
-      ],
-      "correta": "A",
-      "comentario": ""
-    }
-  ]
-}import fitz, json, re
-doc = fitz.open('EXAME_DE_ORDEM_UNIFICADO_Tipo_1_-_BRANCA_37.pdf')
-texto = ""
-for page in doc:
-    texto += page.get_text() + "\n"
-partes = re.split(r'\nQuestão\s+(\d+)\n', texto)
-questoes = []
-for i in range(1, len(partes), 2):
-    num = int(partes[i])
-    corpo = partes[i+1]
-    if num > 80: break
-    m = re.split(r'\n([A-D])\)\s', corpo)
-    enunciado = m[0].strip()
-    alts = []
-    for j in range(1, len(m), 2):
-        alts.append({"letra": m[j], "texto": m[j+1].strip()})
-    if len(alts) == 4:
-        questoes.append({"id": num, "materia": "A definir", "enunciado": enunciado, "alternativas": alts, "correta": "", "comentario": ""})
-with open('exame37.json', 'w', encoding='utf-8') as f:
-    json.dump({"id": 37, "titulo": "37º Exame da OAB - 1ª Fase", "questoes": questoes}, f, ensure_ascii=False, indent=2)
-print(f"Convertidas: {len(questoes)} questões")
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="topo">
+    <div><h1>37º Exame da OAB</h1><span>1ª Fase • Tipo 1 - Branca</span></div>
+    <div class="timer" id="timer">05:00:00</div>
+  </header>
+
+  <div class="progresso-wrap">
+    <div class="progresso-info"><span id="infoResp">0/80 respondidas</span><span id="infoPct">0%</span></div>
+    <div class="progresso-bar"><div class="progresso-fill" id="barra" style="width:0%"></div></div>
+  </div>
+
+  <div class="resultado" id="resultado" style="display:none"></div>
+
+  <div class="questao-card">
+    <div class="questao-head"><span class="badge-materia" id="materia"></span><span id="numQuestao"></span></div>
+    <p class="enunciado" id="enunciado"></p>
+    <div class="alternativas" id="alternativas"></div>
+    <div id="comentario" style="display:none; margin-top:14px; background:#fffbeb; padding:12px; border-radius:10px;"></div>
+  </div>
+
+  <div class="botoes">
+    <button id="btnAnt">← Anterior</button>
+    <button id="btnProx">Próxima →</button>
+    <button class="finalizar" id="btnFim">Finalizar</button>
+  </div>
+
+  <div class="mapa">
+    <p>Mapa de Questões - clique para pular:</p>
+    <div class="grid-numeros" id="mapa"></div>
+  </div>
+</div>
+
+<script>
+// ==== COLE AQUI AS QUESTÕES GERADAS PELO converter.py ====
+// Formato: { id: 1, materia: "Ética", enunciado: "...", alternativas: [{letra:"A", texto:"..."}], correta: "A", comentario: "" }
+const QUESTOES = [
+  { id: 1, materia: "Ética", enunciado: "Exemplo Q1 - substitua pelas questões reais do PDF geradas pelo script.", alternativas: [{letra:"A", texto:"Alternativa A de exemplo - texto longo vai quebrar certinho aqui sem estourar o layout porque o CSS já está corrigido."},{letra:"B", texto:"Alternativa B"},{letra:"C", texto:"Alternativa C"},{letra:"D", texto:"Alternativa D"}], correta: "A", comentario: "" },
+  { id: 2, materia: "Ética", enunciado: "Exemplo Q2 - substitua.", alternativas: [{letra:"A", texto:"Alternativa A"},{letra:"B", texto:"Alternativa B"},{letra:"C", texto:"Alternativa C"},{letra:"D", texto:"Alternativa D"}], correta: "B", comentario: "" },
+];
+
+let atual = 0;
+let respostas = {};
+let tempo = 5 * 60 * 60;
+let finalizado = false;
+let mostrarGabarito = false;
+
+function formatar(s){
+  const h = Math.floor(s/3600), m = Math.floor((s%3600)/60), seg = s%60;
+  return String(h).padStart(2,'0')+":"+String(m).padStart(2,'0')+":"+String(seg).padStart(2,'0');
+}
+setInterval(()=>{
+  if(!finalizado && tempo > 0){ tempo--; document.getElementById('timer').innerText = formatar(tempo); }
+}, 1000);
+
+function render(){
+  const q = QUESTOES[atual];
+  document.getElementById('materia').innerText = q.materia;
+  document.getElementById('numQuestao').innerText = "Questão " + q.id + " / " + QUESTOES.length;
+  document.getElementById('enunciado').innerText = q.id + ". " + q.enunciado;
+  const resp = Object.keys(respostas).length;
+  document.getElementById('infoResp').innerText = resp + "/" + QUESTOES.length + " respondidas";
+  const pct = Math.round(resp / QUESTOES.length * 100);
+  document.getElementById('infoPct').innerText = pct + "%";
+  document.getElementById('barra').style.width = pct + "%";
+
+  const divAlt = document.getElementById('alternativas');
+  divAlt.innerHTML = "";
+  q.alternativas.forEach(alt => {
+    const sel = respostas[q.id] === alt.letra;
+    const isCorreta = mostrarGabarito && alt.letra === q.correta;
+    const isErrada = mostrarGabarito && sel && alt.letra !== q.correta;
+    const label = document.createElement('label');
+    label.className = "alternativa" + (sel ? " selecionada" : "") + (isCorreta ? " correta" : "") + (isErrada ? " errada" : "");
+    label.innerHTML = `<input type="radio" ${sel ? "checked" : ""}><span class="letra">${alt.letra})</span><span class="texto"></span>`;
+    label.querySelector('.texto').innerText = alt.texto;
+    label.onclick = () => { if(!finalizado){ respostas[q.id] = alt.letra; render(); } };
+    divAlt.appendChild(label);
+  });
+
+  const cmt = document.getElementById('comentario');
+  if(mostrarGabarito && q.comentario){ cmt.style.display = "block"; cmt.innerText = "💡 " + q.comentario; }
+  else { cmt.style.display = "none"; }
+
+  const mapa = document.getElementById('mapa');
+  mapa.innerHTML = "";
+  QUESTOES.forEach((qq, i) => {
+    const b = document.createElement('button');
+    b.className = "num-btn" + (i === atual ? " atual" : "") + (respostas[qq.id] ? " respondida" : "") + (mostrarGabarito && respostas[qq.id] === qq.correta ? " acertou" : "") + (mostrarGabarito && respostas[qq.id] && respostas[qq.id] !== qq.correta ? " errou" : "");
+    b.innerText = qq.id;
+    b.onclick = () => { atual = i; render(); };
+    mapa.appendChild(b);
+  });
+
+  document.getElementById('btnAnt').disabled = atual === 0;
+  document.getElementById('btnProx').disabled = atual === QUESTOES.length - 1;
+}
+
+document.getElementById('btnAnt').onclick = () => { if(atual > 0){ atual--; render(); } };
+document.getElementById('btnProx').onclick = () => { if(atual < QUESTOES.length - 1){ atual++; render(); } };
+document.getElementById('btnFim').onclick = () => {
+  if(!confirm("Finalizar com " + Object.keys(respostas).length + " respondidas?")) return;
+  let acertos = 0;
+  QUESTOES.forEach(q => { if(respostas[q.id] === q.correta) acertos++; });
+  finalizado = true; mostrarGabarito = true;
+  const r = document.getElementById('resultado');
+  r.style.display = "block";
+  r.innerHTML = `<h2>${acertos >= 40 ? '🎉 APROVADO!' : '❌ REPROVADO'}</h2><p>Você acertou <strong>${acertos}</strong> de ${QUESTOES.length}</p><p>Precisava de 40 para passar</p><button onclick="location.reload()">Refazer</button>`;
+  render();
+};
+
+render();
+</script>
+</body>
+</html>
