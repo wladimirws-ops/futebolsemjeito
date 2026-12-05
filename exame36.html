@@ -269,7 +269,8 @@ function iniciarTimers() {
   intervalGeral = setInterval(() => {
     if (!finalizado && tempoGeralSegundos > 0) {
       tempoGeralSegundos--;
-      document.getElementById('timerGeral').innerText = "⏱ " + formatarTempo(tempoGeralSegundos);
+      const elemGeral = document.getElementById('timerGeral');
+      if (elemGeral) elemGeral.innerText = "⏱ " + formatarTempo(tempoGeralSegundos);
     } else if (tempoGeralSegundos === 0 && !finalizado) {
       alert("O tempo regulamentar da prova encerrou!");
       finalizar();
@@ -282,9 +283,164 @@ function iniciarTimers() {
 function reiniciarTimerQuestao() {
   clearInterval(intervalQuestao);
   tempoQuestaoSegundos = 0;
-  document.getElementById('timerQuestao').innerText = "00:00";
+  const elemQ = document.getElementById('timerQuestao');
+  if (elemQ) elemQ.innerText = "00:00";
 
   intervalQuestao = setInterval(() => {
     if (!finalizado) {
       tempoQuestaoSegundos++;
-      document.getElementById('timerQuestao').innerText = formatarTempoCurto(tempo
+      const elemQDynamic = document.getElementById('timerQuestao');
+      if (elemQDynamic) elemQDynamic.innerText = formatarTempoCurto(tempoQuestaoSegundos);
+    }
+  }, 1000);
+}
+
+function renderizar() {
+  if (!Q || Q.length === 0) return;
+  
+  const q = Q[indiceAtual];
+  const jaRespondida = respostas[indiceAtual] !== undefined;
+  
+  document.getElementById('tituloQuestao').innerText = `${indiceAtual + 1}. Questão (36º Exame da OAB)`;
+  document.getElementById('enunciadoQuestao').innerText = q[0];
+
+  const totalRespondidas = Object.keys(respostas).length;
+  let acertos = 0;
+  Q.forEach((item, idx) => {
+    if (respostas[idx] === item[2]) acertos++;
+  });
+
+  document.getElementById('placarAcertos').innerText = `Acertos: ${acertos}`;
+  document.getElementById('infoResp').innerText = `${totalRespondidas}/${Q.length} respondidas`;
+  
+  const pct = Math.round((totalRespondidas / Q.length) * 100);
+  document.getElementById('infoPct').innerText = `${pct}%`;
+  document.getElementById('barraProgresso').style.width = `${pct}%`;
+
+  const container = document.getElementById('alternativasContainer');
+  container.innerHTML = '';
+
+  q[1].forEach((altTexto, i) => {
+    const selecionada = respostas[indiceAtual] === i;
+    const isCorreta = i === q[2];
+
+    let classeStatus = '';
+    if (jaRespondida || finalizado) {
+      if (isCorreta) classeStatus += ' correta';
+      else if (selecionada) classeStatus += ' errada';
+    } else if (selecionada) {
+      classeStatus += ' selecionada';
+    }
+
+    const card = document.createElement('label');
+    card.className = `opcao-card${classeStatus}`;
+    
+    card.innerHTML = `
+      <input type="radio" name="opcao" value="${i}" ${selecionada ? 'checked' : ''} ${jaRespondida || finalizado ? 'disabled' : ''}>
+      <span class="texto-resposta">${String.fromCharCode(65 + i)}) ${altTexto}</span>
+    `;
+
+    card.onclick = () => {
+      if (!jaRespondida && !finalizado) {
+        respostas[indiceAtual] = i;
+        renderizar();
+      }
+    };
+
+    container.appendChild(card);
+  });
+
+  const divCmt = document.getElementById('comentario');
+  if ((jaRespondida || finalizado) && q[3]) {
+    divCmt.style.display = 'block';
+    const acertouEsta = respostas[indiceAtual] === q[2];
+    const statusIcone = acertouEsta ? "✅ <strong>VOCÊ ACERTOU!</strong>" : "❌ <strong>VOCÊ ERROU!</strong>";
+    divCmt.innerHTML = `${statusIcone}<br><br><strong>💡 Fundamentação / Comentário:</strong> ${q[3]}`;
+  } else {
+    divCmt.style.display = 'none';
+  }
+
+  const grid = document.getElementById('mapaGrid');
+  grid.innerHTML = '';
+  Q.forEach((item, index) => {
+    const btn = document.createElement('button');
+    let classeMapa = 'num-btn';
+    if (index === indiceAtual) classeMapa += ' atual';
+    if (respostas[index] !== undefined) {
+      classeMapa += ' respondida';
+      if (respostas[index] === item[2]) classeMapa += ' acertou';
+      else classeMapa += ' errou';
+    }
+
+    btn.className = classeMapa;
+    btn.innerText = index + 1;
+    btn.onclick = () => {
+      indiceAtual = index;
+      reiniciarTimerQuestao();
+      renderizar();
+    };
+    grid.appendChild(btn);
+  });
+
+  const btnProx = document.getElementById('btnProxima');
+  btnProx.innerText = (indiceAtual === Q.length - 1) ? 'VOLTAR AO INÍCIO ↺' : 'PRÓXIMA ➔';
+}
+
+function proxima() {
+  if (indiceAtual < Q.length - 1) {
+    indiceAtual++;
+  } else {
+    indiceAtual = 0;
+  }
+  reiniciarTimerQuestao();
+  renderizar();
+}
+
+function pular() {
+  if (indiceAtual < Q.length - 1) {
+    indiceAtual++;
+    reiniciarTimerQuestao();
+    renderizar();
+  }
+}
+
+function irPara() {
+  const val = parseInt(document.getElementById('irInput').value);
+  if (val >= 1 && val <= Q.length) {
+    indiceAtual = val - 1;
+    reiniciarTimerQuestao();
+    renderizar();
+  }
+}
+
+function finalizar() {
+  if (finalizado || confirm("Deseja encerrar o simulado e visualizar o resultado final?")) {
+    finalizado = true;
+    clearInterval(intervalGeral);
+    clearInterval(intervalQuestao);
+
+    let acertos = 0;
+    Q.forEach((q, idx) => {
+      if (respostas[idx] === q[2]) acertos++;
+    });
+
+    document.getElementById('areaQuestao').style.display = 'none';
+    const resBox = document.getElementById('resultado');
+    resBox.style.display = 'block';
+    resBox.innerHTML = `
+      <h2>${acertos >= Math.ceil(Q.length * 0.5) ? '🎉 APROVADO!' : '❌ NECESSITA DE REVISÃO'}</h2>
+      <p style="font-size:18px;">Você acertou <strong>${acertos}</strong> de <strong>${Q.length}</strong> questões.</p>
+      <button class="btn btn-proxima" onclick="location.reload()" style="margin-top:20px;">REFAZER SIMULADO</button>
+    `;
+    renderizar();
+  }
+}
+
+window.onload = function() {
+  iniciarTimers();
+  renderizar();
+};
+</script>
+
+</body>
+</html>
