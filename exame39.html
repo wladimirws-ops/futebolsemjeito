@@ -3,123 +3,474 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Exame 39 - Simulado OAB | Estilo FGV</title>
+<title>39º Exame da OAB - Simulado OAB Game & FGV</title>
 <style>
-*{box-sizing:border-box} body{font-family:Arial,sans-serif;background:#f0f2f5;margin:0;padding:15px}
-.card{max-width:800px;margin:auto;background:#fff;padding:22px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.1)}
-.top{display:flex;justify-content:space-between;font-weight:bold;color:#1a3a5a}
-h1{font-size:20px;color:#1a3a5a;text-align:center}
-.caso{background:#eef4ff;border-left:4px solid #1a3a5a;padding:14px;border-radius:8px;line-height:1.6;font-size:15px}
-.opt{border:1px solid #ddd;padding:12px;margin:8px 0;border-radius:8px;cursor:pointer}
-.opt.sel{background:#dbeafe;border-color:#2563eb}
-button{background:#1a3a5a;color:#fff;border:0;padding:12px 20px;border-radius:8px;width:100%;font-size:16px;margin-top:10px;cursor:pointer}
-.bar{height:8px;background:#ddd;border-radius:99px;overflow:hidden;margin:10px 0}.bar div{height:100%;background:#22c55e;width:0%}
-.jump{display:flex;gap:8px;margin:10px 0}.jump input{flex:1;padding:10px;border:1px solid #ccc;border-radius:8px}.jump button{width:auto;padding:10px 16px;margin:0}
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px 10px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f3f4f6;
+    color: #1f2937;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .quiz-container {
+    width: 100%;
+    max-width: 840px;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 28px 32px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+
+  .header-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1e293b;
+    color: #fff;
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .header-panel h1 { margin: 0; font-size: 20px; }
+  .header-stats { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  
+  .badge-stat {
+    background: #ffffff;
+    color: #1e293b;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 14px;
+  }
+
+  .badge-timer {
+    background: #ef4444;
+    color: #ffffff;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 14px;
+    font-family: monospace;
+  }
+
+  .questao-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .timer-questao {
+    background: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .busca-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .busca-bar input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  .busca-bar button {
+    background: #1e293b;
+    color: #fff;
+    border: none;
+    padding: 0 18px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .progresso-wrap { margin-bottom: 20px; }
+  .progresso-info { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .progresso-bar { height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+  .progresso-fill { height: 100%; background: #2563eb; transition: width .3s; }
+
+  .titulo-questao { font-size: 19px; font-weight: 700; color: #111827; margin: 0; }
+  .enunciado { font-size: 16px; line-height: 1.6; color: #374151; margin: 16px 0 20px 0; white-space: pre-line; }
+  .alternativas-lista { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+  
+  .opcao-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .opcao-card:hover { background-color: #f1f5f9; }
+  .opcao-card.selecionada { background-color: #eef2ff; border-color: #6366f1; }
+  .opcao-card.correta { background-color: #dcfce7 !important; border-color: #22c55e !important; color: #14532d; font-weight: 600; }
+  .opcao-card.errada { background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #7f1d1d; }
+  .opcao-card input[type="radio"] { margin-top: 3px; width: 18px; height: 18px; accent-color: #4f46e5; }
+  .texto-resposta { font-size: 15px; line-height: 1.5; color: #1f2937; }
+
+  .botoes-acoes { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+  .btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 800;
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: opacity 0.2s;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn-proxima { background-color: #15803d; }
+  .btn-pular { background-color: #ff8c00; }
+  .btn-finalizar { background-color: #4b5563; }
+
+  .comentario-box {
+    margin-bottom: 24px;
+    padding: 16px;
+    background-color: #fffbeb;
+    border: 1px solid #fef3c7;
+    border-radius: 10px;
+    color: #92400e;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .mapa-container { background: #f8fafc; padding: 16px; border-radius: 12px; border: 1px solid #e2e8f0; }
+  .mapa-container p { margin: 0 0 10px 0; font-weight: 700; font-size: 14px; color: #475569; }
+  .grid-numeros { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
+  .num-btn { padding: 8px 0; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; font-weight: 700; font-size: 13px; }
+  .num-btn.respondida { background: #dbeafe; border-color: #2563eb; color: #1e40af; }
+  .num-btn.atual { outline: 2px solid #0f172a; }
+  .num-btn.acertou { background: #dcfce7; border-color: #22c55e; color: #14532d; }
+  .num-btn.errou { background: #fee2e2; border-color: #ef4444; color: #7f1d1d; }
+
+  .resultado-box { text-align: center; padding: 20px; }
+  .voltar-menu { display: inline-block; margin-top: 15px; color: #1e293b; font-weight: bold; text-decoration: none; }
 </style>
 </head>
 <body>
-<div class="card">
-<div class="top"><span>Exame 39 - Simulado OAB</span><span id="placar">Acertos: 0</span></div>
-<h1>Simulado Estilo FGV - Interpretação</h1>
-<div class="jump"><input id="irInput" type="number" min="1" max="80" placeholder="Ir para questão (1-80)"><button onclick="irPara()">Ir ➜</button></div>
-<div class="bar"><div id="prog"></div></div>
-<p id="num"></p>
-<div class="caso" id="caso"></div>
-<div id="opts"></div>
-<button onclick="proxima()">Próxima ➜</button>
-<p id="res" style="text-align:center;font-weight:bold"></p>
+
+<div class="quiz-container">
+  <header class="header-panel">
+    <div>
+      <h1 id="tituloExame">39º Exame da OAB</h1>
+    </div>
+    <div class="header-stats">
+      <span class="badge-stat" id="placarAcertos">Acertos: 0</span>
+      <span class="badge-timer" id="timerGeral" title="Tempo total da prova">⏱ 05:00:00</span>
+    </div>
+  </header>
+
+  <div class="busca-bar">
+    <input id="irInput" type="number" min="1" max="80" placeholder="Ir direto para a questão (1-80)">
+    <button onclick="irPara()">Ir ➜</button>
+  </div>
+
+  <div class="progresso-wrap">
+    <div class="progresso-info">
+      <span id="infoResp">0 respondidas</span>
+      <span id="infoPct">0%</span>
+    </div>
+    <div class="progresso-bar">
+      <div class="progresso-fill" id="barraProgresso" style="width:0%"></div>
+    </div>
+  </div>
+
+  <div id="resultado" class="resultado-box" style="display:none"></div>
+
+  <div id="areaQuestao">
+    <div class="questao-header">
+      <h2 class="titulo-questao" id="tituloQuestao"></h2>
+      <div class="timer-questao" title="Tempo nesta questão">
+        ⏳ Nesta questão: <span id="timerQuestao">00:00</span>
+      </div>
+    </div>
+
+    <p class="enunciado" id="enunciadoQuestao"></p>
+
+    <div class="alternativas-lista" id="alternativasContainer"></div>
+
+    <div id="comentario" class="comentario-box" style="display:none"></div>
+
+    <div class="botoes-acoes">
+      <button class="btn btn-proxima" id="btnProxima" onclick="proxima()">PRÓXIMA ➔</button>
+      <button class="btn btn-pular" id="btnPular" onclick="pular()">⏭ PULAR SEM RESPONDER</button>
+      <button class="btn btn-finalizar" id="btnFinalizar" onclick="finalizar()">FINALIZAR SIMULADO</button>
+    </div>
+  </div>
+
+  <div class="mapa-container">
+    <p>Mapa de Questões (Clique para navegar):</p>
+    <div class="grid-numeros" id="mapaGrid"></div>
+  </div>
+
+  <div style="text-align: center;">
+    <a href="index.html" class="voltar-menu">⬅ Voltar para o Menu Principal</a>
+  </div>
 </div>
+
 <script>
-const Q=[
-{t:"Ana, advogada inscrita na OAB/SP, foi procurada por Pedro, que deseja propor ação contra seu ex-sócio. Pedro propõe pagar os honorários apenas se vencer a causa, mediante contrato de quota litis de 40% sobre o valor recebido.",q:"Sobre os honorários de quota litis, assinale a correta:",o:["É vedado em qualquer hipótese.","É permitido, desde que o percentual não seja abusivo e não haja aviltamento, observadas as regras do Estatuto.","Só é permitido em causas trabalhistas.","É permitido apenas se o cliente for hipossuficiente."],a:1},
-{t:"Carlos, prefeito de um município, editou decreto proibindo a realização de cultos religiosos em praças públicas, sob argumento de perturbação do sossego. Um grupo religioso impetrou mandado de segurança.",q:"Diante do caso, assinale a correta:",o:["O decreto é válido, pois o sossego prevalece.","A liberdade de crença é absoluta.","O decreto viola a liberdade de religião, pois a limitação deve ser proporcional e prevista em lei, não por mero decreto.","Apenas cultos majoritários são protegidos."],a:2},
-{t:"Mariana vendeu seu carro a João por R$ 40.000,00, afirmando que estava em perfeito estado. Uma semana depois, João descobriu defeito oculto no motor, que já existia na época da venda e tornava o carro impróprio.",q:"Nesse caso, João poderá:",o:["Apenas pedir desconto.","Rejeitar a coisa e pedir a redibição, ou abatimento do preço, por vício redibitório.","Nada fazer, pois comprou no estado em que se encontra.","Pedir apenas danos morais."],a:1},
-{t:"Rafael, empregado há 3 anos, foi dispensado sem justa causa. Ele nunca gozou férias. A empresa alega que ele perdeu o direito porque não pediu no prazo.",q:"Sobre as férias, é correto afirmar:",o:["O empregado perde o direito se não requerer.","O direito a férias é do empregado e o período de concessão é do empregador, sendo devida indenização se não concedidas.","Férias só após 5 anos.","A empresa pode converter tudo em dinheiro."],a:1},
-{t:"Lucas, de 19 anos, subtraiu o celular de uma colega, mediante grave ameaça com uma faca de brinquedo, que parecia verdadeira. A vítima entregou o bem por medo.",q:"A conduta configura:",o:["Furto, pois a faca era de brinquedo.","Roubo, pois a grave ameaça, ainda que com instrumento ineficaz, caracteriza o delito.","Estelionato.","Apenas constrangimento ilegal."],a:1},
-{t:"Fernanda alugou um apartamento por 30 meses. Após 12 meses, o locador pediu o imóvel alegando que precisa para uso próprio, sem notificação.",q:"Assinale a correta:",o:["O locador pode retomar a qualquer tempo.","Durante o prazo, o locador só pode retomar nas hipóteses legais.","O locatário deve sair em 15 dias.","O contrato não tem prazo mínimo."],a:1},
-{t:"Paulo foi abordado por policiais que, sem mandado e sem fundada suspeita, entraram em sua casa e apreenderam documentos em seu quarto.",q:"A prova obtida é:",o:["Válida, pois a polícia pode entrar sempre.","Ilícita, pois violou a inviolabilidade do domicílio, salvo flagrante ou consentimento.","Válida se o documento for importante.","Válida apenas à noite."],a:1},
-{t:"Uma empresa publicou anúncio de emprego exigindo apenas candidatos do sexo masculino, com até 30 anos, para cargo de vendedor.",q:"O anúncio é:",o:["Válido.","Discriminatório e viola a igualdade e as normas trabalhistas.","Válido apenas para vendas.","Válido se pagar salário maior."],a:1},
-{t:"Júlia, advogada, recebeu procuração, renunciou ao mandato sem comunicar o cliente e abandonou o processo, deixando o prazo correr.",q:"A conduta de Júlia:",o:["É lícita.","Viola o dever de zelo e pode gerar responsabilidade, pois deve comunicar e aguardar 10 dias.","É permitida se devolver os documentos depois de 1 ano.","Não gera consequência."],a:1},
-{t:"Marcos firmou contrato de compra e venda de imóvel, pagou 90% do valor, mas o vendedor se recusou a outorgar a escritura alegando arrependimento.",q:"Marcos pode:",o:["Apenas pedir o dinheiro de volta.","Exigir o cumprimento forçado, por meio de adjudicação compulsória.","Nada fazer.","Invadir o imóvel."],a:1},
-{t:"Em audiência trabalhista, o preposto da empresa faltou, sem justificativa. O juiz aplicou a revelia.",q:"A consequência da ausência do reclamado é:",o:["Apenas adiamento.","Revelia e confissão quanto à matéria de fato.","Extinção do processo.","Multa de 1% apenas."],a:1},
-{t:"Beatriz, de 17 anos, comprou um celular parcelado sem autorização dos pais. Os pais querem anular o negócio.",q:"O negócio é:",o:["Válido, pois ela tem 17 anos.","Anulável, por incapacidade relativa, podendo ser anulado pelos responsáveis.","Nulo.","Válido se ela tiver dinheiro próprio."],a:1},
-{t:"Um deputado estadual apresentou projeto de lei para criar um novo tributo municipal. O projeto foi aprovado e sancionado.",q:"O projeto é:",o:["Válido.","Inconstitucional, pois compete privativamente ao Município legislar sobre tributo municipal, com iniciativa do Executivo local.","Válido se o governador concordar.","Válido apenas para tributos federais."],a:1},
-{t:"João foi preso em flagrante por furto. Na delegacia, ele pediu para falar com advogado, mas o delegado negou e o interrogou sem defensor.",q:"O interrogatório:",o:["É válido.","É nulo, pois viola o direito à assistência de advogado e ao silêncio.","É válido se ele confessar.","É válido se houver duas testemunhas."],a:1},
-{t:"Uma loja vendeu produto com defeito e se recusou a trocar. O consumidor reclamou após 40 dias da compra, de produto não durável.",q:"Sobre a decadência:",o:["O prazo é de 90 dias para não duráveis.","O prazo para reclamar de vício em produto não durável é de 30 dias.","Não há prazo.","O prazo é de 5 anos sempre."],a:1},
-{t:"Pedro, motorista de aplicativo, sofreu acidente enquanto trabalhava e ficou 20 dias afastado. A plataforma alega que ele não é empregado.",q:"Para caracterizar vínculo, é necessário:",o:["Apenas trabalhar com aplicativo.","Pessoalidade, onerosidade, não eventualidade e subordinação.","Ter carteira desde o primeiro dia.","Trabalhar 8h por dia."],a:1},
-{t:"Cláudia, servidora pública, foi demitida após processo administrativo em que não pôde apresentar defesa.",q:"A demissão é:",o:["Válida.","Nula, por violação ao contraditório e à ampla defesa.","Válida se o chefe concordar.","Válida se houver sindicância."],a:1},
-{t:"Antônio emprestou R$ 10.000,00 a José, com juros de 20% ao mês. José não pagou e Antônio cobra na Justiça.",q:"Os juros são:",o:["Válidos, pois foi combinado.","Abusivos e podem ser revisados, pois a onerosidade excessiva viola a função social.","Válidos se houver contrato escrito.","Válidos apenas para bancos."],a:1},
-{t:"Uma empresa demitiu uma empregada grávida, sabendo da gravidez, sem justa causa.",q:"A empregada tem direito a:",o:["Apenas seguro-desemprego.","Estabilidade provisória desde a confirmação da gravidez até 5 meses após o parto, com reintegração ou indenização.","Nenhum direito.","Apenas aviso prévio."],a:1},
-{t:"Ricardo foi condenado por roubo. Após cumprir a pena, praticou novo furto 2 anos depois.",q:"Ricardo é:",o:["Reincidente, pois praticou novo crime após condenação definitiva, dentro do prazo legal.","Primário.","Não pode ser punido de novo.","Apenas se o crime for igual."],a:0},
-{t:"Larissa, advogada, publicou em redes sociais propaganda com valores de honorários e promessa de resultados garantidos.",q:"A publicidade:",o:["É permitida.","Viola o Código de Ética, que veda mercantilização, promessa de resultados e menção a valores.","É permitida se for famosa.","É permitida apenas no Instagram."],a:1},
-{t:"Um município criou lei proibindo a entrada de caminhões de outra cidade, para proteger o comércio local.",q:"A lei é:",o:["Válida.","Inconstitucional, pois viola a livre circulação e a livre iniciativa.","Válida se houver pedágio.","Válida se o prefeito aprovar."],a:1},
-{t:"Felipe comprou um imóvel na planta. A construtora atrasou a entrega em 2 anos, sem justificativa.",q:"Felipe pode:",o:["Apenas esperar.","Rescindir o contrato e pedir devolução dos valores, além de indenização, por inadimplemento.","Nada fazer.","Pagar multa."],a:1},
-{t:"Em processo penal, o juiz condenou o réu com base apenas em depoimento de testemunha que não foi ouvida em juízo, sem outras provas.",q:"A condenação:",o:["É válida.","Viola o contraditório, pois prova só do inquérito não pode fundamentar condenação isoladamente.","É válida se o réu for confesso.","É válida se o juiz quiser."],a:1},
-{t:"Uma empregada doméstica trabalhou 3 anos sem carteira, sem férias e 13º.",q:"A empregada doméstica:",o:["Não tem direitos.","Tem direitos garantidos pela Constituição, como férias, 13º e FGTS.","Só tem salário.","Só se trabalhar 8h."],a:1},
-{t:"Gabriel, menor de 18 anos, foi apreendido por ato infracional análogo a roubo. A autoridade quer aplicar pena de prisão.",q:"Para adolescente, a medida correta é:",o:["Prisão igual a adulto.","Medida socioeducativa, prevista no ECA, e não pena.","Apenas advertência.","Internação obrigatória por 10 anos."],a:1},
-{t:"Uma empresa de telefonia cobrou de um consumidor um serviço que ele nunca contratou.",q:"O consumidor:",o:["Deve pagar.","Pode pedir devolução em dobro do valor pago indevidamente, salvo engano justificável.","Só pode pedir valor simples.","Não pode reclamar."],a:1},
-{t:"Hugo, advogado, foi contratado para defender um cliente, mas descobriu que já havia atuado para a parte contrária no mesmo processo.",q:"Hugo deve:",o:["Continuar.","Recusar / renunciar, por conflito de interesses e impedimento ético.","Atuar para os dois lados.","Cobrar o dobro."],a:1},
-{t:"O presidente editou medida provisória sobre matéria já regulamentada por lei, sem urgência e relevância.",q:"A MP é:",o:["Válida.","Inconstitucional, por ausência dos pressupostos de urgência e relevância.","Válida se o Congresso aprovar em 1 dia.","Válida apenas em ano eleitoral."],a:1},
-{t:"Sofia alugou um carro e bateu por culpa exclusiva de terceiro que avançou o sinal. A locadora cobra de Sofia.",q:"A responsabilidade é:",o:["De Sofia.","Do terceiro que causou o acidente, por culpa exclusiva.","Da locadora sempre.","De ninguém."],a:1},
-{t:"Dona Maria, idosa de 78 anos, foi ao banco e o gerente fez ela assinar contrato de empréstimo consignado que ela não entendeu, descontando 40% da aposentadoria.",q:"O contrato:",o:["É válido, pois ela assinou.","Pode ser anulado/revisado, pois houve vício de consentimento e violação ao dever de informação ao consumidor hipervulnerável.","É válido se o banco devolver 10%.","É válido apenas para idosos."],a:1},
-{t:"Carlos foi demitido por justa causa por ter faltado 3 dias seguidos sem justificativa. A empresa não fez advertência antes.",q:"A justa causa:",o:["É válida sempre.","Deve observar a proporcionalidade e gradação das penalidades; falta isolada, sem gravidade, pode ser desproporcional.","É válida se ele faltar 1 dia.","É válida se o patrão não gostar dele."],a:1},
-{t:"Uma loja anunciou '50% de desconto em tudo' mas na hora do pagamento cobrou o preço cheio, alegando erro de sistema.",q:"O consumidor:",o:["Deve pagar o preço cheio.","Tem direito ao cumprimento da oferta, pois a publicidade vincula o fornecedor.","Não pode reclamar.","Só pode reclamar se tiver print."],a:1},
-{t:"João e Maria viviam em união estável há 5 anos. João morreu e a família dele quer tirar Maria da casa, alegando que ela não era casada.",q:"Maria:",o:["Não tem direito nenhum.","Tem direitos sucessórios e de meação como companheira, equiparados ao cônjuge.","Só tem direito se tiver filhos.","Só tem direito se registrar em cartório."],a:1},
-{t:"Um policial prendeu um homem em sua casa à noite, sem mandado, por suspeita de ter furtado uma bicicleta há 1 mês.",q:"A prisão é:",o:["Válida.","Ilegal, pois o domicílio é inviolável à noite, salvo flagrante, desastre ou para prestar socorro.","Válida se for antes das 22h.","Válida se o policial suspeitar."],a:1},
-{t:"Empresa de ônibus demitiu motorista que se recusou a fazer horas extras além do limite legal, alegando insubordinação.",q:"A demissão:",o:["É válida.","É abusiva, pois o empregado pode recusar horas extras além do limite legal.","É válida se ele for o único motorista.","É válida se pagar adicional."],a:1},
-{t:"Pedro comprou um terreno de um corretor que não era dono do imóvel. O verdadeiro dono apareceu e pediu o terreno de volta.",q:"Pedro:",o:["Fica com o terreno, pois pagou.","Pode perder o terreno, mas tem direito a indenização contra quem vendeu coisa alheia.","Não pode reclamar.","Pode invadir outro terreno."],a:1},
-{t:"Uma advogada divulgou em grupo de WhatsApp dados do processo de seu cliente, que corria em segredo de justiça.",q:"A conduta:",o:["É permitida.","Viola o sigilo profissional e o segredo de justiça, podendo gerar sanção ética.","É permitida se o cliente for famoso.","É permitida se for em grupo fechado."],a:1},
-{t:"O Estado desapropriou um terreno para construir escola, mas nunca pagou a indenização ao dono.",q:"O dono:",o:["Perdeu o terreno sem direito.","Tem direito à indenização prévia, justa e em dinheiro, e pode cobrar judicialmente.","Só pode reclamar após 10 anos.","Não pode reclamar de desapropriação."],a:1},
-{t:"Lucas, empregado, sofreu acidente de trabalho por falta de EPI, que a empresa não forneceu. Ele ficou com sequela.",q:"A empresa:",o:["Não tem culpa.","Responde por indenização, pois tem dever de garantir segurança e fornecer EPI.","Só paga se ele pedir.","Só paga INSS."],a:1},
-{t:"Uma mulher foi agredida pelo companheiro e pediu medida protetiva. O juiz negou alegando que ela não fez boletim de ocorrência.",q:"A decisão está:",o:["Correta.","Errada, pois a medida protetiva pode ser concedida com base na palavra da vítima e não depende de BO.","Correta se ela voltar com ele.","Correta se não houver testemunha."],a:1},
-{t:"Um candidato foi reprovado em concurso público por ter tatuagem visível, embora o edital não proibisse.",q:"A reprovação é:",o:["Válida.","Ilegal, pois não pode haver restrição sem previsão legal e razoável.","Válida se a tatuagem for grande.","Válida se o cargo for policial."],a:1},
-{t:"Joana emprestou seu nome para um amigo abrir empresa. A empresa faliu e os credores cobram de Joana.",q:"Joana:",o:["Não responde, pois só emprestou o nome.","Pode responder, pois ao figurar como sócia assumiu responsabilidades.","Só responde se for parente.","Nunca responde."],a:1},
-{t:"Um banco negou abertura de conta para um cliente por ele morar em bairro periférico.",q:"A conduta do banco é:",o:["Válida, pois banco escolhe cliente.","Discriminatória e abusiva, violando a dignidade e o acesso a serviços essenciais.","Válida se ele não tiver renda.","Válida se for banco privado."],a:1},
-{t:"Marcos foi multado por dirigir sem CNH, mas ele tinha CNH, apenas esqueceu em casa.",q:"A infração:",o:["É a mesma de dirigir sem habilitação.","É infração leve por não portar documento, diferente de não ser habilitado.","Não existe multa.","É crime."],a:1},
-{t:"Uma escola particular expulsou aluno por ele ter reprovado 2 vezes, sem dar direito de defesa.",q:"A expulsão é:",o:["Válida.","Nula, pois viola o contraditório e o direito à educação.","Válida se ele for indisciplinado.","Válida se os pais concordarem."],a:1},
-{t:"Paulo, advogado, cobrou honorários 10 vezes acima da tabela da OAB, sem justificar, de cliente idoso e doente.",q:"A cobrança:",o:["É permitida.","É abusiva e viola a moderação dos honorários e o Código de Ética.","É permitida se o cliente assinar.","É permitida se for causa ganha."],a:1},
-{t:"Uma empresa de plano de saúde negou cobertura de cirurgia de urgência alegando carência, embora o contrato previsse urgência.",q:"A negativa é:",o:["Válida.","Abusiva, pois em urgência/emergência não pode negar cobertura essencial.","Válida se o cliente tiver 1 mês de plano.","Válida se for cirurgia cara."],a:1},
-{t:"Fernando, servidor, foi acusado de corrupção. No processo, a única prova foi uma conversa gravada por um colega sem autorização judicial.",q:"A gravação:",o:["É válida sempre.","Pode ser ilícita se feita por terceiro sem autorização, devendo ser analisada a licitude da prova.","É válida se ele for culpado.","É válida se for no trabalho."],a:1},
-{t:"Uma vizinha construiu um muro invadindo 1 metro do terreno do vizinho. O vizinho descobriu 2 anos depois.",q:"O vizinho pode:",o:["Nada fazer.","Pedir a demolição / reintegração, pois invasão não gera direito automático.","Esperar 10 anos.","Invadir o terreno dela também."],a:1},
-{t:"Em uma eleição, um candidato distribuiu cestas básicas em troca de votos.",q:"A conduta configura:",o:["Propaganda normal.","Captação ilícita de sufrágio / compra de votos, podendo gerar cassação.","É permitida se for cesta pequena.","É permitida se for antes da eleição."],a:1},
-{t:"Uma empregada foi chamada de apelido ofensivo pelo chefe todos os dias, na frente de todos, e pediu demissão.",q:"Ela pode:",o:["Apenas pedir demissão.","Pedir rescisão indireta por assédio moral e indenização.","Nada fazer.","Apenas trocar de setor."],a:1},
-{t:"Carlos vendeu um produto pela internet. O cliente se arrependeu em 5 dias e pediu devolução.",q:"O cliente:",o:["Não pode devolver.","Tem direito de arrependimento em 7 dias nas compras fora do estabelecimento, com devolução integral.","Só pode trocar.","Só pode devolver se tiver defeito."],a:1},
-{t:"Um réu foi absolvido por falta de provas. O Ministério Público quer recorrer alegando que o juiz errou.",q:"O recurso:",o:["É proibido.","É permitido, pois a acusação pode recorrer da absolvição, respeitado o devido processo.","É proibido se for réu primário.","É proibido se não houver testemunha."],a:1},
-{t:"Maria, gestante, foi contratada por contrato temporário de 3 meses. No fim, a empresa não renovou por causa da gravidez.",q:"Maria tem:",o:["Nenhum direito.","Estabilidade provisória da gestante, mesmo em contrato temporário, conforme entendimento do STF.","Apenas salário.","Apenas se for concursada."],a:1},
-{t:"Um advogado foi contratado para fazer um acordo, mas fez o acordo sem autorização do cliente, prejudicando-o.",q:"O acordo é:",o:["Válido.","Pode ser anulado, pois o advogado precisa de poderes especiais para transigir.","Válido se for bom para o cliente.","Válido se o juiz homologar."],a:1},
-{t:"Uma prefeitura cobrou IPTU de um templo religioso, usado apenas para cultos.",q:"A cobrança é:",o:["Válida.","Inconstitucional, pois há imunidade tributária para templos de qualquer culto.","Válida se o templo for pequeno.","Válida se for igreja católica."],a:1},
-{t:"João foi preso por não pagar pensão alimentícia. Ele alega que está desempregado e não pode pagar.",q:"A prisão civil por alimentos:",o:["É proibida.","É permitida, pois é a única prisão civil admitida, salvo se comprovada impossibilidade absoluta.","É proibida se ele for pai.","É permitida apenas se ele for rico."],a:1},
-{t:"Uma empresa demitiu 100 funcionários sem negociar com o sindicato, em plena pandemia, alegando crise.",q:"A demissão em massa:",o:["É livre.","Deve observar a negociação coletiva e o diálogo social, sob pena de nulidade, conforme entendimento atual.","É livre se a empresa estiver em crise.","É livre se pagar verbas."],a:1},
-{t:"Um casal se divorciou. O pai não paga pensão e não visita o filho há 1 ano, sem justificativa.",q:"O pai pode:",o:["Ser preso sempre.","Responder por abandono afetivo e ter a guarda revisada, além de execução da pensão.","Nada acontecer.","Perder a guarda automaticamente."],a:1},
-{t:"Uma farmácia vendeu remédio vencido para um idoso, que passou mal.",q:"A farmácia:",o:["Não tem culpa.","Responde objetivamente pelo defeito do produto e deve indenizar.","Só responde se o idoso provar culpa.","Só responde se houver receita."],a:1},
-{t:"Um candidato a advogado foi reprovado no Exame da OAB e alega que a prova foi anulada sem motivo.",q:"Ele pode:",o:["Nada fazer.","Interpor recurso administrativo e, se necessário, ação judicial para anulação de questão viciada.","Pedir para passar direto.","Pedir para fazer outra prova grátis."],a:1},
-{t:"Um condômino fez obra que prejudicou a estrutura do prédio, rachando a parede do vizinho.",q:"O condômino:",o:["Não responde.","Responde pelos danos causados e deve reparar, além de poder ser multado pelo condomínio.","Só responde se for engenheiro.","Só responde se o síndico autorizar."],a:1},
-{t:"Uma empresa de aplicativo bloqueou o motorista sem explicar o motivo e sem dar defesa.",q:"O bloqueio:",o:["É livre.","Deve observar o contraditório e a transparência, pois há relação contratual.","É livre se o motorista for novo.","É livre se for por avaliação baixa."],a:1},
-{t:"Um juiz julgou um processo em que era amigo íntimo de uma das partes, sem se declarar impedido.",q:"A sentença é:",o:["Válida.","Nula, pois há causa de impedimento/suspeição que compromete a imparcialidade.","Válida se ele for justo.","Válida se ninguém reclamar."],a:1},
-{t:"Uma mulher descobriu que seu marido abriu conta em seu nome e fez empréstimos sem ela saber.",q:"Os empréstimos:",o:["São válidos.","Podem ser anulados, pois houve falsidade e ausência de consentimento.","São válidos se ele for marido.","São válidos se ele pagar."],a:1},
-{t:"Um empregado trabalhou 12h por dia, sem intervalo, durante 6 meses, e desenvolveu doença ocupacional.",q:"O empregado tem direito a:",o:["Apenas salário.","Indenização por danos e horas extras, pois houve violação às normas de saúde e jornada.","Apenas adicional noturno.","Nada, pois ele aceitou."],a:1},
-{t:"Um município proibiu a venda de bebidas alcoólicas após 22h, sem lei, apenas por decreto do prefeito.",q:"O decreto é:",o:["Válido.","Ilegal, pois restrição à liberdade econômica e individual exige lei formal.","Válido se for para segurança.","Válido se a câmara concordar depois."],a:1},
-{t:"Uma cliente contratou advogada para divórcio, mas a advogada passou a defender o ex-marido em outro processo sobre os mesmos bens.",q:"A advogada:",o:["Pode atuar.","Está impedida por conflito de interesses e quebra de fidelidade.","Pode atuar se cobrar menos.","Pode atuar se o ex pagar mais."],a:1},
-{t:"Um jovem de 20 anos foi abordado e confessou crime após ser ameaçado de agressão por policiais.",q:"A confissão é:",o:["Válida.","Nula, pois obtida mediante coação, violando o direito ao silêncio e à não autoincriminação.","Válida se ele for culpado.","Válida se houver testemunha."],a:1},
-{t:"Uma loja se recusou a vender para um cliente negro, alegando que não tinha o produto, mas vendeu para outro cliente branco logo depois.",q:"A conduta configura:",o:["Liberdade de vender.","Discriminação racial, crime e dano moral, violando a igualdade.","É permitida se a loja for particular.","É permitida se o gerente não gostar."],a:1},
-{t:"Um trabalhador rural trabalhou sem registro, 6 dias por semana, sem folga, por 2 anos.",q:"Ele tem direito a:",o:["Nenhum.","Todos os direitos trabalhistas, como urbano, incluindo repouso semanal e horas extras.","Apenas salário.","Apenas se for registrado."],a:1},
-{t:"Uma empresa faliu e não pagou os salários dos últimos 3 meses. Os empregados querem receber antes dos bancos.",q:"Os créditos trabalhistas:",o:["Ficam por último.","Têm preferência sobre créditos tributários e bancários, até certo limite legal.","Não têm preferência.","Só recebem se sobrar."],a:1},
-{t:"Um pai registrou o filho, mas depois descobriu que não era pai biológico e quer anular o registro.",q:"Ele:",o:["Pode anular sempre.","A paternidade socioafetiva pode prevalecer sobre a biológica, se houver vínculo afetivo consolidado.","Nunca pode anular.","Pode anular se pagar pensão."],a:1},
-{t:"Uma universidade cobrou taxa para emitir diploma, mesmo o aluno tendo pago todas as mensalidades.",q:"A cobrança é:",o:["Válida.","Abusiva, pois a emissão de diploma integra o serviço educacional contratado.","Válida se for taxa pequena.","Válida se for universidade particular."],a:1},
-{t:"Um advogado publicou petição com ofensas pessoais ao juiz, chamando-o de corrupto, sem provas.",q:"A conduta:",o:["É liberdade de expressão.","Viola a ética, pois o advogado deve agir com urbanidade, sem ofensas, podendo ser sancionado.","É permitida se ele estiver bravo.","É permitida se for verdade."],a:1},
-{t:"Uma pessoa foi condenada por furto e cumpriu pena. Anos depois, prestou concurso e foi eliminada por antecedentes criminais, mesmo reabilitada.",q:"A eliminação:",o:["É válida.","Pode ser ilegal, pois a reabilitação apaga os efeitos penais e não pode gerar discriminação eterna.","É válida se o cargo for público.","É válida se o crime for grave."],a:1},
-{t:"Um locatário pintou o apartamento de outra cor sem autorização e quebrou uma parede.",q:"O locatário:",o:["Não responde.","Deve reparar o dano e pode responder por benfeitoria não autorizada.","Pode fazer o que quiser.","Só responde se o dono ver."],a:1},
-{t:"Um empresário sonegou impostos por 5 anos, omitindo receitas. A Receita descobriu e cobrou multa.",q:"A conduta:",o:["É apenas erro.","Configura crime tributário e infração administrativa, podendo gerar multa e processo penal.","É permitida se ele pagar depois.","É apenas dívida."],a:1},
-{t:"Uma gestante foi demitida e a empresa alega que não sabia da gravidez.",q:"A estabilidade:",o:["Depende do conhecimento do empregador.","Independe do conhecimento do empregador, bastando a gravidez na data da dispensa.","Não existe.","Depende de aviso prévio."],a:1}
+const Q = [
+  [
+    "A advogada Patrícia foi constituída por Eduardo para defendê-lo em ação penal. No curso do processo, Patrícia constatou divergências inconciliáveis com o cliente quanto à estratégia defensiva e decidiu renunciar ao mandato. De acordo com o Estatuto da OAB (Lei 8.906/94):",
+    [
+      "A advogada deve notificar expressamente o cliente e continuará a representá-lo nos 10 (dez) dias seguintes à notificação, salvo se for substituída antes.",
+      "A renúncia produz efeitos imediatos, ficando a advogada isenta de praticar qualquer ato processual a partir da assinatura do termo de renúncia nos autos.",
+      "A advogada necessita de prévia concordância do juiz da causa para homologar a renúncia, sob pena de incorrer em infração disciplinar por abandono de causa.",
+      "O prazo de representação obrigatória após a notificação da renúncia é de 15 (quinze) dias úteis, contados da juntada do comprovante nos autos do processo."
+    ],
+    0,
+    "Art. 5º, § 3º do EAOAB: O advogado que renunciar ao mandato continuará representando o mandante nos 10 (dez) dias seguintes à notificação da renúncia, desde que não seja substituído antes do término desse prazo."
+  ],
+  [
+    "O Município Y editou lei municipal instituindo taxa para custear o serviço de iluminação pública local. Sobre a constitucionalidade da referida exigência tributária, assinale a afirmativa correta:",
+    [
+      "É constitucional, pois os Municípios possuem competência plena para instituir taxas sobre serviços públicos universais prestados à coletividade.",
+      "É inconstitucional, pois a iluminação pública é serviço indivisível que não pode ser custeado por taxa, sendo adequada a COSIP (Súmula Vinculante 41 do STF).",
+      "É constitucional, desde que o valor fixado na taxa municipal seja proporcional ao número de lâmpadas existentes no logradouro do contribuinte.",
+      "É inconstitucional apenas se o valor cobrado for superior à taxa estadual equivalente aplicável aos serviços de energia elétrica residencial."
+    ],
+    1,
+    "Súmula Vinculante 41 do STF: O serviço de iluminação pública não pode ser remunerado mediante taxa. O custeio deve ser feito via COSIP (Art. 149-A da CF)."
+  ],
+  [
+    "Renato, dirigindo de forma imprudente e acima da velocidade permitida na via, atropelou um pedestre na faixa de travessia, causando-lhe lesões corporais graves. Sobre o tipo penal e a conduta de Renato:",
+    [
+      "Renato responde por lesão corporal culposa na direção de veículo automotor, com causa de aumento por ter atingido a vítima na faixa de pedestres.",
+      "Renato responde por lesão corporal dolosa por dolo eventual, vedada qualquer concessão de benefícios previstos no Código de Trânsito Brasileiro.",
+      "A conduta é atípica na esfera penal, gerando exclusivamente o dever de indenizar a vítima pelos danos materiais e morais na esfera civil.",
+      "Renato responde por tentativa de homicídio culposo, sujeitando-se às penas da legislação penal comum com acréscimo de um terço."
+    ],
+    0,
+    "Art. 303, § 1º c/c Art. 302, § 1º, II do CTB: Trata-se de lesão corporal culposa na direção de veículo automotor com a majorante de cometer a infração na faixa de pedestres."
+  ]
 ];
-let p = new URLSearchParams(location.search);
-let idx = p.get('q') ? parseInt(p.get('q'))-1 : 0;
-let acertos=0, sel=-1;
-function mostra(){ const q=Q[idx]; document.getElementById('num').innerText=`Questão ${idx+1} de 80`; document.getElementById('caso').innerText=q.t+"\n\n"+q.q; document.getElementById('prog').style.width=((idx)/80*100)+'%'; document.getElementById('placar').innerText=`Acertos: ${acertos}`; document.getElementById('res').innerText=''; sel=-1; document.getElementById('opts').innerHTML=q.o.map((o,i)=>`<div class="opt" onclick="escolher(${i},this)">${String.fromCharCode(65+i)}) ${o}</div>`).join('');}
-function escolher(i,el){ sel=i; document.querySelectorAll('.opt').forEach(e=>e.classList.remove('sel')); el.classList.add('sel');}
-function irPara(){ let n=parseInt(document.getElementById('irInput').value); if(n>=1 && n<=80){ idx=n-1; mostra(); } else alert('Digite de 1 a 80'); }
-function proxima(){ if(sel==-1){alert('Escolha uma alternativa!');return;} if(sel==Q[idx].a){acertos++; document.getElementById('res').innerText='✅ Correta!';} else {document.getElementById('res').innerText='❌ Errada! Correta: '+String.fromCharCode(65+Q[idx].a);} setTimeout(()=>{ idx++; if(idx>=Q.length){alert(`Fim! Você acertou ${acertos} de 80`); idx=0; acertos=0;} mostra(); },900); }
-mostra();
+
+let indiceAtual = 0;
+let respostas = {};
+let finalizado = false;
+
+let tempoGeralSegundos = 5 * 60 * 60;
+let tempoQuestaoSegundos = 0;
+let intervalGeral = null;
+let intervalQuestao = null;
+
+function formatarTempo(s) {
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const seg = s % 60;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(seg).padStart(2, '0')}`;
+}
+
+function formatarTempoCurto(s) {
+  const m = Math.floor(s / 60);
+  const seg = s % 60;
+  return `${String(m).padStart(2, '0')}:${String(seg).padStart(2, '0')}`;
+}
+
+function iniciarTimers() {
+  clearInterval(intervalGeral);
+  clearInterval(intervalQuestao);
+
+  intervalGeral = setInterval(() => {
+    if (!finalizado && tempoGeralSegundos > 0) {
+      tempoGeralSegundos--;
+      const elemGeral = document.getElementById('timerGeral');
+      if (elemGeral) elemGeral.innerText = "⏱ " + formatarTempo(tempoGeralSegundos);
+    } else if (tempoGeralSegundos === 0 && !finalizado) {
+      alert("O tempo regulamentar da prova encerrou!");
+      finalizar();
+    }
+  }, 1000);
+
+  reiniciarTimerQuestao();
+}
+
+function reiniciarTimerQuestao() {
+  clearInterval(intervalQuestao);
+  tempoQuestaoSegundos = 0;
+  const elemQ = document.getElementById('timerQuestao');
+  if (elemQ) elemQ.innerText = "00:00";
+
+  intervalQuestao = setInterval(() => {
+    if (!finalizado) {
+      tempoQuestaoSegundos++;
+      const elemQDynamic = document.getElementById('timerQuestao');
+      if (elemQDynamic) elemQDynamic.innerText = formatarTempoCurto(tempoQuestaoSegundos);
+    }
+  }, 1000);
+}
+
+function renderizar() {
+  if (!Q || Q.length === 0) return;
+  
+  const q = Q[indiceAtual];
+  const jaRespondida = respostas[indiceAtual] !== undefined;
+  
+  document.getElementById('tituloQuestao').innerText = `${indiceAtual + 1}. Questão (39º Exame da OAB)`;
+  document.getElementById('enunciadoQuestao').innerText = q[0];
+
+  const totalRespondidas = Object.keys(respostas).length;
+  let acertos = 0;
+  Q.forEach((item, idx) => {
+    if (respostas[idx] === item[2]) acertos++;
+  });
+
+  document.getElementById('placarAcertos').innerText = `Acertos: ${acertos}`;
+  document.getElementById('infoResp').innerText = `${totalRespondidas}/${Q.length} respondidas`;
+  
+  const pct = Math.round((totalRespondidas / Q.length) * 100);
+  document.getElementById('infoPct').innerText = `${pct}%`;
+  document.getElementById('barraProgresso').style.width = `${pct}%`;
+
+  const container = document.getElementById('alternativasContainer');
+  container.innerHTML = '';
+
+  q[1].forEach((altTexto, i) => {
+    const selecionada = respostas[indiceAtual] === i;
+    const isCorreta = i === q[2];
+
+    let classeStatus = '';
+    if (jaRespondida || finalizado) {
+      if (isCorreta) classeStatus += ' correta';
+      else if (selecionada) classeStatus += ' errada';
+    } else if (selecionada) {
+      classeStatus += ' selecionada';
+    }
+
+    const card = document.createElement('label');
+    card.className = `opcao-card${classeStatus}`;
+    
+    card.innerHTML = `
+      <input type="radio" name="opcao" value="${i}" ${selecionada ? 'checked' : ''} ${jaRespondida || finalizado ? 'disabled' : ''}>
+      <span class="texto-resposta">${String.fromCharCode(65 + i)}) ${altTexto}</span>
+    `;
+
+    card.onclick = () => {
+      if (!jaRespondida && !finalizado) {
+        respostas[indiceAtual] = i;
+        renderizar();
+      }
+    };
+
+    container.appendChild(card);
+  });
+
+  const divCmt = document.getElementById('comentario');
+  if ((jaRespondida || finalizado) && q[3]) {
+    divCmt.style.display = 'block';
+    const acertouEsta = respostas[indiceAtual] === q[2];
+    const statusIcone = acertouEsta ? "✅ <strong>VOCÊ ACERTOU!</strong>" : "❌ <strong>VOCÊ ERROU!</strong>";
+    divCmt.innerHTML = `${statusIcone}<br><br><strong>💡 Fundamentação / Comentário:</strong> ${q[3]}`;
+  } else {
+    divCmt.style.display = 'none';
+  }
+
+  const grid = document.getElementById('mapaGrid');
+  grid.innerHTML = '';
+  Q.forEach((item, index) => {
+    const btn = document.createElement('button');
+    let classeMapa = 'num-btn';
+    if (index === indiceAtual) classeMapa += ' atual';
+    if (respostas[index] !== undefined) {
+      classeMapa += ' respondida';
+      if (respostas[index] === item[2]) classeMapa += ' acertou';
+      else classeMapa += ' errou';
+    }
+
+    btn.className = classeMapa;
+    btn.innerText = index + 1;
+    btn.onclick = () => {
+      indiceAtual = index;
+      reiniciarTimerQuestao();
+      renderizar();
+    };
+    grid.appendChild(btn);
+  });
+
+  const btnProx = document.getElementById('btnProxima');
+  btnProx.innerText = (indiceAtual === Q.length - 1) ? 'VOLTAR AO INÍCIO ↺' : 'PRÓXIMA ➔';
+}
+
+function proxima() {
+  if (indiceAtual < Q.length - 1) {
+    indiceAtual++;
+  } else {
+    indiceAtual = 0;
+  }
+  reiniciarTimerQuestao();
+  renderizar();
+}
+
+function pular() {
+  if (indiceAtual < Q.length - 1) {
+    indiceAtual++;
+    reiniciarTimerQuestao();
+    renderizar();
+  }
+}
+
+function irPara() {
+  const val = parseInt(document.getElementById('irInput').value);
+  if (val >= 1 && val <= Q.length) {
+    indiceAtual = val - 1;
+    reiniciarTimerQuestao();
+    renderizar();
+  }
+}
+
+function finalizar() {
+  if (finalizado || confirm("Deseja encerrar o simulado e visualizar o resultado final?")) {
+    finalizado = true;
+    clearInterval(intervalGeral);
+    clearInterval(intervalQuestao);
+
+    let acertos = 0;
+    Q.forEach((q, idx) => {
+      if (respostas[idx] === q[2]) acertos++;
+    });
+
+    document.getElementById('areaQuestao').style.display = 'none';
+    const resBox = document.getElementById('resultado');
+    resBox.style.display = 'block';
+    resBox.innerHTML = `
+      <h2>${acertos >= Math.ceil(Q.length * 0.5) ? '🎉 APROVADO!' : '❌ NECESSITA DE REVISÃO'}</h2>
+      <p style="font-size:18px;">Você acertou <strong>${acertos}</strong> de <strong>${Q.length}</strong> questões.</p>
+      <button class="btn btn-proxima" onclick="location.reload()" style="margin-top:20px;">REFAZER SIMULADO</button>
+    `;
+    renderizar();
+  }
+}
+
+window.onload = function() {
+  iniciarTimers();
+  renderizar();
+};
 </script>
+
 </body>
 </html>
