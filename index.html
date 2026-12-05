@@ -3,27 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OAB GAME - 36º ao 41º Exame</title>
+<title>OAB GAME - 36º ao 45º Exame</title>
 <style>
-* { box-sizing: border-box; }
-body { margin: 0; font-family: sans-serif; background: #f2f4f7; }
-.home { max-width: 720px; margin: 0 auto; padding: 20px 16px; }
-.topo { text-align: center; margin-bottom: 20px; }
-.topo h1 { font-size: 36px; margin: 8px 0 4px; }
-.topo p { color: #64748b; margin: 0; }
-.stats { display: flex; gap: 10px; margin: 16px 0; }
-.stat { flex: 1; background: #fff; padding: 14px; border-radius: 12px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
-.stat b { display: block; font-size: 20px; }
-.stat span { font-size: 12px; color: #64748b; }
-.busca { width: 100%; padding: 14px; border-radius: 12px; border: 1px solid #e2e8f0; font-size: 16px; margin-bottom: 14px; }
-.lista { display: flex; flex-direction: column; gap: 12px; }
-.card { background: #fff; padding: 18px; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; text-decoration: none; color: #111; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
-.card-info { display: flex; flex-direction: column; gap: 4px; }
-.card-info strong { font-size: 17px; }
-.card-info span { font-size: 13px; color: #64748b; }
-.seta { font-size: 22px; color: #2563eb; font-weight: 800; }
-.badge { background: #dcfce7; color: #166534; font-size: 11px; padding: 3px 8px; border-radius: 99px; font-weight: 800; width: fit-content; }
-.rodape { text-align: center; font-size: 12px; color: #94a3b8; margin-top: 20px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f2f4f7; color: #0f172a; }
+  .home { max-width: 720px; margin: 0 auto; padding: 24px 16px; }
+  .topo { text-align: center; margin-bottom: 24px; }
+  .topo h1 { font-size: 34px; margin: 0 0 6px 0; font-weight: 800; color: #1e293b; }
+  .topo p { color: #64748b; margin: 0; font-size: 15px; }
+  
+  .stats { display: flex; gap: 12px; margin: 20px 0; }
+  .stat { flex: 1; background: #fff; padding: 16px 12px; border-radius: 14px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.04); border: 1px solid #e2e8f0; }
+  .stat b { display: block; font-size: 22px; color: #2563eb; font-weight: 800; }
+  .stat span { font-size: 12px; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  
+  .busca { width: 100%; padding: 14px 18px; border-radius: 12px; border: 1px solid #cbd5e1; font-size: 16px; margin-bottom: 16px; background: #fff; outline: none; transition: border-color 0.2s; }
+  .busca:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+  
+  .lista { display: flex; flex-direction: column; gap: 12px; }
+  .card { background: #fff; padding: 18px 20px; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; text-decoration: none; color: #111; box-shadow: 0 2px 8px rgba(0,0,0,.05); border: 1px solid #e2e8f0; transition: all 0.2s ease; }
+  .card:hover { transform: translateY(-2px); border-color: #93c5fd; box-shadow: 0 4px 12px rgba(37,99,235,0.08); }
+  
+  .card-info { display: flex; flex-direction: column; gap: 6px; }
+  .card-info strong { font-size: 17px; color: #1e293b; }
+  .card-info span { font-size: 13px; color: #64748b; }
+  
+  .seta { font-size: 20px; color: #2563eb; font-weight: 800; }
+  .badge { background: #dcfce7; color: #166534; font-size: 11px; padding: 3px 10px; border-radius: 99px; font-weight: 800; width: fit-content; }
+  .badge.breve { background: #f1f5f9; color: #64748b; }
+  
+  .rodape { text-align: center; font-size: 12px; color: #94a3b8; margin-top: 28px; font-weight: 500; }
 </style>
 </head>
 <body>
@@ -34,41 +43,101 @@ body { margin: 0; font-family: sans-serif; background: #f2f4f7; }
   </div>
 
   <div class="stats">
-    <div class="stat"><b>6</b><span>Exames</span></div>
-    <div class="stat"><b>480</b><span>Questões</span></div>
-    <div class="stat"><b>36 - 41</b><span>Edições</span></div>
+    <div class="stat"><b>10</b><span>Exames</span></div>
+    <div class="stat"><b>800</b><span>Questões</span></div>
+    <div class="stat"><b>36 - 45</b><span>Edições</span></div>
   </div>
 
-  <input class="busca" placeholder="🔍 Buscar... ex: 37" oninput="filtrar(this.value)">
+  <input class="busca" placeholder="🔍 Buscar exame... ex: 37, 38 ou completo" oninput="filtrar(this.value)">
 
   <div class="lista" id="lista">
-    <a href="./exame36.html" class="card" data-nome="36">
-      <div class="card-info"><strong>36º Exame da OAB</strong><span>80 questões • 5 horas • 1ª Fase</span></div>
+    <a href="./exame36.html" class="card" data-busca="36 exame 36º">
+      <div class="card-info">
+        <span class="badge">DISPONÍVEL</span>
+        <strong>36º Exame da OAB</strong>
+        <span>80 questões • 5 horas • 1ª Fase</span>
+      </div>
       <span class="seta">→</span>
     </a>
 
-    <a href="./exame37.html" class="card" data-nome="37">
-      <div class="card-info"><span class="badge">COMPLETO</span><strong>37º Exame da OAB</strong><span>80 questões • 5 horas • Tipo 1 - Branca</span></div>
+    <a href="./exame37.html" class="card" data-busca="37 exame 37º completo branca">
+      <div class="card-info">
+        <span class="badge">COMPLETO</span>
+        <strong>37º Exame da OAB</strong>
+        <span>80 questões • 5 horas • Tipo 1 - Branca</span>
+      </div>
       <span class="seta">→</span>
     </a>
 
-    <a href="./exame38.html" class="card" data-nome="38">
-      <div class="card-info"><strong>38º Exame da OAB</strong><span>80 questões • 5 horas • 1ª Fase</span></div>
+    <a href="./exame38.html" class="card" data-busca="38 exame 38º completo">
+      <div class="card-info">
+        <span class="badge">COMPLETO</span>
+        <strong>38º Exame da OAB</strong>
+        <span>80 questões • 5 horas • 1ª Fase</span>
+      </div>
       <span class="seta">→</span>
     </a>
 
-    <a href="./exame39.html" class="card" data-nome="39">
-      <div class="card-info"><strong>39º Exame da OAB</strong><span>80 questões • 5 horas • 1ª Fase</span></div>
+    <a href="./exame39.html" class="card" data-busca="39 exame 39º">
+      <div class="card-info">
+        <span class="badge">DISPONÍVEL</span>
+        <strong>39º Exame da OAB</strong>
+        <span>80 questões • 5 horas • 1ª Fase</span>
+      </div>
       <span class="seta">→</span>
     </a>
 
-    <a href="./exame40.html" class="card" data-nome="40">
-      <div class="card-info"><strong>40º Exame da OAB</strong><span>80 questões • 5 horas • 1ª Fase</span></div>
+    <a href="./exame40.html" class="card" data-busca="40 exame 40º">
+      <div class="card-info">
+        <span class="badge">DISPONÍVEL</span>
+        <strong>40º Exame da OAB</strong>
+        <span>80 questões • 5 horas • 1ª Fase</span>
+      </div>
       <span class="seta">→</span>
     </a>
 
-    <a href="./exame41.html" class="card" data-nome="41">
-      <div class="card-info"><strong>41º Exame da OAB</strong><span>80 questões • 5 horas • 1ª Fase</span></div>
+    <a href="./exame41.html" class="card" data-busca="41 exame 41º">
+      <div class="card-info">
+        <span class="badge breve">EM BREVE</span>
+        <strong>41º Exame da OAB</strong>
+        <span>80 questões • 5 horas • 1ª Fase</span>
+      </div>
+      <span class="seta">→</span>
+    </a>
+
+    <a href="./exame42.html" class="card" data-busca="42 exame 42º">
+      <div class="card-info">
+        <span class="badge breve">EM BREVE</span>
+        <strong>42º Exame da OAB</strong>
+        <span>80 questões • 5 horas • 1ª Fase</span>
+      </div>
+      <span class="seta">→</span>
+    </a>
+
+    <a href="./exame43.html" class="card" data-busca="43 exame 43º">
+      <div class="card-info">
+        <span class="badge breve">EM BREVE</span>
+        <strong>43º Exame da OAB</strong>
+        <span>80 questões • 5 horas • 1ª Fase</span>
+      </div>
+      <span class="seta">→</span>
+    </a>
+
+    <a href="./exame44.html" class="card" data-busca="44 exame 44º">
+      <div class="card-info">
+        <span class="badge breve">EM BREVE</span>
+        <strong>44º Exame da OAB</strong>
+        <span>80 questões • 5 horas • 1ª Fase</span>
+      </div>
+      <span class="seta">→</span>
+    </a>
+
+    <a href="./exame45.html" class="card" data-busca="45 exame 45º">
+      <div class="card-info">
+        <span class="badge breve">EM BREVE</span>
+        <strong>45º Exame da OAB</strong>
+        <span>80 questões • 5 horas • 1ª Fase</span>
+      </div>
       <span class="seta">→</span>
     </a>
   </div>
@@ -78,8 +147,10 @@ body { margin: 0; font-family: sans-serif; background: #f2f4f7; }
 
 <script>
 function filtrar(v){
+  const termo = v.toLowerCase().trim();
   document.querySelectorAll('.card').forEach(c => {
-    c.style.display = c.dataset.nome.includes(v) || v === "" ? "flex" : "none";
+    const busca = c.dataset.busca.toLowerCase();
+    c.style.display = busca.includes(termo) || termo === "" ? "flex" : "none";
   });
 }
 </script>
