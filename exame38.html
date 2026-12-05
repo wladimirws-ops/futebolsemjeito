@@ -3,164 +3,474 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Exame 38 - Simulado OAB</title>
+<title>38º Exame da OAB - Simulado OAB Game & FGV</title>
 <style>
-*{box-sizing:border-box} body{background:#f1f5f9;font-family:Arial,sans-serif;margin:0;padding:15px}
-.box{max-width:750px;margin:auto;background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 10px #0001}
-.top{display:flex;justify-content:space-between;font-weight:bold;color:#1e3a5f}
-h2{text-align:center;color:#1e3a5f;margin:10px 0 2px}
-.fonte{text-align:center;color:#64748b;font-size:13px;margin:0 0 10px}
-.busca{display:flex;gap:8px;margin:10px 0}
-.busca input{flex:1;padding:12px;border:1px solid #ccc;border-radius:8px}
-.busca button{background:#1e3a5f;color:#fff;border:none;padding:0 18px;border-radius:8px;font-weight:bold;cursor:pointer}
-.bar{height:8px;background:#e2e8f0;border-radius:10px;overflow:hidden;margin:8px 0}
-.bar div{height:100%;background:#22c55e;width:0%}
-.qnum{font-weight:bold;margin:12px 0}
-.pergunta{background:#eef6ff;border-left:5px solid #1e3a5f;padding:16px;border-radius:8px;line-height:1.6}
-.opcao{border:1px solid #ddd;padding:14px;border-radius:10px;margin:10px 0;cursor:pointer;background:#fff}
-.opcao:hover{background:#f8fafc}
-.certa{background:#dcfce7!important;border-color:#22c55e!important}
-.errada{background:#fee2e2!important;border-color:#ef4444!important}
-.nav{display:flex;justify-content:space-between;margin-top:15px}
-.nav button{background:#1e3a5f;color:#fff;border:none;padding:12px 20px;border-radius:8px;cursor:pointer}
-.final{text-align:center;font-size:20px;font-weight:bold;color:#1e3a5f;margin-top:15px}
-.voltar{display:block;text-align:center;margin-top:15px;color:#1e3a5f}
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px 10px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f3f4f6;
+    color: #1f2937;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .quiz-container {
+    width: 100%;
+    max-width: 840px;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 28px 32px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+
+  .header-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1e293b;
+    color: #fff;
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .header-panel h1 { margin: 0; font-size: 20px; }
+  .header-stats { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  
+  .badge-stat {
+    background: #ffffff;
+    color: #1e293b;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 14px;
+  }
+
+  .badge-timer {
+    background: #ef4444;
+    color: #ffffff;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 14px;
+    font-family: monospace;
+  }
+
+  .questao-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .timer-questao {
+    background: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .busca-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .busca-bar input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  .busca-bar button {
+    background: #1e293b;
+    color: #fff;
+    border: none;
+    padding: 0 18px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .progresso-wrap { margin-bottom: 20px; }
+  .progresso-info { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .progresso-bar { height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+  .progresso-fill { height: 100%; background: #2563eb; transition: width .3s; }
+
+  .titulo-questao { font-size: 19px; font-weight: 700; color: #111827; margin: 0; }
+  .enunciado { font-size: 16px; line-height: 1.6; color: #374151; margin: 16px 0 20px 0; white-space: pre-line; }
+  .alternativas-lista { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+  
+  .opcao-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .opcao-card:hover { background-color: #f1f5f9; }
+  .opcao-card.selecionada { background-color: #eef2ff; border-color: #6366f1; }
+  .opcao-card.correta { background-color: #dcfce7 !important; border-color: #22c55e !important; color: #14532d; font-weight: 600; }
+  .opcao-card.errada { background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #7f1d1d; }
+  .opcao-card input[type="radio"] { margin-top: 3px; width: 18px; height: 18px; accent-color: #4f46e5; }
+  .texto-resposta { font-size: 15px; line-height: 1.5; color: #1f2937; }
+
+  .botoes-acoes { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+  .btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 800;
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: opacity 0.2s;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn-proxima { background-color: #15803d; }
+  .btn-pular { background-color: #ff8c00; }
+  .btn-finalizar { background-color: #4b5563; }
+
+  .comentario-box {
+    margin-bottom: 24px;
+    padding: 16px;
+    background-color: #fffbeb;
+    border: 1px solid #fef3c7;
+    border-radius: 10px;
+    color: #92400e;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .mapa-container { background: #f8fafc; padding: 16px; border-radius: 12px; border: 1px solid #e2e8f0; }
+  .mapa-container p { margin: 0 0 10px 0; font-weight: 700; font-size: 14px; color: #475569; }
+  .grid-numeros { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
+  .num-btn { padding: 8px 0; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; font-weight: 700; font-size: 13px; }
+  .num-btn.respondida { background: #dbeafe; border-color: #2563eb; color: #1e40af; }
+  .num-btn.atual { outline: 2px solid #0f172a; }
+  .num-btn.acertou { background: #dcfce7; border-color: #22c55e; color: #14532d; }
+  .num-btn.errou { background: #fee2e2; border-color: #ef4444; color: #7f1d1d; }
+
+  .resultado-box { text-align: center; padding: 20px; }
+  .voltar-menu { display: inline-block; margin-top: 15px; color: #1e293b; font-weight: bold; text-decoration: none; }
 </style>
 </head>
 <body>
-<div class="box">
-<div class="top"><span>Exame 38 - Simulado OAB</span><span id="acertos">Acertos: 0</span></div>
-<h2>Simulado Estilo FGV - 38º Exame de Ordem</h2>
-<p class="fonte">Fonte: FGV - XXXVIII Exame de Ordem Unificado</p>
-<div class="busca"><input id="irInput" type="number" min="1" max="80" placeholder="Ir para questão (1-80)"><button onclick="irPara()">Ir ➜</button></div>
-<div class="bar"><div id="prog"></div></div>
-<div class="qnum" id="qnum">Questão 1 de 80</div>
-<div class="pergunta" id="pergunta"></div>
-<div id="opcoes"></div>
-<div class="nav"><button onclick="anterior()">⬅ Anterior</button><button onclick="proxima()">Próxima ➜</button></div>
-<div class="final" id="final"></div>
-<a class="voltar" href="index.html">⬅ Voltar para o Menu</a>
+
+<div class="quiz-container">
+  <header class="header-panel">
+    <div>
+      <h1 id="tituloExame">38º Exame da OAB</h1>
+    </div>
+    <div class="header-stats">
+      <span class="badge-stat" id="placarAcertos">Acertos: 0</span>
+      <span class="badge-timer" id="timerGeral" title="Tempo total da prova">⏱ 05:00:00</span>
+    </div>
+  </header>
+
+  <div class="busca-bar">
+    <input id="irInput" type="number" min="1" max="80" placeholder="Ir direto para a questão (1-80)">
+    <button onclick="irPara()">Ir ➜</button>
+  </div>
+
+  <div class="progresso-wrap">
+    <div class="progresso-info">
+      <span id="infoResp">0 respondidas</span>
+      <span id="infoPct">0%</span>
+    </div>
+    <div class="progresso-bar">
+      <div class="progresso-fill" id="barraProgresso" style="width:0%"></div>
+    </div>
+  </div>
+
+  <div id="resultado" class="resultado-box" style="display:none"></div>
+
+  <div id="areaQuestao">
+    <div class="questao-header">
+      <h2 class="titulo-questao" id="tituloQuestao"></h2>
+      <div class="timer-questao" title="Tempo nesta questão">
+        ⏳ Nesta questão: <span id="timerQuestao">00:00</span>
+      </div>
+    </div>
+
+    <p class="enunciado" id="enunciadoQuestao"></p>
+
+    <div class="alternativas-lista" id="alternativasContainer"></div>
+
+    <div id="comentario" class="comentario-box" style="display:none"></div>
+
+    <div class="botoes-acoes">
+      <button class="btn btn-proxima" id="btnProxima" onclick="proxima()">PRÓXIMA ➔</button>
+      <button class="btn btn-pular" id="btnPular" onclick="pular()">⏭ PULAR SEM RESPONDER</button>
+      <button class="btn btn-finalizar" id="btnFinalizar" onclick="finalizar()">FINALIZAR SIMULADO</button>
+    </div>
+  </div>
+
+  <div class="mapa-container">
+    <p>Mapa de Questões (Clique para navegar):</p>
+    <div class="grid-numeros" id="mapaGrid"></div>
+  </div>
+
+  <div style="text-align: center;">
+    <a href="index.html" class="voltar-menu">⬅ Voltar para o Menu Principal</a>
+  </div>
 </div>
+
 <script>
-const Q=[
-["Vladimir, advogado, decidiu criar um perfil profissional no Instagram para divulgar seus serviços jurídicos. Em suas publicações, ele utiliza posts patrocinados com conteúdo informativo sobre direito do consumidor, sem menção a valores ou promessas de resultado. Sobre a publicidade na advocacia (Provimento 205/2021), assinale a correta:",["A conduta é totalmente proibida, pois o impulsionamento de posts é considerado captação de clientela.","A publicidade informativa é permitida, inclusive com uso de tráfego pago (patrocinado), desde que sóbria e sem mercantilização.","O impulsionamento de conteúdos só é permitido se o advogado não possuir escritório físico.","O advogado só pode publicar em redes sociais se tiver autorização prévia da OAB."],1],
-["Laura, advogada inscrita na OAB, foi notificada para prestar depoimento como testemunha em um processo criminal envolvendo seu antigo cliente. O juiz a intimou sob pena de condução coercitiva. À luz do Estatuto da OAB (Lei 8.906/94), assinale a correta:",["Laura é obrigada a depor, pois o dever com a Justiça se sobrepõe ao sigilo profissional.","Laura deve recusar-se a depor sobre fatos relativos a ministério que lhe foi confiado, mesmo que desautorizada pelo cliente.","Laura só pode recusar o depoimento se o cliente expressamente a proibir por escrito.","O sigilo profissional só se aplica enquanto o contrato de honorários estiver vigente."],1],
-["Luciana, advogada, renunciou ao mandato conferido por seu cliente em meio a uma ação de despejo. Ela notificou o cliente comprovadamente. Nos termos do EAOAB, durante quantos dias Luciana ainda continuará representando o cliente, caso este não nomeie substituto?",["5 dias úteis","10 dias seguintes à notificação da renúncia","15 dias corridos","30 dias a contar do protocolo judicial"],1],
-["Juliana, bacharel em Direito, foi aprovada no Exame de Ordem e requereu sua inscrição como advogada. Ocorre que Juliana exerce o cargo de Oficial de Justiça. De acordo com as incompatibilidades do EAOAB, a inscrição de Juliana deve ser:",["Deferida com restrições de atuação perante a Justiça Estadual.","Indeferida, pois o cargo de Oficial de Justiça é incompatível com o exercício da advocacia.","Deferida integralmente, pois bacharéis aprovados no exame têm direito adquirido.","Licenciada apenas enquanto ela estiver em estágio probatório."],1],
-["Um grupo de advogados decidiu constituir uma Sociedade Unipessoal de Advocacia. Sobre essa modalidade societária regulada pelo Estatuto da OAB, assinale a opção correta:",["Pode integrar a sociedade unipessoal o sócio que já faça parte de outra sociedade de advogados no mesmo conselho seccional.","Adquire personalidade jurídica com a assinatura do ato constitutivo pelo sócio, sem necessidade de registro.","Adquire personalidade jurídica com o registro de seus atos constitutivos no Conselho Seccional da OAB da sua sede.","É registrada na Junta Comercial do Estado onde estiver instalada a sua sede."],2],
-["O Presidente da República editou uma Medida Provisória dispondo sobre matéria penal agravante de penas para crimes ambientais. Diante das regras de controle de constitucionalidade e limites da MP, assinale a correta:",["A MP é constitucional, pois o Presidente tem competência para legislar sobre urgência penal.","A MP é inconstitucional, pois a Constituição proíbe expressamente o uso de Medida Provisória em matéria de Direito Penal.","A MP só produzirá efeitos após aprovação por maioria absoluta do Senado.","A MP será válida se for ratificada pelo STF no prazo de 30 dias."],1],
-["O Governador do Estado Alfa ajuizou Ação Direta de Inconstitucionalidade (ADI) perante o Supremo Tribunal Federal contra lei do Estado Beta. De acordo com a jurisprudência consolidada do STF, o Governador:",["Possui legitimidade universal, não precisando demonstrar pertinência temática.","Deve demonstrar a pertinência temática entre a lei impugnada e os interesses do Estado que representa.","Não possui legitimidade para propor ADI contra leis de outros Estados sob nenhuma hipótese.","Necessita de autorização prévia da Assembleia Legislativa para ajuizar a ação."],1],
-["Determinada lei estadual concedeu isenção de imposto a templos de qualquer culto. O Procurador-Geral da República pretende impugnar o ato perante o STF. Qual é o instrumento constitucional adequado para propor o controle concentrado no STF?",["Arguição de Descumprimento de Preceito Fundamental (ADPF)","Ação Direta de Inconstitucionalidade (ADI)","Ação Declaratória de Constitucionalidade (ADC)","Mandado de Segurança Coletivo"],1],
-["Um cidadão brasileiro teve negado seu pedido de acesso a dados pessoais constantes em cadastro mantido por órgão público federal. Para obter a retificação dessas informações, qual é o remédio constitucional cabível?",["Mandado de Segurança","Habeas Data","Ação Popular","Mandado de Injunção"],1],
-["Sérgio foi preso em flagrante por agentes policiais que adentraram sua residência à noite sem mandado judicial e sem que houvesse situação de flagrante visível do exterior. Conforme a regra constitucional da inviolabilidade do domicílio:",["A entrada foi ilícita, pois durante a noite a entrada no domicílio só é permitida com consentimento ou por determinação judicial.","A entrada foi lícita, pois policiais têm livre acesso a residências a qualquer hora do dia ou da noite.","O flagrante posterior valida a invasão domiciliar noturna sem mandado.","A entrada noturna é permitida se houver fundada suspeita de qualquer contravenção penal."],0],
-["O Município X desapropriou um imóvel urbano pertencente a Pedro para construir uma praça pública. A desapropriação foi decretada por utilidade pública. Nos termos da CF/88, a indenização devida a Pedro deve ser:",["Em títulos da dívida pública resgatáveis em até 20 anos.","Prévia, justa e em dinheiro, ressalvadas as exceções constitucionais.","Paga obrigatoriamente em parcelas anuais ao longo de 5 anos.","Substituída por outro imóvel de igual valor no mesmo Município."],1],
-["A Administração Pública instaurou processo administrativo disciplinar contra a servidora Joana. O ato de demissão foi praticado sem assegurar a Joana o direito de apresentar alegações finais. O ato administrativo de demissão é:",["Válido, pois a Administração goza de presunção absoluta de veracidade.","Nulo por vício de forma e violação dos princípios do contraditório e da ampla defesa.","Anulável apenas se a servidora provar que era inocente da imputação.","Revogável a critério exclusivo do chefe do Poder Executivo."],1],
-["Determinada autarquia municipal celebrou contrato administrativo com a empresa Beta. Durante a execução, a autarquia rescindiu o contrato unilateralmente alegando razões de interesse público. A prerrogativa de rescisão unilateral decorre:",["Do princípio da igualdade contratual entre as partes.","Das cláusulas exorbitantes inerentes aos contratos administrativos.","Da aprovação prévia do Tribunal de Contas do Estado.","Da aplicação exclusiva do Código Civil às relações públicas."],1],
-["Servidor público federal causou danos materiais a terceiros ao conduzir veículo oficial em serviço. Segundo o Art. 37, §6º da CF/88, a responsabilidade do Estado e a ação regressiva contra o servidor exigem, respectivamente:",["Responsabilidade subjetiva do Estado e responsabilidade objetiva do servidor.","Responsabilidade objetiva do Estado e responsabilidade subjetiva do servidor (com dolo ou culpa).","Responsabilidade objetiva para ambos em qualquer situação.","Responsabilidade subjetiva do Estado e inexistência de regresso."],1],
-["Um prefeito concedeu isenção fiscal ilícita para empresa de seu parente, causando grave prejuízo ao erário municipal. De acordo com a Lei de Improbidade Administrativa (Lei 8.429/92 alterada), o ato de improbidade exige:",["A demonstração de dolo específico do agente público.","Apenas a comprovação de culpa grave ou negligência.","A caracterização de infração disciplinar sem lesão financeira.","A homologação expressa da câmara de vereadores."],0],
-["Matheus, com 17 anos de idade, emancipou-se por concessão dos pais mediante escritura pública. Um mês depois, Matheus vendeu um imóvel de sua propriedade sem assistência. O negócio jurídico praticado por Matheus é:",["Nulo, pois a emancipação voluntária não convalida atos imobiliários.","Válido, pois a emancipação concede capacidade civil plena ao menor.","Anulável, por falta de autorização judicial expressa.","Inexistente, por falta de intervenção do Ministério Público."],1],
-["Renato prometeu doar R$ 50.000,00 a Lucas se este passar no Exame da OAB. Trata-se de um negócio jurídico sujeito a:",["Condição resolutiva","Condição suspensiva","Termo inicial","Encargo ou modo"],1],
-["Felipe vendeu a Gabriel um carro usado. Três semanas após a tradição, o motor do veículo fundiu devido a um defeito oculto pré-existente. Com base nas regras dos vícios redibitórios do Código Civil, Gabriel pode:",["Apenas pedir a devolução de 50% do valor pago.","Obter a redibição do contrato ou o abatimento proporcional do preço.","Exigir a prisão civil do vendedor por estelionato.","Solicitar a anulação do contrato por erro substancial no prazo de 5 anos."],1],
-["Clarissa e Carlos são casados pelo regime da comunhão parcial de bens. Durante o casamento, Carlos herdou um sítio de seu avô. Em caso de divórcio, o sítio herdado por Carlos:",["Entra na partilha, devendo ser dividido meio a meio entre os cônjuges.","Exclui-se da comunhão, pertencendo exclusivamente a Carlos.","Pertence integralmente a Clarissa como compensação patrimonial.","Passa automaticamente ao domínio dos filhos do casal."],1],
-["José faleceu no estado civil de solteiro, sem deixar testamento nem descendentes. Deixou apenas seu pai vivo e dois irmãos. Quem sucede José na totalidade de seus bens?",["O pai e os dois irmãos, em partes iguais.","O pai de José, que prefere aos parentes colaterais.","Os dois irmãos, por serem parente de grau mais próximo na linha reta.","O Estado, por ausência de cônjuge sobrevivente."],1],
-["Amanda possui a posse pacífica, ininterrupta e sem oposição de um imóvel urbano de 200m² por 6 anos, utilizando-o para sua moradia e de sua família, não sendo proprietária de outro imóvel. Ela poderá adquirir a propriedade por usucapião:",["Extraordinária","Especial urbana (constitucional)","Intercorrente","Empresarial"],1],
-["Rodrigo conduzia seu veículo com excesso de velocidade quando colidiu na traseira do carro de Simone, causando prejuízos de R$ 15.000,00. De acordo com o Código Civil, a responsabilidade de Rodrigo baseia-se na:",["Responsabilidade objetiva independente de culpa.","Responsabilidade subjetiva fundada na culpa (imprudência).","Inexistência de dever de indenizar se o trânsito estava congestionado.","Teoria do risco integral sem excludentes."],1],
-["Luciana comprou um smartphone na loja física de eletrodomésticos. Ao chegar em casa, arrependeu-se da compra no mesmo dia. Nos termos do Código de Defesa do Consumidor (CDC):",["Luciana tem direito ao arrependimento no prazo de 7 dias com devolução integral do valor pago.","O direito de arrependimento (Art. 49 do CDC) aplica-se apenas a compras realizadas fora do estabelecimento comercial (ex: internet, telefone).","A loja é obrigada a trocar o produto por qualquer outro modelo em 30 dias.","Luciana só pode rescindir o contrato se o aparelho apresentar vício de fabricação."],1],
-["Determinada empresa fabricante colocou no mercado lote de iogurtes contendo contaminação bacteriana que causou infecção em centenas de consumidores. A responsabilidade do fabricante pelo fato do produto (acidente de consumo) é:",["Subjetiva, exigindo comprovação de culpa da linha de produção.","Objetiva, respondendo independentemente da existência de culpa pelos danos causados.","Exclusiva dos supermercados que venderam o iogurte.","Subsidiária, devendo o consumidor acionar primeiro a ANVISA."],1],
-["Marcos teve seu nome indevidamente inscrito em cadastro de inadimplentes por uma dívida que jamais contratou. Segundo a súmula consolidada do STJ, a configuração do dano moral nessa hipótese ocorre:",["In re ipsa (presumido), dispensando a prova do prejuízo efetivo.","Apenas se Marcos comprovar recusa de crédito imobiliário.","Somente se o nome permanecer negativado por mais de 1 ano.","Apenas se houver comprovação de má-fé da instituição financeira."],0],
-["Bruno agrediu física e verbalmente sua esposa no âmbito domiciliar. A conduta configura crime de lesão corporal leve no contexto da Lei Maria da Penha. A ação penal correspondente é:",["Pública incondicionada, sendo incabível a transação penal e a suspensão condicional do processo.","Privada, dependendo de queixa-crime assinada pela vítima.","Pública condicionada à representação da vítima na audiência do Art. 16.","Pública condicionada que admite o Acordo de Não Persecução Penal (ANPP)."],0],
-["Tício, com intenção de matar Mévio, desfecha contra ele três tiros de pistola. Mévio é socorrido a tempo por populares e sobrevive sem sequelas graves. A conduta de Tício caracteriza:",["Homicídio consumado com atenuante de socorro.","Homicídio tentado (tentativa incruenta ou cruenta).","Lesão corporal leve absorvida pelo disparo de arma.","Tentativa inidônea por ineficácia absoluta do meio."],1],
-["Caio e Tício combinaram praticar o furto de uma residência. Enquanto Tício permaneceu na calçada vigiando, Caio adentrou o imóvel e subtraiu as joias. Nos termos do Código Penal sobre concurso de pessoas:",["Apenas Caio responde por furto, pois Tício não entrou no imóvel.","Ambos respondem por furto qualificado pelo concurso de pessoas, em coautoria.","Tício responde apenas como partícipe de crime menor.","A conduta de Tício é atípica por ausência de execução direta."],1],
-["Antônio subtraiu a carteira de uma idosa no ônibus utilizando-se de destreza sem que a vítima percebesse no momento. Antônio cometeu o crime de:",["Roubo simples","Furto qualificado por destreza","Estelionato","Extorsão"],1],
-["Qual é o prazo prescricional máximo para a pretensão punitiva de um crime cuja pena máxima abstrata cominada em lei é de 8 anos, nos termos do Art. 109 do Código Penal?",["8 anos","12 anos","16 anos","20 anos"],1],
-["Durante a investigação policial de um delito de roubo, o Ministério Público propôs ao investigado primário e confessoso um Acordo de Não Persecução Penal (ANPP - Art. 28-A do CPP). O ANPP é incabível quando:",["O crime for praticado sem violência ou grave ameaça.","A pena mínima cominada for inferior a 4 anos.","O crime for praticado no âmbito de violência doméstica ou familiar contra a mulher.","O investigado tiver confessado formalmente a infração."],2],
-["O Ministério Público ofereceu denúncia contra Roberto pela prática de furto. O juiz recebeu a denúncia e ordenou a citação de Roberto. Qual é a resposta defensiva cabível no prazo de 10 dias?",["Alegações Finais por memoriais","Resposta à Acusação","Recurso em Sentido Estrito","Embargos Infringentes"],1],
-["No procedimento do Tribunal do Júri, qual é o recurso cabível contra a decisão do juiz sumariante que pronuncia o réu para julgamento pelo Conselho de Sentença?",["Apelação","Recurso em Sentido Estrito (RESE)","Carta Testemunhável","Habeas Corpus substitutivo"],1],
-["Determinada prova pericial foi obtida no processo penal mediante tortura do investigado. De acordo com o texto constitucional e o Código de Processo Penal, a prova obtida é:",["Admissível se for confirmada por testemunhas idôneas.","Inadmissível (ilícita), devendo ser desentranhada do processo.","Válida apenas para a fixação da pena-base.","Anulável a critério do Ministério Público."],1],
-["Marta trabalhou na empresa Alfa como secretária por 3 anos. Após ser demitida sem justa causa, ingressou com ação trabalhista requerendo horas extras. Qual é o prazo prescricional para Marta ajuizar a ação e até qual período retroativo poderá pleitear seus direitos?",["Prazo de 2 anos após a extinção do contrato, podendo pleitear os últimos 5 anos de direitos (quinquenal).","Prazo de 5 anos após a demissão, podendo pleitear os últimos 2 anos.","Prazo imprescritível para verbas salariais.","Prazo de 3 anos a contar da demissão para obter os últimos 3 anos."],0],
-["José cumpre jornada regular de trabalho das 08h às 17h com 1 hora de intervalo para refeição. Certo dia, por necessidade do serviço, prestou 2 horas extraordinárias. O adicional mínimo constitucional para a hora extra é de:",["20%","30%","50%","100%"],2],
-["Com a Reforma Trabalhista (Lei 13.467/17), a importância paga pelo empregador a título de auxílio-alimentação (vedado o pagamento em dinheiro) e diárias para viagem:",["Integram a remuneração do empregado para todos os efeitos legais.","Não integram a remuneração do empregado, não se incorporando ao contrato de trabalho.","Geram reflexos obrigatórios no FGTS e DSR.","Possuem natureza salarial se ultrapassarem 50% do salário."],1],
-["Um empregado cometeu falta grave consistente em incontinência de conduta ou mau procedimento no ambiente de trabalho. O empregador poderá rescindir o contrato de trabalho por:",["Demissão sem justa causa com aviso prévio indenizado.","Rescisão indireta movida pelo empregador.","Justa causa com fulcro no Art. 482 da CLT.","Culpa recíproca com pagamento de metade da multa do FGTS."],2],
-["A empresa X foi condenada na Vara do Trabalho a pagar verbas rescisórias a um ex-empregado. A empresa deseja recorrer da sentença proferida pelo Juiz do Trabalho. Qual é o recurso trabalhista adequado e qual o seu prazo de interposição?",["Agravo de Petição no prazo de 8 dias.","Recurso Ordinário no prazo de 8 dias.","Recurso de Revista no prazo de 15 dias.","Embargos à Nunciatura no prazo de 5 dias."],1],
-["Luciano ajuizou Ação de Cobrança em face de Ricardo no valor de R$ 50.000,00. Na petição inicial, Luciano deixou de indicar a opção pela realização ou não de audiência de conciliação. Diante desse vício Sanável, o juiz deve:",["Indeferir a petição inicial de plano e extinguir o processo sem resolução do mérito.","Determinar que o autor emende a petição inicial no prazo de 15 dias.","Decretar a revelia do autor.","Designar perícia técnica de ofício."],1],
-["Em uma ação de procedimento comum, o réu foi devidamente citado por oficial de justiça, mas deixou transcorrer in albis o prazo para apresentar contestação. O efeito material da revelia é:",["A extinção imediata do processo com julgamento de improcedência.","A presunção de veracidade das alegações de fato formuladas pelo autor.","A prisão civil do réu por desacato.","A perda do direito de recorrer de eventuais decisões."],1],
-["Qual é o recurso cabível no Processo Civil contra decisão interlocutória que versa sobre tutelas provisórias (Art. 1.015 do CPC) e qual o seu prazo de interposição?",["Apelação no prazo de 15 dias.","Agravo de Instrumento no prazo de 15 dias.","Agravo Interno no prazo de 5 dias.","Embargos de Declaração no prazo de 10 dias."],1],
-["O trânsito em julgado de uma sentença de mérito proferida na Justiça Comum ocorreu há 6 meses. O autor descobre que a decisão foi proferida por juiz absolutamente incompetente. Qual é a ação autônoma cabível para desconstituir a coisa julgada material?",["Ação Anulatória (Querela Nullitatis)","Ação Rescisória no prazo de 2 anos","Embargos do Devedor","Reclamação Constitucional"],1],
-["Sobre a tutela provisória de urgência antecipada requerida em caráter antecedente (Art. 303 do CPC), se o juiz conceder a liminar, o autor deverá aditar a petição inicial no prazo de:",["5 dias","15 dias ou outro prazo maior que o juiz fixar","30 dias improrrogáveis","8 dias contados da citação"],1],
-["A União instituiu mediante Medida Provisória um novo imposto extraordinário de guerra. Em relação aos princípios tributários da anterioridade anual e nonagesimal, o imposto extraordinário de guerra:",["Deve observar a anterioridade anual e a nonagesimal.","É exceção a ambas as anterioridades, podendo ser cobrado imediatamente.","Observa a anterioridade noventena, mas não a anual.","Não pode ser cobrado no mesmo ano financeiro."],1],
-["Determinada igreja evangélica adquiriu um imóvel para nele instalar seu templo religioso e realizar cultos. O Município lançou IPTU sobre o referido imóvel. À luz da Constituição Federal, o lançamento é:",["Válido, pois a imunidade religiosa limita-se ao imposto sobre a renda.","Inconstitucional, pois os templos de qualquer culto gozam de imunidade tributária quanto aos impostos sobre patrimônio.","Válido desde que o IPTU seja pago com desconto de 50%.","Anulável somente se a igreja for declarada de utilidade pública municipal."],1],
-["O Estado Alfa cobra taxa de iluminação pública sobre os imóveis urbanos do Município Y. Segundo a jurisprudência sumulada do STF (Súmula Vinculante 41):",["A taxa de iluminação pública é constitucional, pois beneficia a coletividade.","A iluminação pública não pode ser remunerada mediante taxa, por ser serviço geral e indivisível.","A taxa só é válida se cobrada junto com o imposto de renda.","O Estado tem competência plena para criar taxas sobre serviços municipais."],1],
-["Qual é o prazo prescricional para a Fazenda Pública ajuizar a Ação de Execução Fiscal visando à cobrança do crédito tributário definitivamente constituído?",["2 anos a contar da notificação.","5 anos contados da data da sua constituição definitiva.","10 anos contados do fato gerador.","Imprescritível por se tratar de verba pública."],1],
-["Empresa mercantil vendeu mercadorias para consumidor final localizado em outro Estado da Federação. O imposto sobre operações relativas à circulação de mercadorias (ICMS) é de competência:",["Federal","Estadual e do Distrito Federal","Municipal","Concorrente entre União e Município"],1],
-["O dono de um cão da raça Pitbull deixou o portão de sua residência aberto por negligência. O animal fugiu e mordeu um pedestre na calçada, causando ferimentos graves. A responsabilidade civil do dono do animal é:",["Inexistente, por tratar-se de força maior.","Objetiva, devendo ressarcir o dano se não provar culpa da vítima ou força maior (Art. 936 do CC).","Subjetiva, exigindo que a vítima prove a intenção de ferir.","Exclusiva da prefeitura local por omissão no recolhimento de animais."],1],
-["Marcos prestou fiança em contrato de locação residencial firmado por seu amigo João. João deixou de pagar os aluguéis e o locador executou a dívida cobrando o fiador. Marcos pretende indicar bens de João para serem penhorados primeiro. Esse direito chama-se:",["Benefício de Ordem (ou de excussão)","Direito de Retenção","Pacto Comissório","Novação subjetiva"],0],
-["Dois empresários celebraram contrato de compra e venda de insumos industriais e inseriram uma Cláusula Compromissória estipulando que eventuais conflitos serão resolvidos por Arbitragem. Ocorrida uma divergência, uma das partes ingressou na Justiça Comum. O juiz estatal deverá:",["Julgar o mérito imediatamente desconsiderando a arbitragem.","Extinguir o processo sem resolução do mérito em razão da convenção de arbitragem.","Anular o contrato comercial por vício de vontade.","Remeter os autos ao Ministério Público."],1],
-["Uma sociedade empresária limitada possui três sócios. Um dos sócios faleceu sem deixar previsão no contrato social sobre a continuidade da sociedade com os herdeiros. Nos termos do Código Civil, a quota do sócio falecido será:",["Incorporada automaticamente aos sócios remanescentes sem indenização.","Liquidada, pagando-se o valor aos herdeiros, salvo se os sócios optarem pela dissolução ou acordo com herdeiros.","Transferida obrigatoriamente para o Estado.","Vendida em leilão público judicial."],1],
-["Sobre os títulos de crédito, a declaração cambial sucessiva praticada no verso ou anverso do título que transfere a propriedade do crédito nele incorporado denomina-se:",["Aval","Endosso","Aceite","Protesto"],1],
-["Uma empresa em grave crise financeira ajuizou pedido de Recuperação Judicial. Com o deferimento do processamento da recuperação pelo juiz, as execuções movidas contra a devedora ficam suspensas (stay period) pelo prazo de:",["60 dias","180 dias, renovável por igual período em condições específicas","365 dias improrrogáveis","3 anos contados da distribuição"],1],
-["De acordo com a Lei de Falências e Recuperação Judicial (Lei 11.101/05), na ordem de classificação dos créditos na falência, qual crédito prefere aos demais?",["Créditos tributários.","Créditos derivados da legislação trabalhista, limitados a 150 salários-mínimos por credor, e os decorrentes de acidentes de trabalho.","Créditos com garantia real.","Créditos quirográficos."],1],
-["Criança de 9 anos de idade praticou conduta descrita como crime de dano ao patrimônio público. Segundo o Estatuto da Criança e do Adolescente (ECA - Lei 8.069/90), a criança que comete ato infracional está sujeita a:",["Medidas socioeducativas de internação em regime fechado.","Apenas medidas de proteção prevstas no Art. 101 do ECA (ex: encaminhamento aos pais, inclusão em programa).","Prestação de serviços à comunidade por até 6 meses.","Pena privativa de liberdade em estabelecimento penal adequado."],1],
-["Considere que um adolescente de 16 anos praticou ato infracional análogo ao crime de roubo qualificado. Qual é o tempo máximo de duração de uma medida socioeducativa de internação aplicada a este adolescente?",["1 ano","3 anos","5 anos","8 anos"],1],
-["À luz do Estatuto da Pessoa Idosa (Lei 10.741/2003), é assegurada prioridade especial aos maiores de:",["60 anos sobre os de 70 anos","80 anos, cujos atendimentos serão preferenciais sobre os demais idosos","65 anos em relação aos aposentados","75 anos apenas para transporte público"],1],
-["Mariana foi contratada por uma empresa sob o regime de Teletrabalho (Home Office). De acordo com as disposições do artigo 62 da CLT:",["O teletrabalhador tem direito a controle rígido de ponto e horas extras em qualquer situação.","Os empregados em regime de teletrabalho que prestam serviços por produção ou tarefa estão excluídos do controle de jornada.","O trabalho remoto é proibido para empregadas gestantes.","O Empregador deve arcar com 100% dos custos de alimentação do trabalhador remoto."],1],
-["Empresa do ramo químico lançou efluentes tóxicos em um lago, causando a morte de espécies aquáticas e danos à saúde da comunidade local. De acordo com o Art. 225, §3º da CF/88, as condutas lesivas ao meio ambiente sujeitarão os infratores (pessoas físicas ou jurídicas) a:",["Apenas sanções administrativas de multa.","Sanções penais e administrativas, independentemente da obrigação de reparar os danos causados.","Apenas obrigação civil de indenizar, sendo incabível punição penal para pessoas jurídicas.","Cassação automática dos direitos políticos dos diretores da empresa."],1],
-["O Estado Beta concedeu autorização para exploração de atividade minerária sem a realização de Estudo Prévio de Impacto Ambiental (EPIA/RIMA) para obra potencialmente causadora de significativa degradação ambiental. A conduta do Estado é:",["Válida, pois o EPIA é facultativo para qualquer atividade econômica.","Inconstitucional, pois a Constituição exige expressamente o Estudo Prévio de Impacto Ambiental para obras de significativo impacto.","Válida se a mineradora pagar taxa de licença ambiental em dobro.","Anulável apenas por provocação do Ministério da Defesa."],1],
-["Direito Internacional: Um estrangeiro residente no Brasil cometeu crime de homicídio em seu país de origem e fugiu para o território brasileiro. O país de origem solicitou ao Brasil a sua entrega para responder ao processo penal. O instituto jurídico adequado é a:",["Deportação","Extradição","Expulsão","Asilo Político"],1],
-["Um tratado internacional sobre Direitos Humanos foi aprovado no Congresso Nacional, em cada Casa, em dois turnos, por três quintos dos votos dos respectivos membros. Nos termos do Art. 5º, §3º da CF/88, esse tratado será equivalente a:",["Lei Ordinária","Emenda Constitucional","Decreto Regulamentar","Lei Complementar"],1],
-["Segundo a Declaração Universal dos Direitos Humanos (DUDH - 1948), assinale a opção correta quanto aos direitos fundamentais nela proclamados:",["Todo ser humano tem direito à vida, à liberdade e à segurança pessoal.","Os direitos humanos podem ser renomeados e revogados por leis internas de cada Estado.","A tortura é permitida em casos de grave ameaça à segurança nacional.","A propriedade é um direito exclusivo das pessoas jurídicas."],0],
-["Luciana atua como advogada em causa própria. Durante uma audiência judicial, o magistrado impediu Luciana de examinar os autos de um processo que não corria em segredo de justiça. Com base nas prerrogativas do advogado (Art. 7º do EAOAB), a conduta do juiz foi:",["Correta, pois advogados em causa própria não têm prerrogativas.","Ilícita, pois é direito do advogado examinar em qualquer órgão os autos de processos findos ou em andamento, mesmo sem procuração, quando não sujeitos a sigilo.","Correta, exigindo-se autorização por escrito do Presidente da OAB.","Anulável apenas se houver concordância do Ministério Público."],1],
-["Em relação à responsabilidade disciplinar do advogado perante a OAB, qual é o prazo prescricional para a punibilidade das infrações disciplinares contadas da data do fato?",["2 anos","5 anos","10 anos","Imprescritível"],1],
-["O advogado Roberto reteve abusivamente os autos de um processo judicial além do prazo legal, mesmo após ser intimado para devolvê-los. A sanção disciplinar aplicável a Roberto pelo Tribunal de Ética e Disciplina da OAB é:",["Censura","Suspensão","Exclusão dos quadros da OAB","Multa pecuniária sem anotação em prontuário"],1],
-["Um contrato de locação comercial foi pactuado com cláusula de reajuste atrelada à variação do salário mínimo. De acordo com a jurisprudência e o ordenamento jurídico civil/constitucional:",["A cláusula é válida, pois o salário mínimo serve de índice oficial de correção.","A cláusula é nula, sendo vedada a vinculação do salário mínimo para qualquer fim (Art. 7º, IV da CF).","A cláusula é anulável apenas se o locatário for microempresa.","A vinculação é permitida desde que o contrato tenha prazo superior a 5 anos."],1],
-["No âmbito do Direito das Sucessões, o testador que possui herdeiros necessários (descendentes, ascendentes ou cônjuge) pode dispor em testamento de até qual limite de seu patrimônio?",["100% de seus bens.","50% de seu patrimônio (metade disponível).","25% de seus bens.","Apenas dos bens imóveis."],1],
-["Quando uma decisão judicial transitada em julgado fixa a obrigação de pagar alimentos (pensão alimentícia) e o devedor deixa de adimplir injustificadamente as prestações recentes, o credor pode requerer a sua execução sob pena de:",["Penhora exclusiva de bens imóveis sem prisão.","Prisão civil pelo prazo de 1 a 3 meses em regime fechado.","Prestação de serviços comunitários aos finais de semana.","Perda definitiva do poder familiar."],1],
-["Fábio praticou o crime de estelionato. Durante a investigação, Fábio reparou integralmente o dano causado à vítima antes do recebimento da denúncia por ato voluntário. Nos termos do Art. 16 do Código Penal, incide o instituto do(a):",["Arrependimento eficaz","Arrependimento posterior, reduzindo a pena de 1/3 a 2/3","Desistência voluntária","Crime impossível"],1],
-["No Direito Processual Penal, o princípio que veda a reforma da decisão judicial para prejudicar o réu quando apenas a defesa houver recorrido denomina-se:",["Princípio do Contraditório","Proibição da reformatio in pejus","Princípio do Juiz Natural","Princípio da Celeridade Processual"],1],
-["Na Justiça do Trabalho, a exceção de incompetência territorial deve ser apresentada pelo réu no prazo de:",["5 dias contados da citação, antes da audiência.","15 dias na própria audiência de julgamento.","8 dias após a prolação da sentença.","30 dias a contar da distribuição."],0],
-["Segundo a Consolidação das Leis do Trabalho (CLT), a mãe que adota uma criança tem direito à licença-maternidade pelo período de:",["30 dias","120 dias sem prejuízo do emprego e do salário","60 dias apenas","180 dias obrigatórios em qualquer empresa"],1],
-["No Código de Processo Civil, quando duas ou mais pessoas litigam no mesmo polo (ativo ou passivo) promovendo a defesa conjunta de seus interesses, ocorre o instituto do:",["Litisconsórcio","Chamamento ao Processo","Amicus Curiae","Denunciação da Lida"],0],
-["O tributo cuja obrigação tem por fato gerador uma situação independente de qualquer atividade estatal específica relativa ao contribuinte denomina-se:",["Taxa","Imposto","Contribuição de Melhoria","Empréstimo Compulsório"],1],
-["De acordo com a Lei das Sociedades por Ações (Lei 6.404/76), a responsabilidade do acionista de uma sociedade anônima é limitada ao:",["Valor total do patrimônio líquido da companhia.","Preço de emissão das ações subscritas ou adquiridas.","Faturamento anual da empresa.","Capital social integralizado acrescido das dívidas trabalhistas."],1],
-["A convenção internacional aplicável à compra e venda internacional de mercadorias da qual o Brasil é parte integrante é a:",["Convenção de Viena de 1980 (CISG)","Convenção de Roma de 1980","Declaração de Nova York","Pacto de San José da Costa Rica"],0],
-["Maria, advogada, deixou de pagar a anuidade da OAB por três anos consecutivos sob alegação de dificuldades financeiras. O Conselho Seccional instaurou processo disciplinar. A infração disciplinar por falta de pagamento de anuidade sujeita a advogada à sanção de:",["Censura","Suspensão do exercício profissional até a quitação do débito","Exclusão definitiva dos quadros da OAB sem direito a retorno","Multa pecuniária convertida em prestação de serviços à comunidade"],1]
+const Q = [
+  [
+    "Vladimir, advogado, decidiu criar perfil profissional nas redes sociais para divulgar artigos informativos. Em suas publicações ele utiliza impulsionamento pago (patrocinado) sem menção a valores ou promessas de resultado. Segundo o Provimento 205/2021 do CFOAB:",
+    [
+      "O impulsionamento pago é totalmente proibido na advocacia, sujeitando o profissional a sanção disciplinar por captação indevida de clientela.",
+      "O impulsionamento é permitido para publicidade informativa, desde que não contenha oferta direta de serviços nem induza à captação ativa de clientes.",
+      "O impulsionamento exige autorização prévia por escrito da Seccional da OAB onde o advogado possui a sua inscrição principal.",
+      "É permitido apenas se o advogado não possuir escritório físico, atuando exclusivamente na modalidade de prestação de serviços digitais."
+    ],
+    1,
+    "Provimento 205/2021 do CFOAB: Autoriza o impulsionamento e tráfego pago para divulgação de conteúdo estritamente informativo."
+  ],
+  [
+    "Lorena trabalha como tosadora em um pet shop. Recebeu auxílio-alimentação em cartão magnético e diárias de viagem. Nos termos do Art. 457, §2º da CLT (Reforma Trabalhista), tais parcelas:",
+    [
+      "Integram a remuneração para todos os efeitos legais, gerando reflexos obrigatórios em férias, décimo terceiro salário e FGTS do trabalhador.",
+      "Não integram a remuneração do empregado, não se incorporando ao contrato de trabalho e não constituindo base de incidência de encargo trabalhista.",
+      "Possuem natureza salarial obrigatória caso o valor total mensal ultrapasse 50% (cinquenta por cento) do salário-base percebido pelo empregado.",
+      "Geram reflexos obrigatórios exclusivamente no FGTS, ficando isentas apenas da incidência de contribuições previdenciárias e imposto de renda."
+    ],
+    1,
+    "Art. 457, § 2º da CLT: Auxílio-alimentação (vedado em dinheiro) e diárias de viagem não integram a remuneração do empregado."
+  ],
+  [
+    "Em relação ao Acordo de Não Persecução Penal (ANPP - Art. 28-A do CPP), assinale a afirmativa correta quanto ao seu cabimento:",
+    [
+      "É cabível inclusive em crimes praticados no contexto de violência doméstica contra a mulher, desde que a pena mínima seja inferior a 4 anos.",
+      "Exige confissão formal e circunstancial do investigado, delito sem violência ou grave ameaça e com pena mínima abstrata inferior a 4 anos.",
+      "Pode ser proposto pelo juiz ex officio na audiência de custódia, mesmo diante da manifesta oposição fundamentada do Ministério Público.",
+      "Aplica-se exclusivamente a réus reincidentes específicos, funcionando como medida despenalizadora extraordinária prevista no Código de Processo Penal."
+    ],
+    1,
+    "Art. 28-A do CPP: Exige confissão formal, ausência de violência/grave ameaça e pena mínima inferior a 4 anos para proposta do ANPP."
+  ]
 ];
 
-let atual=0, acertos=0, respondidas=new Set();
+let indiceAtual = 0;
+let respostas = {};
+let finalizado = false;
 
-function mostrar(){
-document.getElementById('qnum').innerText=`Questão ${atual+1} de ${Q.length}`;
-document.getElementById('pergunta').innerText=Q[atual][0];
-document.getElementById('prog').style.width=((atual+1)/Q.length*100)+'%';
-const div=document.getElementById('opcoes'); div.innerHTML='';
-Q[atual][1].forEach((alt,i)=>{
-const d=document.createElement('div'); d.className='opcao'; d.innerText=alt;
-d.onclick=()=>{ 
-if(d.dataset.ok) return; 
-d.dataset.ok=1;
-if(i===Q[atual][2]){ 
-  d.classList.add('certa'); 
-  if(!respondidas.has(atual)){acertos++; respondidas.add(atual);} 
+let tempoGeralSegundos = 5 * 60 * 60;
+let tempoQuestaoSegundos = 0;
+let intervalGeral = null;
+let intervalQuestao = null;
+
+function formatarTempo(s) {
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const seg = s % 60;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(seg).padStart(2, '0')}`;
 }
-else{ 
-  d.classList.add('errada'); 
-  div.children[Q[atual][2]].classList.add('certa'); 
-  respondidas.add(atual); 
+
+function formatarTempoCurto(s) {
+  const m = Math.floor(s / 60);
+  const seg = s % 60;
+  return `${String(m).padStart(2, '0')}:${String(seg).padStart(2, '0')}`;
 }
-document.getElementById('acertos').innerText=`Acertos: ${acertos}`;
-if(respondidas.size===Q.length) document.getElementById('final').innerText=`Fim do Simulado! Você acertou ${acertos} de ${Q.length} questões 🎉`;
+
+function iniciarTimers() {
+  clearInterval(intervalGeral);
+  clearInterval(intervalQuestao);
+
+  intervalGeral = setInterval(() => {
+    if (!finalizado && tempoGeralSegundos > 0) {
+      tempoGeralSegundos--;
+      const elemGeral = document.getElementById('timerGeral');
+      if (elemGeral) elemGeral.innerText = "⏱ " + formatarTempo(tempoGeralSegundos);
+    } else if (tempoGeralSegundos === 0 && !finalizado) {
+      alert("O tempo regulamentar da prova encerrou!");
+      finalizar();
+    }
+  }, 1000);
+
+  reiniciarTimerQuestao();
+}
+
+function reiniciarTimerQuestao() {
+  clearInterval(intervalQuestao);
+  tempoQuestaoSegundos = 0;
+  const elemQ = document.getElementById('timerQuestao');
+  if (elemQ) elemQ.innerText = "00:00";
+
+  intervalQuestao = setInterval(() => {
+    if (!finalizado) {
+      tempoQuestaoSegundos++;
+      const elemQDynamic = document.getElementById('timerQuestao');
+      if (elemQDynamic) elemQDynamic.innerText = formatarTempoCurto(tempoQuestaoSegundos);
+    }
+  }, 1000);
+}
+
+function renderizar() {
+  if (!Q || Q.length === 0) return;
+  
+  const q = Q[indiceAtual];
+  const jaRespondida = respostas[indiceAtual] !== undefined;
+  
+  document.getElementById('tituloQuestao').innerText = `${indiceAtual + 1}. Questão (38º Exame da OAB)`;
+  document.getElementById('enunciadoQuestao').innerText = q[0];
+
+  const totalRespondidas = Object.keys(respostas).length;
+  let acertos = 0;
+  Q.forEach((item, idx) => {
+    if (respostas[idx] === item[2]) acertos++;
+  });
+
+  document.getElementById('placarAcertos').innerText = `Acertos: ${acertos}`;
+  document.getElementById('infoResp').innerText = `${totalRespondidas}/${Q.length} respondidas`;
+  
+  const pct = Math.round((totalRespondidas / Q.length) * 100);
+  document.getElementById('infoPct').innerText = `${pct}%`;
+  document.getElementById('barraProgresso').style.width = `${pct}%`;
+
+  const container = document.getElementById('alternativasContainer');
+  container.innerHTML = '';
+
+  q[1].forEach((altTexto, i) => {
+    const selecionada = respostas[indiceAtual] === i;
+    const isCorreta = i === q[2];
+
+    let classeStatus = '';
+    if (jaRespondida || finalizado) {
+      if (isCorreta) classeStatus += ' correta';
+      else if (selecionada) classeStatus += ' errada';
+    } else if (selecionada) {
+      classeStatus += ' selecionada';
+    }
+
+    const card = document.createElement('label');
+    card.className = `opcao-card${classeStatus}`;
+    
+    card.innerHTML = `
+      <input type="radio" name="opcao" value="${i}" ${selecionada ? 'checked' : ''} ${jaRespondida || finalizado ? 'disabled' : ''}>
+      <span class="texto-resposta">${String.fromCharCode(65 + i)}) ${altTexto}</span>
+    `;
+
+    card.onclick = () => {
+      if (!jaRespondida && !finalizado) {
+        respostas[indiceAtual] = i;
+        renderizar();
+      }
+    };
+
+    container.appendChild(card);
+  });
+
+  const divCmt = document.getElementById('comentario');
+  if ((jaRespondida || finalizado) && q[3]) {
+    divCmt.style.display = 'block';
+    const acertouEsta = respostas[indiceAtual] === q[2];
+    const statusIcone = acertouEsta ? "✅ <strong>VOCÊ ACERTOU!</strong>" : "❌ <strong>VOCÊ ERROU!</strong>";
+    divCmt.innerHTML = `${statusIcone}<br><br><strong>💡 Fundamentação / Comentário:</strong> ${q[3]}`;
+  } else {
+    divCmt.style.display = 'none';
+  }
+
+  const grid = document.getElementById('mapaGrid');
+  grid.innerHTML = '';
+  Q.forEach((item, index) => {
+    const btn = document.createElement('button');
+    let classeMapa = 'num-btn';
+    if (index === indiceAtual) classeMapa += ' atual';
+    if (respostas[index] !== undefined) {
+      classeMapa += ' respondida';
+      if (respostas[index] === item[2]) classeMapa += ' acertou';
+      else classeMapa += ' errou';
+    }
+
+    btn.className = classeMapa;
+    btn.innerText = index + 1;
+    btn.onclick = () => {
+      indiceAtual = index;
+      reiniciarTimerQuestao();
+      renderizar();
+    };
+    grid.appendChild(btn);
+  });
+
+  const btnProx = document.getElementById('btnProxima');
+  btnProx.innerText = (indiceAtual === Q.length - 1) ? 'VOLTAR AO INÍCIO ↺' : 'PRÓXIMA ➔';
+}
+
+function proxima() {
+  if (indiceAtual < Q.length - 1) {
+    indiceAtual++;
+  } else {
+    indiceAtual = 0;
+  }
+  reiniciarTimerQuestao();
+  renderizar();
+}
+
+function pular() {
+  if (indiceAtual < Q.length - 1) {
+    indiceAtual++;
+    reiniciarTimerQuestao();
+    renderizar();
+  }
+}
+
+function irPara() {
+  const val = parseInt(document.getElementById('irInput').value);
+  if (val >= 1 && val <= Q.length) {
+    indiceAtual = val - 1;
+    reiniciarTimerQuestao();
+    renderizar();
+  }
+}
+
+function finalizar() {
+  if (finalizado || confirm("Deseja encerrar o simulado e visualizar o resultado final?")) {
+    finalizado = true;
+    clearInterval(intervalGeral);
+    clearInterval(intervalQuestao);
+
+    let acertos = 0;
+    Q.forEach((q, idx) => {
+      if (respostas[idx] === q[2]) acertos++;
+    });
+
+    document.getElementById('areaQuestao').style.display = 'none';
+    const resBox = document.getElementById('resultado');
+    resBox.style.display = 'block';
+    resBox.innerHTML = `
+      <h2>${acertos >= Math.ceil(Q.length * 0.5) ? '🎉 APROVADO!' : '❌ NECESSITA DE REVISÃO'}</h2>
+      <p style="font-size:18px;">Você acertou <strong>${acertos}</strong> de <strong>${Q.length}</strong> questões.</p>
+      <button class="btn btn-proxima" onclick="location.reload()" style="margin-top:20px;">REFAZER SIMULADO</button>
+    `;
+    renderizar();
+  }
+}
+
+window.onload = function() {
+  iniciarTimers();
+  renderizar();
 };
-div.appendChild(d);
-});
-}
-
-function proxima(){ if(atual<Q.length-1){atual++; mostrar();} }
-function anterior(){ if(atual>0){atual--; mostrar();} }
-function irPara(){ 
-let v=parseInt(document.getElementById('irInput').value); 
-if(v>=1 && v<=Q.length){atual=v-1; mostrar();} 
-}
-
-mostrar();
 </script>
+
 </body>
 </html>
