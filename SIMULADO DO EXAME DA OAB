@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador OAB - OAB Game & FGV Fusion</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px 10px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f3f4f6;
+    color: #1f2937;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .quiz-container {
+    width: 100%;
+    max-width: 840px;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 28px 32px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+
+  /* Header Topo - Seletor + Stats + Cronômetro Geral */
+  .header-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1e293b;
+    color: #fff;
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .header-panel h1 { margin: 0; font-size: 20px; }
+  .header-stats { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  
+  .badge-stat {
+    background: #ffffff;
+    color: #1e293b;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 14px;
+  }
+
+  .badge-timer {
+    background: #ef4444;
+    color: #ffffff;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 14px;
+    font-family: monospace;
+  }
+
+  .select-exame {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 700;
+    background: #38bdf8;
+    color: #0f172a;
+    cursor: pointer;
+    font-size: 14px;
+  }
+
+  /* Header de cada questão com timer por questão */
+  .questao-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .timer-questao {
+    background: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  /* Barra de Busca de Questão */
+  .busca-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .busca-bar input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  .busca-bar button {
+    background: #1e293b;
+    color: #fff;
+    border: none;
+    padding: 0 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Barra de Progresso */
+  .progresso-wrap { margin-bottom: 20px; }
+  .progresso-info { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .progresso-bar { height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+  .progresso-fill { height: 100%; background: #2563eb; transition: width .3s; }
+
+  /* Card da Questão e Alternativas */
+  .titulo-questao { font-size: 19px; font-weight: 700; color: #111827; margin: 0; }
+  .enunciado { font-size: 16px; line-height: 1.6; color: #374151; margin: 16px 0 20px 0; white-space: pre-line; }
+  .alternativas-lista { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+  
+  .opcao-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .opcao-card:hover { background-color: #f1f5f9; }
+  .opcao-card.selecionada { background-color: #eef2ff; border-color: #6366f1; }
+  .opcao-card.correta { background-color: #dcfce7; border-color: #22c55e; }
+  .opcao-card.errada { background-color: #fee2e2; border-color: #ef4444; }
+  .opcao-card input[type="radio"] { margin-top: 3px; width: 18px; height: 18px; accent-color: #4f46e5; }
+  .texto-resposta { font-size: 15px; line-height: 1.5; color: #1f2937; }
+
+  /* Botões de Ação no estilo OAB Game */
+  .botoes-acoes { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+  .btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 800;
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: opacity 0.2s;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn-proxima { background-color: #15803d; } /* Verde */
+  .btn-pular { background-color: #ff8c00; }   /* Laranja */
+  .btn-finalizar { background-color: #4b5563; } /* Cinza */
+
+  /* Quadro de Comentários Explicativos */
+  .comentario-box {
+    margin-bottom: 24px;
+    padding: 16px;
+    background-color: #fffbeb;
+    border: 1px solid #fef3c7;
+    border-radius: 10px;
+    color: #92400e;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* Mapa Numérico FGV */
+  .mapa-container { background: #f8fafc; padding: 16px; border-radius: 12px; border: 1px solid #e2e8f0; }
+  .mapa-container p { margin: 0 0 10px 0; font-weight: 700; font-size: 14px; color: #475569; }
+  .grid-numeros { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
+  .num-btn { padding: 8px 0; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; font-weight: 700; font-size: 13px; }
+  .num-btn.respondida { background: #dbeafe; border-color: #2563eb; color: #1e40af; }
+  .num-btn.atual { outline: 2px solid #0f172a; }
+  .num-btn.acertou { background: #dcfce7; border-color: #22c55e; color: #14532d; }
+  .num-btn.errou { background: #fee2e2; border-color: #ef4444; color: #7f1d1d; }
+
+  .resultado-box { text-align: center; padding: 20px; }
+</style>
+</head>
+<body>
+
+<div class="quiz-container">
+  <!-- Topo Geral -->
+  <header class="header-panel">
+    <div>
+      <h1 id="tituloExame">37º Exame da OAB</h1>
+    </div>
+    <div class="header-stats">
+      <select id="selectExame" class="select-exame" onchange="trocarExame()">
+        <option value="37">37º Exame da OAB</option>
+        <option value="38">38º Exame da OAB</option>
+      </select>
+      <span class="badge-stat" id="placarAcertos">Acertos: 0</span>
+      <span class="badge-timer" id="timerGeral" title="Tempo total da prova">⏱ 05:00:00</span>
+    </div>
+  </header>
+
+  <!-- Busca por Número -->
+  <div class="busca-bar">
+    <input id="irInput" type="number" min="1" placeholder="Ir direto para a questão (ex: 1, 2, 3...)">
+    <button onclick="irPara()">Ir ➜</button>
+  </div>
+
+  <!-- Barra de Progresso -->
+  <div class="progresso-wrap">
+    <div class="progresso-info">
+      <span id="infoResp">0 respondidas</span>
+      <span id="infoPct">0%</span>
+    </div>
+    <div class="progresso-bar">
+      <div class="progresso-fill" id="barraProgresso" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- Painel do Resultado Final -->
+  <div id="resultado" class="resultado-box" style="display:none"></div>
+
+  <!-- Área Principal da Questão -->
+  <div id="areaQuestao">
+    <div class="questao-header">
+      <h2 class="titulo-questao" id="tituloQuestao"></h2>
+      <div class="timer-questao" title="Tempo nesta questão">
+        ⏳ Nesta questão: <span id="timerQuestao">00:00</span>
+      </div>
+    </div>
+
+    <p class="enunciado" id="enunciadoQuestao"></p>
+
+    <div class="alternativas-lista" id="alternativasContainer"></div>
+
+    <div id="comentario" class="comentario-box" style="display:none"></div>
+
+    <!-- Botões no Estilo OAB Game -->
+    <div class="botoes-acoes">
+      <button class="btn btn-proxima" id="btnProxima" onclick="proxima()">PRÓXIMA ➔</button>
+      <button class="btn btn-pular" id="btnPular" onclick="pular()">⏭ PULAR SEM RESPONDER</button>
+      <button class="btn btn-finalizar" id="btnFinalizar" onclick="finalizar()">FINALIZAR SIMULADO</button>
+    </div>
+  </div>
+
+  <!-- Mapa Numérico (Grid FGV) -->
+  <div class="mapa-container">
+    <p>Mapa de Questões (Clique para navegar):</p>
+    <div class="grid-numeros" id="mapaGrid"></div>
+  </div>
+</div>
+
+<script>
+// BANCO DE DADOS COM QUESTÕES EXCLUSIVAS DE CADA EXAME
+const BANCO_EXAMES = {
+  "37": [
+    {
+      id: 1,
+      materia: "Ética Profissional",
+      enunciado: "Cláudio, advogado inscrito na OAB, é convidado por uma rádio local para participar quinzenalmente de um programa jornalístico de grande audiência, respondendo a dúvidas dos ouvintes sobre temas jurídicos genéricos. Considerando as normas do Código de Ética e Disciplina da OAB, assinale a afirmativa correta:",
+      alternativas: [
+        { letra: "A", texto: "A) Cláudio não poderá participar do programa, pois a legislação veda expressamente qualquer intervenção de advogados em meios de comunicação social." },
+        { letra: "B", texto: "B) Cláudio poderá participar do programa, devendo sua conduta ter caráter exclusivamente ilustrativo, educacional e informativo, sendo-lhe vedado responder a consultas sobre casos concretos ou promover a captação de clientes." },
+        { letra: "C", texto: "C) Cláudio poderá participar do programa e fornecer seu endereço profissional e telefone para contato comercial, desde que não divulgue a tabela de honorários." },
+        { letra: "D", texto: "D) Cláudio poderá responder a casos concretos enviados pelos ouvintes, desde que o faça de forma gratuita e sem fins lucrativos." }
+      ],
+      correta: "B",
+      comentario: "Art. 43 do Código de Ética e Disciplina da OAB: A participação de advogados nos meios de comunicação deve ser estritamente educacional e informativa, sendo proibido a captação de clientela e o debate de casos concretos."
+    },
+    {
+      id: 2,
+      materia: "Direito Constitucional",
+      enunciado: "O Governador do Estado Alfa ajuizou Ação Direta de Inconstitucionalidade (ADI) perante o STF contra lei do Estado Beta. À luz da jurisprudência consolidada do Supremo Tribunal Federal, o Governador:",
+      alternativas: [
+        { letra: "A", texto: "A) Possui legitimidade universal, não precisando demonstrar pertinência temática." },
+        { letra: "B", texto: "B) Deve demonstrar a pertinência temática entre a norma impugnada e os interesses do Estado que representa." },
+        { letra: "C", texto: "C) Não possui legitimidade para propor ADI contra norma de outro Estado em nenhuma hipótese." },
+        { letra: "D", texto: "D) Necessita de prévia autorização da Assembleia Legislativa do seu Estado." }
+      ],
+      correta: "B",
+      comentario: "Governadores de Estado (Art. 103, V, CF) são legitimados especiais. Quando questionam leis de outros Estados ou leis federais, precisam demonstrar o nexo direto de interesse (pertinência temática)."
+    },
+    {
+      id: 3,
+      materia: "Direito Civil",
+      enunciado: "Marcos celebrou contrato de compra e venda de um bem móvel com Roberto. Antes da tradição e sem qualquer culpa do devedor Roberto, a coisa foi destruída por força maior (incêndio acidental no depósito). Segundo as regras do Código Civil sobre obrigações de dar coisa certa:",
+      alternativas: [
+        { letra: "A", texto: "A) A obrigação fica resolvida para ambas as partes, devendo Roberto restituir a Marcos eventual valor recebido." },
+        { letra: "B", texto: "B) Roberto é obrigado a entregar outra coisa semelhante de mesmo valor comercial." },
+        { letra: "C", texto: "C) O comprador Marcos assume o prejuízo integralmente, perdendo o valor pago." },
+        { letra: "D", texto: "D) Roberto deve responder por perdas e danos perante Marcos." }
+      ],
+      correta: "A",
+      comentario: "Art. 234 do Código Civil: Se a coisa se perder sem culpa do devedor antes da tradição, a obrigação fica resolvida sem perdas e danos, devolvendo-se o valor eventualmente já pago."
+    }
+  ],
+  "38": [
+    {
+      id: 1,
+      materia: "Ética Profissional",
+      enunciado: "Vladimir, advogado, decidiu criar um perfil profissional nas redes sociais para divulgar artigos de conteúdo informativo jurídico. Em suas publicações, utiliza impulsionamento pago (tráfego patrocinado), sem promessa de resultados nem menção a valores. Segundo o Provimento 205/2021 do CFOAB, assinale a afirmativa correta:",
+      alternativas: [
+        { letra: "A", texto: "A) O impulsionamento pago em redes sociais é categoricamente proibido para advogados." },
+        { letra: "B", texto: "B) O impulsionamento é permitido para publicidade informativa, desde que não contenha oferta direta de serviços nem induza à captação ativa de clientes." },
+        { letra: "C", texto: "C) O uso de anúncios patrocinados só é permitido para escritórios de advocacia constituídos há mais de 5 anos." },
+        { letra: "D", texto: "D) É permitido apenas se houver autorização expressa e prévia do Tribunal de Ética da OAB." }
+      ],
+      correta: "B",
+      comentario: "Provimento 205/2021 do CFOAB: É permitido o uso do impulsionamento e de ferramentas de tráfego pago na advocacia, desde que restritos à divulgação de conteúdo informativo e sem mercantilização."
+    },
+    {
+      id: 2,
+      materia: "Direito do Trabalho",
+      enunciado: "Lorena exerce a função de tosadora em um estabelecimento veterinário. Ela recebe auxílio-alimentação em cartão magnético (sem pagamento em dinheiro) e diárias para viagem. Segundo a CLT (após a Reforma Trabalhista - Lei 13.467/17), tais verbas:",
+      alternativas: [
+        { letra: "A", texto: "A) Integram a remuneração para todos os fins e geram reflexos obrigatórios no FGTS." },
+        { letra: "B", texto: "B) Não integram a remuneração do empregado, não se incorporam ao contrato de trabalho e não constituem base para encargos trabalhistas." },
+        { letra: "C", texto: "C) Possuem natureza salarial obrigatória se o valor ultrapassar 50% do salário mensal." },
+        { letra: "D", texto: "D) Passam a integrar o salário apenas se pagas habitualmente por mais de 12 meses." }
+      ],
+      correta: "B",
+      comentario: "Art. 457, § 2º da CLT: Auxílio-alimentação (vedado em dinheiro) e diárias de viagem não integram a remuneração do empregado e não se incorporam ao contrato."
+    },
+    {
+      id: 3,
+      materia: "Processo Penal",
+      enunciado: "Sobre o Acordo de Não Persecução Penal (ANPP - Art. 28-A do Código de Processo Penal), assinale a opção correta quanto aos seus requisitos objetivos e vedações:",
+      alternativas: [
+        { letra: "A", texto: "A) O ANPP pode ser proposto mesmo em infrações cometidas no contexto de violência doméstica contra a mulher." },
+        { letra: "B", texto: "B) Exige a confissão formal e circunstancial do investigado, delito praticado sem violência ou grave ameaça e pena mínima cominada inferior a 4 anos." },
+        { letra: "C", texto: "C) É cabível mesmo para investigados que ostentem conduta criminal habitual ou profissional." },
+        { letra: "D", texto: "D) Pode ser imposto diretamente pelo juiz se o Ministério Público se recusar a ofertá-lo." }
+      ],
+      correta: "B",
+      comentario: "Art. 28-A do CPP: Requer confissão formal, ausência de violência ou grave ameaça e pena mínima inferior a 4 anos. É vedado em violência doméstica (Art. 28-A, §2º, IV)."
+    }
+  ]
+};
+
+let exameAtual = "37";
+let questoes = [];
+let indiceAtual = 0;
+let respostas = {};
+let finalizado = false;
+
+// CONTADORES DE TEMPO
+let tempoGeralSegundos = 5 * 60 * 60; // 5 Horas
+let tempoQuestaoSegundos = 0;
+let intervalGeral = null;
+let intervalQuestao = null;
+
+function formatarTempo(s) {
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const seg = s % 60;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(seg).padStart(2, '0')}`;
+}
+
+function formatarTempoCurto(s) {
+  const m = Math.floor(s / 60);
+  const seg = s % 60;
+  return `${String(m).padStart(2, '0')}:${String(seg).padStart(2, '0')}`;
+}
+
+function iniciarTimers() {
+  clearInterval(intervalGeral);
+  clearInterval(intervalQuestao);
+
+  intervalGeral = setInterval(() => {
+    if (!finalizado && tempoGeralSegundos > 0) {
+      tempoGeralSegundos--;
+      document.getElementById('timerGeral').innerText = "⏱ " + formatarTempo(tempoGeralSegundos);
+    } else if (tempoGeralSegundos === 0 && !finalizado) {
+      alert("O tempo regulamentar da prova encerrou!");
+      finalizar();
+    }
+  }, 1000);
+
+  reiniciarTimerQuestao();
+}
+
+function reiniciarTimerQuestao() {
+  clearInterval(intervalQuestao);
+  tempoQuestaoSegundos = 0;
+  document.getElementById('timerQuestao').innerText = "00:00";
+
+  intervalQuestao = setInterval(() => {
+    if (!finalizado) {
+      tempoQuestaoSegundos++;
+      document.getElementById('timerQuestao').innerText = formatarTempoCurto(tempoQuestaoSegundos);
+    }
+  }, 1000);
+}
+
+function carregarExame() {
+  exameAtual = document.getElementById('selectExame').value;
+  questoes = BANCO_EXAMES[exameAtual] || [];
+  indiceAtual = 0;
+  respostas = {};
+  finalizado = false;
+  tempoGeralSegundos = 5 * 60 * 60;
+  
+  document.getElementById('tituloExame').innerText = `${exameAtual}º Exame da OAB`;
+  document.getElementById('areaQuestao').style.display = 'block';
+  document.getElementById('resultado').style.display = 'none';
+  
+  iniciarTimers();
+  renderizar();
+}
+
+function trocarExame() {
+  carregarExame();
+}
+
+function renderizar() {
+  if (questoes.length === 0) return;
+  
+  const q = questoes[indiceAtual];
+  
+  // Título e Enunciado da Questão
+  document.getElementById('tituloQuestao').innerText = `${q.id}. ${q.materia} (${exameAtual}º Exame - Oficial)`;
+  document.getElementById('enunciadoQuestao').innerText = q.enunciado;
+
+  // Atualizar Indicadores e Placar
+  const totalRespondidas = Object.keys(respostas).length;
+  let acertos = 0;
+  questoes.forEach(item => {
+    if (respostas[item.id] === item.correta) acertos++;
+  });
+
+  document.getElementById('placarAcertos').innerText = `Acertos: ${acertos}`;
+  document.getElementById('infoResp').innerText = `${totalRespondidas}/${questoes.length} respondidas`;
+  
+  const pct = Math.round((totalRespondidas / questoes.length) * 100);
+  document.getElementById('infoPct').innerText = `${pct}%`;
+  document.getElementById('barraProgresso').style.width = `${pct}%`;
+
+  // Renderizar Alternativas
+  const container = document.getElementById('alternativasContainer');
+  container.innerHTML = '';
+
+  q.alternativas.forEach(alt => {
+    const selecionada = respostas[q.id] === alt.letra;
+    const isCorreta = finalizado && alt.letra === q.correta;
+    const isErrada = finalizado && selecionada && alt.letra !== q.correta;
+
+    let classeStatus = '';
+    if (selecionada) classeStatus += ' selecionada';
+    if (isCorreta) classeStatus += ' correta';
+    if (isErrada) classeStatus += ' errada';
+
+    const card = document.createElement('label');
+    card.className = `opcao-card${classeStatus}`;
+    
+    card.innerHTML = `
+      <input type="radio" name="opcao" value="${alt.letra}" ${selecionada ? 'checked' : ''} ${finalizado ? 'disabled' : ''}>
+      <span class="texto-resposta">${alt.texto}</span>
+    `;
+
+    card.onclick = () => {
+      if (!finalizado) {
+        respostas[q.id] = alt.letra;
+        renderizar();
+      }
+    };
+
+    container.appendChild(card);
+  });
+
+  // Exibir Comentários (Quadro Amarelo)
+  const divCmt = document.getElementById('comentario');
+  if (finalizado && q.comentario) {
+    divCmt.style.display = 'block';
+    divCmt.innerHTML = `<strong>💡 Fundamentação / Comentário:</strong> ${q.comentario}`;
+  } else {
+    divCmt.style.display = 'none';
+  }
+
+  // Renderizar Mapa de Questões (Grid FGV)
+  const grid = document.getElementById('mapaGrid');
+  grid.innerHTML = '';
+  questoes.forEach((item, index) => {
+    const btn = document.createElement('button');
+    let classeMapa = 'num-btn';
+    if (index === indiceAtual) classeMapa += ' atual';
+    if (respostas[item.id]) classeMapa += ' respondida';
+    if (finalizado && respostas[item.id] === item.correta) classeMapa += ' acertou';
+    if (finalizado && respostas[item.id] && respostas[item.id] !== item.correta) classeMapa += ' errou';
+
+    btn.className = classeMapa;
+    btn.innerText = item.id;
+    btn.onclick = () => {
+      indiceAtual = index;
+      reiniciarTimerQuestao();
+      renderizar();
+    };
+    grid.appendChild(btn);
+  });
+
+  // Atualizar Texto do Botão Próxima
+  const btnProx = document.getElementById('btnProxima');
+  btnProx.innerText = (indiceAtual === questoes.length - 1) ? 'VOLTAR AO INÍCIO ↺' : 'PRÓXIMA ➔';
+}
+
+function proxima() {
+  if (indiceAtual < questoes.length - 1) {
+    indiceAtual++;
+  } else {
+    indiceAtual = 0;
+  }
+  reiniciarTimerQuestao();
+  renderizar();
+}
+
+function pular() {
+  if (indiceAtual < questoes.length - 1) {
+    indiceAtual++;
+    reiniciarTimerQuestao();
+    renderizar();
+  }
+}
+
+function irPara() {
+  const val = parseInt(document.getElementById('irInput').value);
+  if (val >= 1 && val <= questoes.length) {
+    indiceAtual = val - 1;
+    reiniciarTimerQuestao();
+    renderizar();
+  }
+}
+
+function finalizar() {
+  if (finalizado || confirm("Deseja encerrar o simulado e visualizar a correção comentada?")) {
+    finalizado = true;
+    clearInterval(intervalGeral);
+    clearInterval(intervalQuestao);
+
+    let acertos = 0;
+    questoes.forEach(q => {
+      if (respostas[q.id] === q.correta) acertos++;
+    });
+
+    document.getElementById('areaQuestao').style.display = 'none';
+    const resBox = document.getElementById('resultado');
+    resBox.style.display = 'block';
+    resBox.innerHTML = `
+      <h2>${acertos >= Math.ceil(questoes.length * 0.5) ? '🎉 APROVADO!' : '❌ NECESSITA DE REVISÃO'}</h2>
+      <p style="font-size:18px;">Você acertou <strong>${acertos}</strong> de <strong>${questoes.length}</strong> questões.</p>
+      <button class="btn btn-proxima" onclick="carregarExame()" style="margin-top:20px;">REFAZER SIMULADO</button>
+    `;
+    renderizar();
+  }
+}
+
+// Inicializar aplicação ao carregar a página
+carregarExame();
+</script>
+
+</body>
+</html>
