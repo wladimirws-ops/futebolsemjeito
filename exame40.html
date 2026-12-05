@@ -25,7 +25,6 @@
     box-shadow: 0 4px 20px rgba(0,0,0,0.06);
   }
 
-  /* Header Superior */
   .header-panel {
     display: flex;
     justify-content: space-between;
@@ -60,7 +59,6 @@
     font-family: monospace;
   }
 
-  /* Header de cada questão com timer por questão */
   .questao-header {
     display: flex;
     justify-content: space-between;
@@ -80,7 +78,6 @@
     font-size: 13px;
   }
 
-  /* Barra de Busca de Questão */
   .busca-bar {
     display: flex;
     gap: 8px;
@@ -103,13 +100,11 @@
     cursor: pointer;
   }
 
-  /* Barra de Progresso */
   .progresso-wrap { margin-bottom: 20px; }
   .progresso-info { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
   .progresso-bar { height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
   .progresso-fill { height: 100%; background: #2563eb; transition: width .3s; }
 
-  /* Card da Questão e Alternativas */
   .titulo-questao { font-size: 19px; font-weight: 700; color: #111827; margin: 0; }
   .enunciado { font-size: 16px; line-height: 1.6; color: #374151; margin: 16px 0 20px 0; white-space: pre-line; }
   .alternativas-lista { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
@@ -127,12 +122,11 @@
   }
   .opcao-card:hover { background-color: #f1f5f9; }
   .opcao-card.selecionada { background-color: #eef2ff; border-color: #6366f1; }
-  .opcao-card.correta { background-color: #dcfce7; border-color: #22c55e; }
-  .opcao-card.errada { background-color: #fee2e2; border-color: #ef4444; }
+  .opcao-card.correta { background-color: #dcfce7 !important; border-color: #22c55e !important; color: #14532d; font-weight: 600; }
+  .opcao-card.errada { background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #7f1d1d; }
   .opcao-card input[type="radio"] { margin-top: 3px; width: 18px; height: 18px; accent-color: #4f46e5; }
   .texto-resposta { font-size: 15px; line-height: 1.5; color: #1f2937; }
 
-  /* Botões de Ação no estilo OAB Game */
   .botoes-acoes { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
   .btn {
     width: 100%;
@@ -150,11 +144,10 @@
     transition: opacity 0.2s;
   }
   .btn:hover { opacity: 0.92; }
-  .btn-proxima { background-color: #15803d; } /* Verde */
-  .btn-pular { background-color: #ff8c00; }   /* Laranja */
-  .btn-finalizar { background-color: #4b5563; } /* Cinza */
+  .btn-proxima { background-color: #15803d; }
+  .btn-pular { background-color: #ff8c00; }
+  .btn-finalizar { background-color: #4b5563; }
 
-  /* Quadro de Comentários Explicativos */
   .comentario-box {
     margin-bottom: 24px;
     padding: 16px;
@@ -166,7 +159,6 @@
     line-height: 1.5;
   }
 
-  /* Mapa Numérico FGV */
   .mapa-container { background: #f8fafc; padding: 16px; border-radius: 12px; border: 1px solid #e2e8f0; }
   .mapa-container p { margin: 0 0 10px 0; font-weight: 700; font-size: 14px; color: #475569; }
   .grid-numeros { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
@@ -183,7 +175,6 @@
 <body>
 
 <div class="quiz-container">
-  <!-- Topo Geral -->
   <header class="header-panel">
     <div>
       <h1 id="tituloExame">40º Exame da OAB</h1>
@@ -194,16 +185,14 @@
     </div>
   </header>
 
-  <!-- Busca por Número -->
   <div class="busca-bar">
     <input id="irInput" type="number" min="1" max="80" placeholder="Ir direto para a questão (1-80)">
     <button onclick="irPara()">Ir ➜</button>
   </div>
 
-  <!-- Barra de Progresso -->
   <div class="progresso-wrap">
     <div class="progresso-info">
-      <span id="infoResp">0/80 respondidas</span>
+      <span id="infoResp">0 respondidas</span>
       <span id="infoPct">0%</span>
     </div>
     <div class="progresso-bar">
@@ -211,10 +200,8 @@
     </div>
   </div>
 
-  <!-- Painel do Resultado Final -->
   <div id="resultado" class="resultado-box" style="display:none"></div>
 
-  <!-- Área Principal da Questão -->
   <div id="areaQuestao">
     <div class="questao-header">
       <h2 class="titulo-questao" id="tituloQuestao"></h2>
@@ -229,7 +216,6 @@
 
     <div id="comentario" class="comentario-box" style="display:none"></div>
 
-    <!-- Botões no Estilo OAB Game -->
     <div class="botoes-acoes">
       <button class="btn btn-proxima" id="btnProxima" onclick="proxima()">PRÓXIMA ➔</button>
       <button class="btn btn-pular" id="btnPular" onclick="pular()">⏭ PULAR SEM RESPONDER</button>
@@ -237,7 +223,6 @@
     </div>
   </div>
 
-  <!-- Mapa Numérico (Grid FGV) -->
   <div class="mapa-container">
     <p>Mapa de Questões (Clique para navegar):</p>
     <div class="grid-numeros" id="mapaGrid"></div>
@@ -250,94 +235,46 @@
 
 <script>
 const Q = [
-  ["Paula, advogada, foi contratada por Lucas para fazer seu divórcio. Lucas quer pagar só se ganhar a casa. Paula explicou a quota litis. Sobre a contratação, é correto:",["É proibida em qualquer hipótese.","É permitida a quota litis, desde que não seja abusiva e observe as regras do Estatuto e do Código de Ética da OAB.","Só é permitida se o percentual for fixado obrigatoriamente em 50%.","É proibida especificamente em ações de divórcio."],1,"Conforme o Código de Ética da OAB (Art. 50), a pactuação quota litis (pagamento condicionado ao êxito) é admitida, desde que respeitados os limites da moderação e que os honorários não sejam superiores às vantagens auferidas pelo cliente."],
-  ["Advogado Ricardo postou no TikTok que é o melhor advogado criminalista do Brasil, 100 por cento de absolvição, me contrate. Sobre publicidade na advocacia, é correto:",["É permitida, pois o marketing em redes sociais é livre.","É vedada a mercantilização, a promessa de resultado e a captação ativa de clientes, devendo a publicidade ser sóbria e informativa.","É permitida se ele comprovar estatisticamente as absolvições.","É permitida exclusivamente na plataforma TikTok."],1,"O Provimento 205/2021 do CFOAB proíbe a promessa de resultados, a mercantilização e expressões persuasivas de captação de clientela. A publicidade deve ter caráter meramente informativo."],
-  ["Estagiária Júlia, do 8º período, devidamente inscrita na OAB como estagiária, foi sozinha ao fórum protocolar petição assinada por ela. Sobre a atuação do estagiário:",["Pode atuar sozinha em qualquer ato processual.","Só pode praticar atos em conjunto com o advogado e sob sua responsabilidade e supervisão.","Pode protocolar petições, mas é vedado assinar qualquer peça.","Pode atuar isoladamente caso tenha autorização da faculdade."],1,"Art. 3º, § 2º da Lei 8.906/94 (EAOAB): O estagiário de advocacia só pode praticar atos judiciais e extrajudiciais conjuntamente com o advogado ou sob sua supervisão e responsabilidade."],
-  ["Advogado Marcos abandonou o processo de Ana sem avisar, e Ana perdeu um prazo fatal. Sobre a renúncia ao mandato, é correto:",["O advogado pode renunciar ao mandato a qualquer momento sem avisar o cliente.","Deve notificar o cliente e continuar representando-o pelos 10 dias seguintes à notificação, salvo se for substituído antes.","Não é permitido renunciar ao mandato após o início do processo.","A renúncia gera efeitos imediatos no momento da assunção pelo novo patrono."],1,"Art. 5º, § 3º do Estatuto da OAB: O advogado que renunciar ao mandato continuará a representar o mandante nos 10 dias seguintes à notificação da renúncia, desde que não seja substituído antes."],
-  ["Advogada Fernanda descobriu segredo do cliente que pode incriminá-lo. O Promotor exige que ela revele a verdade em juízo. Sobre o sigilo profissional, é correto:",["Fernanda é obrigada a revelar o segredo para o Promotor de Justiça.","Deve guardar sigilo profissional, salvo grave ameaça à vida, à honra ou quando for acusada pelo próprio cliente.","Pode revelar o segredo caso trate-se de crime hediondo.","O sigilo profissional não se aplica em processos criminais."],1,"Art. 35 do Código de Ética e Disciplina da OAB: O sigilo profissional é dever do advogado. A quebra do sigilo só é admitida em situações excepcionais de grave ameaça à vida, à honra, ou em legítima defesa própria."],
-  ["Prefeitura de Alfa quer fazer um parque público e precisa do terreno de Carlos, que não aceita vender. Sobre a desapropriação por utilidade pública, é correto:",["A Prefeitura pode tomar a posse sem pagar nenhuma compensação.","Exige prévia e justa indenização em dinheiro, por utilidade pública ou interesse social.","A indenização pode ser paga em precatórios resgatáveis em 10 anos.","A desapropriação é inválida sem prévia concordância do proprietário."],1,"Art. 5º, XXIV da Constituição Federal: A lei estabelecerá o procedimento para desapropriação por necessidade ou utilidade pública, ou por interesse social, mediante justa e prévia indenização em dinheiro."],
-  ["Fiscal de posturas multou a padaria de João sem conceder direito de defesa, aplicando multa de R$ 50 mil por pão vencido. Sobre o ato administrativo, é correto:",["O ato é totalmente válido pois o fiscal possui poder de polícia ilimitado.","Deve observar o contraditório, ampla defesa, proporcionalidade e motivação, podendo ser anulado pelo Poder Judiciário.","É válido por se tratar de ato discricionário imune ao controle judicial.","Não pode ser questionado administrativamente ou judicialmente."],1,"Atos administrativos estão sujeitos aos princípios constitucionais do contraditório, ampla defesa, proporcionalidade e legalidade (Art. 5º, LV, CF/88), sujeitando-se à anulação judicial."],
-  ["Concurso público do Estado Beta previa 5 vagas no edital para o cargo de agente. Aprovado em 1º lugar dentro do número de vagas, Pedro não foi nomeado, e nomearam o 10º colocado por indicação. Sobre o concurso:",["A Administração pode nomear quem quiser sem seguir o edital.","Deve observar o edital, a isonomia e a ordem de classificação, gerando direito subjetivo à nomeação do aprovado dentro das vagas.","O edital não vincula a Administração Pública.","O candidato em 1º lugar possui apenas mera expectativa de direito."],1,"Conforme jurisprudência vinculante do STF (Tema 161), o candidato aprovado dentro do número de vagas previsto no edital possui direito subjetivo à nomeação."],
-  ["Empresa Alfa assinou contrato administrativo com a Prefeitura, que aumentou a exigência do serviço em 50% sem adequar o pagamento. Sobre o contrato administrativo, é correto:",["A empresa deve aceitar as modificações sem receber nenhum acréscimo.","A Administração pode alterar unilateralmente o contrato, mas deve manter o equilíbrio econômico-financeiro inicial.","O contrato administrativo possui as mesmas regras rígidas do contrato privado.","A Administração não pode alterar cláusulas contratuais em nenhuma situação."],1,"Art. 124 da Lei 14.133/21: A Administração pode alterar contratos unilateralmente, contudo a alteração que aumente os encargos do contratado exige o restabelecimento do equilíbrio econômico-financeiro."],
-  ["Ônibus de empresa concessionária de transporte público atropelou Maria na faixa de pedestres. Sobre a responsabilidade civil do Estado/concessionária, é correto:",["Maria deve comprovar a culpa exclusiva do motorista.","A responsabilidade é objetiva (Art. 37, §6º da CF), bastando a prova da conduta, do dano e do nexo causal, admitindo excludentes.","Apenas o Estado responde pelos danos causados por concessionárias.","Não cabe indenização por acidentes de trânsito envolvendo transporte coletivo."],1,"Art. 37, § 6º da CRFB/88: As pessoas jurídicas de direito privado prestadoras de serviços públicos respondem objetivamente pelos danos que seus agentes causarem a terceiros."],
-  ["Servidora pública Ana completou 3 anos de efetivo exercício e foi aprovada no estágio probatório. Sobre a estabilidade no serviço público, é correto:",["Ana jamais poderá ser exonerada ou demitida do cargo público.","Adquire a estabilidade, mas pode perder o cargo por sentença judicial transitada em julgado, PAD ou avaliação periódica de desempenho.","A estabilidade só é adquirida após 5 anos de serviço efetivo.","A estabilidade concede vitaliciedade automática a todos os servidores."],1,"Art. 41, § 1º da CF/88: O servidor público estável só perderá o cargo em virtude de sentença judicial transitada em julgado, processo administrativo disciplinar ou avaliação periódica."],
-  ["Guarda municipal interditou o estabelecimento comercial de Pedro sem fundamentação em lei expressa. Sobre o Poder de Polícia, é correto:",["O poder de polícia é ilimitado e autoriza qualquer restrição estatal.","O poder de polícia é limitado pela lei, pela proporcionalidade e pelos direitos fundamentais.","Apenas a União possui competência para exercer o poder de polícia administrativo.","Os atos praticados no poder de polícia não podem ser submetidos ao Judiciário."],1,"O Poder de Polícia Administrativo é limitado pelos princípios da legalidade, razoabilidade e proporcionalidade, sob pena de desvio ou abuso de poder."],
-  ["O Congresso Nacional pretende aprovar uma Proposta de Emenda à Constituição (PEC) para abolir a Separação dos Poderes. Sobre o tema, é correto:",["A PEC pode ser aprovada normalmente se obtiver voto favorável em dois turnos.","Não pode ser objeto de deliberação a PEC tendente a abolir cláusula pétrea (como a separação dos Poderes - Art. 60, §4º da CF).","A PEC pode abolir qualquer garantia constitucional se aprovada por 3/5 dos votos.","O Presidente da República tem poder de vetar a Emenda Constitucional aprovada."],1,"Art. 60, § 4º, III da CF/88: Não será objeto de deliberação a proposta de emenda tendente a abolir a separação dos Poderes (Cláusula Pétrea)."],
-  ["Jornalista Ana publicou matéria jornalística criticando a gestão do prefeito. O prefeito ordenou a apreensão e censura do jornal. Sobre a liberdade de expressão:",["A liberdade de imprensa e de expressão pode ser censurada administrativamente por prefeitos.","É garantida constitucionalmente, vedado o anonimato e vedada qualquer censura prévia, respondendo o autor por eventuais abusos.","A censura é permitida para proteger a imagem de agentes públicos.","Apenas jornalistas diplomados possuem proteção contra a censura."],1,"Art. 5º, IX e Art. 220 da CF/88: É livre a expressão da atividade intelectual e de comunicação, independentemente de censura ou licença."],
-  ["Policial militar entrou de madrugada na casa de João sem mandado judicial e sem situação de flagrante delito para procurar armas. Sobre a casa (Art. 5º, XI da CF):",["O policial pode adentrar o domicílio a qualquer hora sem ordem judicial.","A casa é asilo inviolável, só podendo nela penetrar sem consentimento em caso de flagrante, desastre, socorro ou, durante o dia, por ordem judicial.","A polícia tem livre acesso noturno a qualquer residência em investigações.","A casa só possui proteção constitucional no período diurno."],1,"Art. 5º, XI da CF/88: A casa é asilo inviolável do indivíduo, ninguém nela podendo penetrar sem consentimento do morador, salvo em caso de flagrante delito ou desastre, ou para prestar socorro, ou, durante o dia, por determinação judicial."],
-  ["Um popular presenciou João furtando uma bicicleta em via pública e o imobilizou até a chegada da polícia. Sobre a prisão em flagrante:",["Apenas agentes policiais possuem competência legal para efetuar prisões.","Qualquer do povo poderá e as autoridades policiais deverão prender quem quer que seja encontrado em flagrante delito (Art. 301 do CPP).","Apenas o juiz criminal pode determinar a prisão em flagrante.","Prisões efetuadas por populares configuram crime de exercício arbitrário das próprias razões."],1,"Art. 301 do Código de Processo Penal: Qualquer do povo poderá e as autoridades policiais e seus agentes deverão prender quem quer que seja encontrado em flagrante delito."],
-  ["Cidadão Carlos constatou que a Prefeitura autorizou o pagamento de R$ 5 milhões por uma obra pública avaliada em R$ 500 mil. Sobre a Ação Popular, é correto:",["Apenas partidos políticos com representação no Congresso podem ajuizar Ação Popular.","Qualquer cidadão (em gozo dos direitos políticos) é parte legítima para propor ação popular que vise a anular ato lesivo ao patrimônio público.","A Ação Popular exige o pagamento antecipado de custas processuais elevadas.","Apenas brasileiros natos podem ajuizar a Ação Popular."],1,"Art. 5º, LXXIII da CF/88: Qualquer cidadão é parte legítima para propor ação popular que vise a anular ato lesivo ao patrimônio público ou de entidade de que o Estado participe, à moralidade administrativa, ao meio ambiente e ao patrimônio histórico e cultural."],
-  ["Maria teve negado o pedido de acesso às suas informações pessoais constantes nos cadastros do INSS. Sobre o remédio constitucional cabível:",["Cabe Habeas Corpus para assegurar a liberdade de informação.","Cabe Habeas Data para assegurar o conhecimento de informações relativas à pessoa do impetrante constantes de bancos de dados de entidades governamentais.","Cabe Ação Civil Pública contra a recusa do INSS.","Não existe garantia constitucional específica para obter acesso a dados pessoais."],1,"Art. 5º, LXXII, 'a' da CF/88: Conceder-se-á habeas data para assegurar o conhecimento de informações relativas à pessoa do impetrante, constantes de registros ou bancos de dados de entidades governamentais ou de caráter público."],
-  ["Pedro possui direito líquido e certo à concessão de benefício previdenciário comprovado por documentos inequívocos, negado pela autarquia. O remédio cabível é:",["Mandado de Segurança contra lei em tese.","Mandado de Segurança, que exige direito líquido e certo não amparado por HC ou HD, no prazo decadencial de 120 dias.","Habeas Corpus previdenciário ajuizado a qualquer tempo.","Ação Popular sob rito sumaríssimo."],1,"Art. 5º, LXIX da CF/88 e Lei 12.016/09: Conceder-se-á mandado de segurança para proteger direito líquido e certo, não amparado por habeas corpus ou habeas data, no prazo de 120 dias contados da ciência do ato praticado por autoridade pública."],
-  ["Lei estadual recém-editada contraria frontalmente a Constituição Federal. Sobre o Controle Concentrado de Constitucionalidade, é correto:",["Qualquer cidadão pode ajuizar Ação Direta de Inconstitucionalidade (ADI) perante o STF.","Apenas os legitimados do Art. 103 da CF podem propor ADI para o controle concentrado no STF.","O controle concentrado de leis estaduais em face da CF é exercido exclusivamente pelos Juízes de Direito.","Não existe controle concentrado de constitucionalidade no direito brasileiro."],1,"Art. 103 da CRFB/88 estabelece o rol taxativo de legitimados (como Presidente, Governadores, PGR, Conselho Federal da OAB, etc.) para propor ADI no STF."],
-  ["João vendeu sua casa para Maria por escritura pública, mas não registrou no Cartório de Imóveis. Meses depois, vendeu para Ana, que registrou a compra. Quem é a proprietária legal?",["Maria, pois realizou a compra primeiro.","Ana, pois no direito brasileiro a propriedade imobiliária transfere-se apenas pelo registro do título no Cartório de Registro de Imóveis (Art. 1.245 do CC).","João continua sendo o único proprietário.","Ambas tornam-se coproprietárias do bem."],1,"Art. 1.245 do Código Civil: Transfere-se entre vivos a propriedade mediante o registro do título translativo no Registro de Imóveis. Quem não registra não é dono."],
-  ["Carlos e Fernanda casaram-se pelo regime da comunhão parcial de bens. Carlos adquiriu uma motocicleta com seu salário na constância do casamento. Na separação, o bem é:",["De propriedade exclusiva de Carlos, por ter sido comprado com seu salário.","Bem comum do casal, devendo ser partilhado por ter sido adquirido onerosamente na constância do casamento.","De propriedade exclusiva de Fernanda como compensação.","Doado automaticamente ao Estado."],1,"Art. 1.660, I do Código Civil: Entram na comunhão os bens adquiridos na constância do casamento a título oneroso, ainda que só em nome de um dos cônjuges."],
-  ["Os pais de Lucas (5 anos) divorciaram-se e disputam a sua guarda em juízo. Segundo o Código Civil, sobre a guarda dos filhos, é correto:",["A guarda unilateral da mãe é obrigatória pela legislação.","A guarda compartilhada é a regra no ordenamento jurídico, devendo ser aplicada sempre que ambos os genitores estiverem aptos ao exercício do poder familiar.","A guarda é atribuída exclusivamente ao pai de maior renda.","O juiz deve transferir a guarda aos avós em caso de litígio entre os pais."],1,"Art. 1.584, § 2º do Código Civil: Quando não houver acordo entre a mãe e o pai, encontrada ambos aptos a exercer o poder familiar, será aplicada a guarda compartilhada como regra."],
-  ["Antônio faleceu deixando um filho nascido do seu casamento e outro filho havido fora do casamento. Sobre os direitos hereditários da filiação:",["O filho havido fora do casamento não possui direito à herança.","Todos os filhos possuem os mesmos direitos hereditários, sendo vedada qualquer designação discriminatória relativa à filiação (Art. 227, §6º da CF).","O filho do casamento possui preferência na divisão do patrimônio.","O filho adotivo herda metade do quinhão dos filhos biológicos."],1,"Art. 227, § 6º da CF/88 e Art. 1.596 do CC: Os filhos, havidos ou não da relação do casamento, ou por adoção, terão os mesmos direitos e qualificações, proibidas quaisquer designações discriminatórias."],
-  ["Paulo faleceu sem deixar testamento, deixando um filho vivo e seu pai idoso. Quem é o herdeiro legítimo?",["O pai de Paulo, por ser o parente mais idoso.","O filho de Paulo, pois na ordem de vocação hereditária os descendentes preferem aos ascendentes (Art. 1.829 do CC).","O cônjuge do filho.","Os parentes colaterais até o 4º grau."],1,"Art. 1.829, I e II do Código Civil: A sucessão legítima defere-se em primeiro lugar aos descendentes, em concorrência ou não com o cônjuge, excluindo os ascendentes."],
-  ["Joana possui um filho biológico e quer testar 100% dos seus bens para uma amiga. Sobre o testamento, é correto:",["Joana pode dispor livremente da totalidade de seus bens.","Havendo herdeiro necessário (como o filho), a testadora só pode dispor de 50% do seu patrimônio (metade disponível), sendo a outra metade a legítima.","É proibido fazer testamento quando se tem filhos.","O testamento só é válido se for feito a favor de parentes consanguíneos."],1,"Art. 1.789 e Art. 1.846 do Código Civil: Havendo herdeiros necessários (descendentes, ascendentes e cônjuge), o testador só poderá dispor da metade da herança (50%), pertencendo a outra metade de pleno direito aos herdeiros necessários."],
-  ["Pedro possui a posse de um imóvel urbano por 16 anos ininterruptos, sem oposição e sem título. Sobre a Usucapião Extraordinária (Art. 1.238 do CC):",["Exige posse de 5 anos com justo título e boa-fé.","Exige 15 anos de posse ininterrupta e sem oposição, independentemente de título e boa-fé, podendo reduzir para 10 anos se morar no local.","Exige 2 anos de posse no imóvel rural.","Aplica-se apenas a imóveis de até 250m²."],1,"Art. 1.238 do Código Civil: Aquele que, por quinze anos, sem interrupção, nem oposição, possuir como seu um imóvel, adquire-lhe a propriedade, independente de título e boa-fé."],
-  ["Maria comprou uma geladeira em uma loja de eletrodomésticos e o aparelho apresentou vício que o tornou impróprio em 10 dias. Sobre a responsabilidade do fornecedor:",["Maria não possui direito de exigir sanção do comerciante.","Os fornecedores respondem solidariamente pelos vícios, tendo o prazo de 30 dias para sanar o defeito, sob pena de troca, devolução do valor ou abatimento (Art. 18 do CDC).","Apenas o fabricante pode ser acionado em caso de vício do produto.","O consumidor deve arcar com os custos do conserto no período de garantia."],1,"Art. 18 do CDC: Os fornecedores de produtos de consumo duráveis ou não duráveis respondem solidariamente pelos vícios de qualidade. Não sendo o vício sanado no prazo máximo de trinta dias, pode o consumidor exigir a substituição do produto, restituição da quantia paga ou abatimento proporcional do preço."],
-  ["Lucas, com 15 anos de idade (absolutamente incapaz), assinou sozinho contrato de R$ 20 mil para comprar uma moto. O negócio jurídico praticado por Lucas é:",["Plenamente válido e eficaz.","Nulo de pleno direito, pois a validade do negócio jurídico exige agente capaz (Art. 104 e Art. 166, I do CC).","Anulável apenas no prazo de 5 anos.","Válido caso os pais concordem verbalmente posterior à compra."],1,"Art. 166, I do Código Civil: É nulo o negócio jurídico celebrado por pessoa absolutamente incapaz (menores de 16 anos não emancipados)."],
-  ["Fernanda emprestou seu celular para Ana por prazo determinado. Ana recusou-se a devolver o aparelho e o vendeu a terceiros. Sobre a posse:",["Fernanda perdeu definitivamente o direito de defender a coisa.","A posse é o exercício de fato dos poderes inerentes à propriedade, podendo o possuidor esbulhado utilizá-los e defendê-la pelos interditos possessórios.","A lei não concede proteção à posse direta de bens móveis.","Apenas o proprietário com título registrado pode defender a posse."],1,"Art. 1.196 e Art. 1.210 do Código Civil: Considera-se possuidor todo aquele que tem de fato o exercício de algum dos poderes inerentes à propriedade, cabendo-lhe o direito de ser mantido ou restituído na posse."],
-  ["Túlio adentrou uma loja de conveniência, pegou um relógio da vitrine sem que ninguém percebesse e fugiu correndo sem exercer violência. Túlio cometeu o crime de:",["Roubo simples","Furto simples (Art. 155 do CP - subtrair, para si ou para outrem, coisa alheia móvel)","Estelionato","Extorsão mediante sequestro"],1,"Art. 155 do Código Penal: Subtrair, para si ou para outrem, coisa alheia móvel. Não houve emprego de violência ou grave ameaça (o que configuraria roubo)."],
-  ["Alfredo, portando uma faca, ameaçou matar a caixa do banco e exigiu a entrega de todo o dinheiro do caixa. Alfredo praticou o crime de:",["Furto qualificado pelo emprego de meio insidioso","Roubo majorado (Art. 157 do CP - subtrair coisa móvel alheia, mediante grave ameaça ou violência)","Estelionato qualificado","Extorsão indireta"],1,"Art. 157 do Código Penal: Subtrair coisa móvel alheia, para si ou para outrem, mediante grave ameaça ou violência a pessoa."],
-  ["João desferiu 5 facadas na região peitoral de Pedro com manifesta intenção de matá-lo, resultando na morte imediata de Pedro. O crime cometido é:",["Homicídio culposo","Homicídio doloso (Art. 121 do CP), pois o agente agiu com animus necandi (intenção de matar)","Lesão corporal seguida de morte","Crime culposo contra a vida"],1,"O agente agiu com dolo direto (animus necandi) direcionado ao resultado morte da vítima, configurando o tipo penal de homicídio doloso."],
-  ["Carlos estava em sua residência quando um criminoso armado invadiu o local. Para defender sua vida e de sua família, Carlos usou uma faca e golpeou o invasor, matando-o. A conduta de Carlos caracteriza:",["Vingança privada punível com reclusão.","Legítima defesa (Art. 23, II e Art. 25 do CP), que exclui a ilicitude da conduta por repelir injusta agressão, atual ou iminente, com uso moderado dos meios.","Estado de necessidade absoluto.","Excesso culposo inevitável."],1,"Art. 25 do Código Penal: Entende-se em legítima defesa quem, usando moderadamente dos meios necessários, repele injusta agressão, atual ou iminente, a direito seu ou de outrem."],
-  ["Maria estava se afogando em um rio e Pedro, para resgatá-la, arrombou a porta da casa de João para pegar uma boia de salvamento. A conduta de Pedro configura:",["Crime de dano ao patrimônio alheio.","Estado de necessidade (Art. 23, I e Art. 24 do CP), causa de exclusão da ilicitude para salvar direito próprio ou alheio de perigo atual.","Exercício arbitrário das próprias razões.","Furto de uso indisponível."],1,"Art. 24 do Código Penal: Considera-se em estado de necessidade quem pratica o fato para salvar de perigo atual, que não provocou por sua vontade, direito próprio ou alheio."],
-  ["João atirou contra Pedro com intenção de matar, mas errou os disparos subsequentes e Pedro sobreviveu após pronto atendimento hospitalar. Sobre a tentativa:",["O crime tentado não é punível pelo direito penal.","A tentativa é punível com a pena correspondente ao crime consumado, diminuída de um a dois terços (Art. 14, II e parágrafo único do CP).","O agente responde com a mesma pena da homicídio consumado sem reduções.","Trata-se de hipótese de crime impossível."],1,"Art. 14, II e parágrafo único do CP: Diz-se o crime tentado quando, iniciada a execução, não se consuma por circunstâncias alheias à vontade do agente, punindo-se com a pena do consumado reduzida de 1/3 a 2/3."],
-  ["Túlio e Alfredo acordaram praticar assalto a um estabelecimento comercial. Alfredo entrou no recinto armado enquanto Túlio permaneceu no veículo vigiando a fuga. Sobre o concurso de pessoas:",["Apenas Alfredo responde pelo roubo, pois executou a violência.","Ambos respondem pelo crime de roubo em coautoria (Art. 29 do CP), pois houve unidade de desígnios e divisão de tarefas essenciais.","Túlio responde apenas como testemunha do fato.","Ambos respondem isoladamente por crimes distintos."],1,"Art. 29 do Código Penal: Quem, de qualquer modo, concorre para o crime incide nas penas a este cominadas, na medida de sua culpabilidade (Coautoria por divisão funcional de trabalho)."],
-  ["Determinada infração penal ocorrida em 2010 possuía pena máxima de 4 anos e não teve nenhuma causa de interrupção ou suspensão processual até 2023. Sobre a prescrição da pretensão punitiva:",["O Estado pode punir o criminoso a qualquer tempo, pois crimes não prescrevem.","Ocorre a extinção da punibilidade pela prescrição (Art. 107, IV do CP), operada pelo decurso do tempo fixado no Art. 109 do CP.","A prescrição só se aplica a contravenções penais.","A prescrição não pode ser declarada de ofício pelo juiz."],1,"Art. 107, IV e Art. 109 do CP: A prescrição extingue a punibilidade pelo decurso do tempo regulado pela pena máxima abstratamente cominada ao crime."],
-  ["O Delegado de Polícia instaurou inquérito policial para apurar furto e ouviu testemunhas sem a presença do advogado do suspeito. O procedimento praticado é:",["Anulável, por violar a ampla defesa do processo judicial.","Válido, pois o inquérito policial é um procedimento administrativo inquisitorial e informativo, sem contraditório pleno obrigatório.","Nulo de pleno direito, devendo a apuração ser trancada.","Inválido por falta de publicidade dos atos investigativos."],1,"O Inquérito Policial possui natureza de procedimento administrativo inquisitório e preparatório da ação penal, não se submetendo ao contraditório pleno e ampla defesa próprios da fase judicial."],
-  ["A autoridade policial realizou a interceptação telefônica de investigado sem autorização da autoridade judiciária competente. A prova assim obtida é:",["Plenamente admissível se comprovar a autoria do delito.","Ilícita e inadmissível no processo penal, devendo ser desentranhada dos autos (Art. 5º, LVI da CF e Art. 157 do CPP).","Válida se ratificada posteriormente pelo Ministério Público.","Admissível exclusivamente para a acusação."],1,"Art. 5º, LVI da CF e Art. 157 do CPP: São inadmissíveis, devendo ser desentranhadas do processo, as provas ilícitas, assim entendidas as obtidas em violação a normas constitucionais ou legais."],
-  ["João desferiu golpes de faca contra Pedro com a intenção deliberada de tirar sua vida, causando-lhe a morte. Quem possui competência constitucional para julgar o caso?",["O Juiz Singular da Vara Criminal.","O Tribunal do Júri (Art. 5º, XXXVIII, 'd' da CF), competente para o julgamento dos crimes dolosos contra a vida.","O Juizado Especial Criminal.","A Turma Recursal dos Juizados."],1,"Art. 5º, XXXVIII, 'd' da CRFB/88: É reconhecida a instituição do Júri, com a competência para o julgamento dos crimes dolosos contra a vida (consumados ou tentados)."],
-  ["Maria cumpre jornada de trabalho em instituição bancária com duração de 8 horas diárias e 44 horas semanais de segunda a sexta-feira. Sobre a jornada normal:",["A jornada fixada é ilegal e gera direito automático a horas extras.","É a jornada máxima normal de trabalho prevista na Constituição Federal (Art. 7º, XIII - 8 horas diárias e 44 semanais).","A jornada máxima legal é restrita a 30 horas semanais em qualquer ramo.","Não há limite constitucional para a duração do trabalho."],1,"Art. 7º, XIII da Constituição Federal: A duração do trabalho normal não será superior a oito horas diárias e quarenta e quatro semanais, facultada a compensação de horários."],
-  ["Pedro foi contratado verbalmente para trabalhar em uma padaria sem anotação em sua CTPS. Sobre a validade do contrato de trabalho:",["O contrato de trabalho é nulo de pleno direito por falta de forma escrita.","O contrato individual de trabalho pode ser acordado tácita ou verbalmente, por prazo determinado ou indeterminado (Art. 442 e 443 da CLT).","Exige obrigatoriamente escritura pública firmada em cartório.","Não gera nenhum efeito jurídico ou trabalhista ao empregado."],1,"Art. 442 e Art. 443 da CLT: O contrato individual de trabalho é o acordo tácito ou expresso, correspondente à relação de trabalho, podendo ser verbal ou escrito."],
-  ["Ana prestou serviços com pessoalidade e habitualidade durante todo o ano de 2023. Sobre o direito ao 13º salário:",["O 13º salário não possui previsão na legislação trabalhista.","Trata-se da Gratificação Natalina assegurada pela CF (Art. 7º, VIII), correspondente a 1/12 da remuneração por mês trabalhado, paga em duas parcelas.","É devido exclusivamente aos servidores públicos estatutários.","Só tem direito o trabalhador com mais de 5 anos de casa."],1,"Art. 7º, VIII da CF e Lei 4.090/62: É direito dos trabalhadores rurais e urbanos o décimo terceiro salário com base na remuneração integral ou no valor da aposentadoria."],
-  ["Carlos completou 12 meses de vigência do seu contrato de trabalho (período aquisitivo). Sobre as férias anuais:",["Carlos tem direito a 15 dias de férias sem acréscimo de remuneração.","Tem direito a 30 dias de férias remuneradas com, pelo menos, um terço a mais do que o salário normal (Art. 7º, XVII da CF e Art. 130 da CLT).","As férias são facultativas ao empregador sem pagamento extra.","Férias anuais aplicam-se apenas a empregados domésticos."],1,"Art. 7º, XVII da CF/88 e Art. 129 da CLT: Todo empregado terá direito anualmente ao gozo de um período de férias, sem prejuízo da remuneração e acrescidas de 1/3."],
-  ["A empresa contratante deixou de efetuar os depósitos do FGTS de João por 6 meses seguidos. Sobre o Fundo de Garantia por Tempo de Serviço:",["O depósito do FGTS é descontado diretamente do salário do empregado.","O depósito do FGTS é obrigação exclusiva do empregador, no valor de 8% sobre a remuneração paga ao empregado (Lei 8.036/90).","O recolhimento do FGTS é opcional por parte da empresa.","O FGTS destina-se apenas a funcionários públicos com estabilidade."],1,"Art. 15 da Lei 8.036/90: Os empregadores ficam obrigados a depositar, até o dia 7 de cada mês, em conta vinculada, a importância correspondente a 8 por cento da remuneração paga a cada trabalhador."],
-  ["Maria foi demitida sem justa causa após 5 anos de serviços prestados à mesma empresa. Sobre o Aviso Prévio:",["A empregada não possui direito ao aviso prévio ao ser demitida.","O aviso prévio é proporcional ao tempo de serviço, sendo no mínimo de 30 dias, acrescidos de 3 dias por ano trabalhado na mesma empresa (Lei 12.506/11).","O aviso prévio é fixo em 90 dias para qualquer trabalhador.","O aviso prévio foi extinto pela Reforma Trabalhista."],1,"Lei 12.506/2011: O aviso prévio será concedido na proporção de 30 dias aos empregados que contem até 1 ano de serviço, acrescidos de 3 dias por ano de serviço prestado na mesma empresa, até o máximo de 60 dias, perfazendo um total de até 90 dias."],
-  ["João deseja ajuizar ação trabalhista contra seu ex-empregador cobrando o pagamento de horas extras inadimplidas. Qual a Justiça competente?",["Justiça Federal Comum","Justiça do Trabalho (Art. 114, I da CF), competente para julgar as ações oriundas da relação de trabalho.","Justiça Estadual Cível","Juizado Especial Cível da Comarca"],1,"Art. 114, I da Constituição Federal: Compete à Justiça do Trabalho processar e julgar as ações oriundas da relação de trabalho, abrangidos os entes de direito público externo e da administração pública direta e indireta."],
-  ["O advogado de Pedro deixou transcorrer o prazo para a interposição de Recurso Ordinário em uma Reclamação Trabalhista. Qual é o prazo legal para esse recurso?",["5 dias úteis","8 dias (Art. 895, I da CLT) para a interposição de Recurso Ordinário na Justiça do Trabalho.","15 dias úteis conforme o CPC.","30 dias corridos."],1,"Art. 895, I da CLT: Cabe recurso ordinário para a instância superior das decisões definitivas ou terminativas dos Tribunais Regionais e das Varas do Trabalho no prazo de 8 dias."],
-  ["Ana pretende propor Ação de Cobrança sob o rito do Código de Processo Civil. A petição inicial deve ser instruída com os requisitos do Art. 319 do CPC, quais sejam:",["Apenas a qualificação do autor e o valor pretendido.","O juízo a que é dirigida, a qualificação das partes, os fatos e fundamentos jurídicos, o pedido, o valor da causa, as provas e a opção pela conciliação.","Apenas o pedido principal formulado pelo autor.","Exclusivamente a indicação do endereço residencial do réu."],1,"Art. 319 do CPC: A petição inicial indicará o juízo, a qualificação das partes, os fatos e fundamentos jurídicos do pedido, o pedido com suas especificações, o valor da causa, as provas e a opção do autor pela realização ou não de audiência de conciliação."],
-  ["Pedro foi citado regularmente para contestar uma ação possessória, mas permaneceu inerte e não apresentou defesa. Sobre a revelia:",["A citação torna-se nula por ausência de manifestação do réu.","A revelia ocorre com a ausência de defesa e induz a presunção de veracidade dos fatos afirmados pelo autor (Art. 344 do CPC).","O juiz é obrigado a nomear curador especial para contestar por edital.","A revelia não produz nenhum efeito no processo civil."],1,"Art. 344 do CPC: Se o réu não contestar a ação, será considerado revel e presumir-se-ão verdadeiras as alegações de fato formuladas pelo autor."],
-  ["O magistrado proferiu sentença judicial sem apresentar a fundamentação dos motivos de seu convencimento, limitando-se a declarar o pedido procedente. A sentença é:",["Plenamente válida e eficaz no sistema de valoração de provas.","Nula de pleno direito, pois todas as decisões do Poder Judiciário serão fundamentadas, sob pena de nulidade (Art. 93, IX da CF e Art. 489, §1º do CPC).","Válida se proferida oralmente em audiência pública.","Inconteste, não admitindo recurso."],1,"Art. 93, IX da CF/88 e Art. 489, § 1º do CPC: Todos os julgamentos dos órgãos do Poder Judiciário serão públicos, e fundamentadas todas as decisões, sob pena de nulidade."],
-  ["Maria obteve sentença de mérito favorável transitada em julgado. Tempos depois, João ajuizou nova ação para reabrir a discussão do mesmo direito. Opera-se a:",["Litispendência superveniente","Coisa Julgada Material (Art. 502 do CPC), que torna imutável e indiscutível a decisão de mérito não mais sujeita a recurso.","Preclusão temporal estrita","Prescrição intercorrente da ação"],1,"Art. 502 do CPC: Denomina-se coisa julgada material a eficácia, que torna imutável e indiscutível a decisão de mérito não mais sujeita a recurso."],
-  ["Ana necessita de medida liminar imediata para impedir a demolição da sua residência por ato administrativo ilegal. Qual tutela provisória é cabível?",["Apenas tutela concedida após o trânsito em julgado da ação.","Tutela provisória de urgência (Art. 300 do CPC), concedida liminarmente quando houver elementos demonstrando a probabilidade do direito e o perigo de dano.","Tutela cautelar sem perigo de dano evidenciado.","Procedimento comum sem urgência caracterizada."],1,"Art. 300 do CPC: A tutela de urgência será concedida quando houver elementos que evidenciem a probabilidade do direito e o perigo de dano ou o risco ao resultado útil do processo."],
-  ["Pedro deseja interpor Agravo de Instrumento contra decisão interlocutória que indeferiu a produção de prova pericial urgente. Qual é o prazo de interposição?",["5 dias úteis","15 dias úteis (Art. 1.003, §5º do CPC) para interpor o Agravo de Instrumento.","8 dias corridos segundo o sistema da CLT.","30 dias úteis."],1,"Art. 1.003, § 5º do CPC: Excetuados os embargos de declaração, o prazo para interpor e para responder aos recursos no processo civil é de 15 dias (contados em dias úteis - Art. 219 do CPC)."],
-  ["Maria perdeu uma ação cível em 1ª instância e pretende obter a reforma integral da sentença proferida pelo juiz de direito. O recurso adequado é:",["Agravo de Instrumento direto ao STJ.","Apelação (Art. 1.009 do CPC), que possui em regra efeito devolutivo e suspensivo, devolvendo a matéria ao Tribunal.","Recurso Especial interposto no Juizado Cível.","Reclamação constitucional antecedente."],1,"Art. 1.009 do CPC: Da sentença cabe apelação. É o recurso adequado para impugnar a decisão definitiva do juízo de primeiro grau de jurisdição."],
-  ["João é credor de um cheque prescrito ou contrato assinado por duas testemunhas (título executivo extrajudicial) não pago. O procedimento adequado é a:",["Ação de Conhecimento comum sem penhora de bens.","Execução de Título Extrajudicial (Art. 784 do CPC), permitindo a penhora direta de bens do devedor e defesa por Embargos à Execução.","Busca e Apreensão administrativa sem intervenção judicial.","Notificação extrajudicial sumária irrecorrível."],1,"Art. 784 e Art. 824 do CPC: A execução por quantia certa fundar-se-á em título executivo extrajudicial e realiza-se pela desapropriação de bens do devedor para satisfação do crédito."],
-  ["A empresa Alfa teve sua falência decretada judicialmente por não honrar seus compromissos financeiros. Sobre o processo falimentar, é correto:",["A falência aplica-se exclusivamente a pessoas físicas não empresárias.","É um processo de execução coletiva do empresário devedor, gerido por um Administrador Judicial nomeado pelo juiz (Lei 11.101/05).","A falência extingue imediatamente os débitos sem pagamento de credores.","Não abrange débitos trabalhistas ou fiscais."],1,"Lei 11.101/2005: A falência promove o afastamento do devedor de suas atividades para preservar e otimizar a utilização produtiva dos bens em liquidação para pagamento dos credores."],
-  ["Empresa Beta atravessa crise financeira transitória e pretende apresentar plano de pagamento a seus credores para evitar a falência. O instituto adequado é a:",["Liquidação extrajudicial compulsória.","Recuperação Judicial (Lei 11.101/05), que viabiliza a superação da crise e suspende as execuções contra a devedora pelo prazo de 180 dias.","Autotutela empresarial com perdão de dívidas.","Falência preventiva antecipada."],1,"Art. 47 e Art. 52, III da Lei 11.101/05: A recuperação judicial tem por objetivo viabilizar a superação da situação de crise econômico-financeira do devedor, suspendendo execuções durante o stay period."],
-  ["João recebeu um cheque emitido por Maria, dirigiu-se ao banco sacado no prazo e o cheque foi devolvido por ausência de fundos. Sobre o cheque:",["É uma promessa de pagamento que exige aceite prévio para ter validade.","É uma ordem de pagamento à vista (Lei 7.357/85), podendo ser endossado a terceiros e protestado em cartório.","Não pode ser endossado em nenhuma circunstância.","Prescreve no prazo de 24 horas contadas da emissão."],1,"Lei do Cheque (Lei 7.357/85): O cheque é ordem de pagamento à vista. Permite circulação por endosso e cobrança executiva no prazo prescricional."],
-  ["Loja comercial vendeu mercadoria a prazo para Pedro e emitiu uma duplicata mercantil correspondente. Pedro não honrou a fatura. A duplicata é:",["Um título de crédito impróprio não executável.","Um título causal (Lei 5.474/68) oriundo de compra e venda mercantil ou prestação de serviços, passível de protesto e execução.","Um título emitido exclusivamente em compras por pessoas físicas.","Um documento sem valor jurídico no direito empresarial."],1,"Lei 5.474/68 (Lei das Duplicatas): A duplicata é título de crédito causal, obrigatoriamente vinculada a um contrato de compra e venda mercantil ou prestação de serviços."],
-  ["Maria comprou um smartphone através da internet e o produto veio com vício de funcionamento. De acordo com o Código de Defesa do Consumidor, consumidor é:",["Apenas a pessoa jurídica que revende produtos no mercado.","Toda pessoa física ou jurídica que adquire ou utiliza produto ou serviço como destinatário final (Art. 2º do CDC).","Apenas a pessoa física de baixa renda.","Exclusivamente quem efetua compras em estabelecimentos físicos."],1,"Art. 2º do CDC: Consumidor é toda pessoa física ou jurídica que adquire ou utiliza produto ou serviço como destinatário final."],
-  ["Pedro comprou uma geladeira nova que parou de funcionar 10 dias após a entrega. A loja física recusa a troca imediata. Sobre a responsabilidade por vício (CDC):",["O consumidor não possui direito de reclamação se aceitou a entrega.","Os fornecedores da cadeia respondem solidariamente, tendo prazo de 30 dias para sanar o vício antes de o cliente exigir produto novo ou reembolso (Art. 18 do CDC).","Apenas o fabricante pode ser demandado em ação judicial.","O consumidor é obrigado a ficar com o bem defeituoso."],1,"Art. 18 do CDC: Fornecedores respondem solidariamente. Não sendo o vício sanado no prazo máximo de 30 dias, o consumidor pode exigir substituição, restituição ou abatimento."],
-  ["Ana adquiriu um curso online e exercitou o direito de desistência 3 dias após a contratação. Sobre o direito de arrependimento (Art. 49 do CDC):",["O direito de arrependimento não existe nas relações de consumo no Brasil.","O consumidor pode desistir do contrato no prazo de 7 dias sempre que a contratação ocorrer fora do estabelecimento comercial, com devolução integral dos valores pagos.","Aplica-se apenas para compras acima de R$ 1.000,00.","Exige justificativa de defeito grave no produto ou serviço."],1,"Art. 49 do CDC: O consumidor pode desistir do contrato, no prazo de 7 dias a contar de sua assinatura ou do ato de recebimento do produto ou serviço, sempre que a contratação de fornecimento de produtos e serviços ocorrer fora do estabelecimento comercial."],
-  ["Menor Lucas (10 anos de idade) cometeu ato infracional análogo ao crime de furto de bicicleta. Segundo o ECA (Lei 8.069/90), considera-se criança:",["A pessoa com até 18 anos de idade incompletos.","A pessoa até 12 anos de idade incompletos, aplicando-se a ela exclusivamente medidas de proteção (Art. 2º e Art. 101 do ECA).","A pessoa com até 21 anos de idade.","Qualquer menor que não estude em escola pública."],1,"Art. 2º do ECA: Considera-se criança, para os efeitos desta Lei, a pessoa até doze anos de idade incompletos, e adolescente aquela entre doze e dezoito anos de idade."],
-  ["Adolescente de 15 anos cometeu ato infracional análogo ao delito de roubo qualificado. Sobre a responsabilização segundo o ECA:",["O adolescente deve ser preso e submetido ao Código Penal comum.","O adolescente está sujeito à aplicação de medidas socioeducativas (como a internação), observando-se as garantias processuais legais (Art. 112 do ECA).","Não se pode aplicar nenhuma medida socioeducativa a menores de 18 anos.","Aplica-se apenas a medida socioeducativa de advertência verbal."],1,"Art. 112 do ECA: Constatada a prática de ato infracional por adolescente, a autoridade competente poderá aplicar medidas socioeducativas, inclusive a internação em estabelecimento educacional."],
-  ["Um senhor de 65 anos de idade foi desrespeitado ao exigir atendimento prioritário em fila bancária. À luz do Estatuto da Pessoa Idosa (Lei 10.741/03):",["Idoso é a pessoa com idade igual ou superior a 50 anos.","É considerada idosa a pessoa com idade igual ou superior a 60 anos, assegurando-se a ela prioridade absoluta na garantia de seus direitos.","A prioridade aplica-se apenas aos maiores de 70 anos aposentados.","A legislação não assegura prioridade no atendimento bancário."],1,"Art. 1º e Art. 3º da Lei 10.741/03 (Estatuto da Pessoa Idosa): É assegurada prioridade absoluta às pessoas com idade igual ou superior a 60 (sessenta) anos na efetivação de seus direitos."],
-  ["Maria sofreu agressões físicas cometidas por seu marido no ambiente doméstico e requer medidas protetivas de urgência. Sobre a Lei Maria da Penha (Lei 11.340/06):",["Aplica-se exclusivamente a mulheres casadas no civil.","Cria mecanismos para coibir a violência doméstica e familiar contra a mulher, prevendo a concessão de medidas protetivas de urgência pelo juiz (Art. 22 e 23).","Não prevê afastamento do agressor do lar comum.","Aplica-se apenas nos casos de lesão corporal de natureza gravíssima."],1,"Lei 11.340/06 (Lei Maria da Penha): Assegura proteção à mulher contra a violência doméstica e familiar, prevendo a concessão de medidas protetivas como o afastamento imediato do agressor do lar."],
-  ["Uma indústria poluiu um curso d'água matando a fauna aquática local por descarte inadequado de rejeitos. Sobre a proteção ambiental (Art. 225 da CF):",["O meio ambiente ecologicamente equilibrado não é um direito fundamental.","Todos têm direito ao meio ambiente ecologicamente equilibrado, bem de uso comum do povo, impondo-se ao Poder Público e à coletividade o dever de defendê-lo e repará-lo.","Apenas o Estado tem a responsabilidade de preservar a natureza.","Não há obrigação civil ou penal de reparar danos ambientais."],1,"Art. 225, caput e § 3º da CF/88: Todos têm direito ao meio ambiente ecologicamente equilibrado, e as condutas lesivas sujeitarão os infratores a sanções penais e administrativas, além da obrigação de reparar o dano."],
-  ["O Governo Federal editou decreto com o objetivo de tabelar preços e extinguir a livre concorrência comercial. Sobre os Princípios da Ordem Econômica (Art. 170 da CF):",["A Ordem Econômica baseia-se exclusivamente no lucro das empresas estatais.","A Ordem Econômica é fundada na valorização do trabalho humano e na livre iniciativa, observando a livre concorrência e a defesa do consumidor.","O Estado é o único detentor do poder de exploração comercial na sociedade.","A livre iniciativa pode ser abolida por Decreto Presidencial."],1,"Art. 170 da CRFB/88: A ordem econômica, fundada na valorização do trabalho humano e na livre iniciativa, tem por fim assegurar a todos existência digna, conforme os ditames da justiça social."],
-  ["A Secretaria de Finanças lançou o valor do IPTU sem que tenha verificado a ocorrência do fato gerador ou o sujeito passivo. Sobre o Lançamento Tributário (Art. 142 do CTN):",["O lançamento tributário é ato facultativo da autoridade administrativa.","O lançamento é o procedimento administrativo vinculado que verifica a ocorrência do fato gerador, determina a matéria tributável e calcula o montante devido.","O lançamento tributário pode ser realizado de forma arbitrária.","Não cabe revisão do lançamento administrativo."],1,"Art. 142 do Código Tributário Nacional (CTN): Lançamento é o procedimento administrativo tendente a verificar a ocorrência do fato gerador da obrigação correspondente, determinar a matéria tributável e identificar o sujeito passivo."],
-  ["Um templo de qualquer culto foi notificado para efetuar o pagamento de IPTU referente ao imóvel onde realiza suas celebrações. Sobre a Imunidade Tributária:",["A imunidade tributária de templos é uma mera isenção concedida por lei municipal.","Trata-se de uma limitação constitucional ao poder de tributar (Art. 150, VI, 'b' da CF), que veda a instituição de impostos sobre patrimônio, renda ou serviços dos templos.","A imunidade pode ser revogada por Lei Ordinária.","Não se aplica imunidade de impostos para igrejas de qualquer denominação."],1,"Art. 150, VI, 'b' da CRFB/88: É vedado à União, aos Estados, ao DF e aos Municípios instituir impostos sobre templos de qualquer culto."],
-  ["Empresa realizou a venda interestadual de mercadorias destinadas a consumidor final. Sobre o ICMS (Imposto sobre Circulação de Mercadorias e Serviços):",["É um imposto de competência dos Municípios.","É um imposto de competência dos Estados e do Distrito Federal (Art. 155, II da CF), não cumulativo, sobre operações relativas à circulação de mercadorias e serviços.","É um imposto exclusivo da União Federal.","Incide apenas sobre mercadorias importadas."],1,"Art. 155, II da CF/88: Compete aos Estados e ao Distrito Federal instituir impostos sobre operações relativas à circulação de mercadorias e sobre prestações de serviços de transporte intermunicipal e de comunicação."],
-  ["Empresa prestou serviços de consultoria empresarial dentro do território urbano municipal. Sobre o Imposto sobre Serviços (ISS):",["É de competência tributária dos Estados da Federação.","É um imposto de competência dos Municípios e do Distrito Federal (Art. 156, III da CF), que incide sobre serviços de qualquer natureza definidos em lei complementar.","É um tributo de arrecadação exclusiva da União.","Serviços técnicos não se sujeitam ao pagamento de ISS."],1,"Art. 156, III da CF/88: Compete aos Municípios instituir impostos sobre serviços de qualquer natureza, não compreendidos no Art. 155, II, definidos em lei complementar."],
-  ["Servidor público recebeu rendimentos salariais de R$ 10.000,00 no mês. Sobre o Imposto sobre a Renda (IR):",["É de competência exclusiva dos Municípios.","É de competência da União (Art. 153, III da CF), incidindo sobre a renda e proventos de qualquer natureza, segundo critérios de progressividade.","É tributo cobrado apenas pelos Estados federados.","O imposto de renda não incide sobre verbas de natureza salarial."],1,"Art. 153, III da CF/88: Compete à União instituir impostos sobre renda e proventos de qualquer natureza."],
-  ["Maria herdou a casa de sua mãe falecida por transferência causa mortis. A Fazenda Estadual cobrou o ITCMD. Sobre o ITCMD:",["É um imposto federal sobre grandes fortunas.","É um imposto de competência dos Estados e DF (Art. 155, I da CF) sobre a transmissão causa mortis e doação de quaisquer bens ou direitos.","É cobrado pelos Municípios em transações imobiliárias.","A doação de bens imobiliários é isenta constitucionalmente de ITCMD."],1,"Art. 155, I da CF/88: Compete aos Estados e ao Distrito Federal instituir impostos sobre transmissão causa mortis e doação, de quaisquer bens ou direitos."],
-  ["Pedro é proprietário de um apartamento localizado na zona urbana do município. A cobrança do IPTU é de competência do:",["Governo Estadual correspondente.","Município onde está localizado o imóvel (Art. 156, I da CF), incidindo sobre a propriedade predial e territorial urbana.","Governo Federal via Receita Federal.","Distrito Federal apenas quando se tratar de imóvel rural."],1,"Art. 156, I da CF/88: Compete aos Municípios instituir impostos sobre propriedade predial e territorial urbana (IPTU)."],
-  ["Carlos adquiriu um veículo automotor passeio e recebeu a guia para pagamento do IPVA. O Imposto sobre a Propriedade de Veículos Automotores é de competência:",["Dos Municípios de domicílio do proprietário.","Dos Estados e do Distrito Federal (Art. 155, III da CF).","Da União Federal por se tratar de trânsito nacional.","Do Ministério dos Transportes."],1,"Art. 155, III da CF/88: Compete aos Estados e ao Distrito Federal instituir impostos sobre a propriedade de veículos automotores (IPVA)."],
-  ["A Fazenda Pública pretende cobrar determinado crédito tributário referente ao ano de 2015 no ano de 2023, sem que tenha ocorrido o lançamento ou qualquer causa interruptiva. Qual é o prazo de prescrição tributária?",["2 anos a contar da notificação.","5 anos (Art. 174 do CTN) contados da data da constituição definitiva do crédito tributário.","10 anos corridos sem interrupções.","1 ano a partir do fato gerador."],1,"Art. 174 do Código Tributário Nacional: A ação para a cobrança do crédito tributário prescreve em cinco anos, contados da data da sua constituição definitiva."],
-  ["O advogado João deixou de pagar as anuidades devidas ao Conselho Seccional da OAB por mais de 2 anos consecutivos. Qual sanção disciplinar prevista no Estatuto da OAB é aplicável?",["Apenas pena de advertência reservada.","Suspensão do exercício profissional (Art. 37, I do EAOAB) até que satisfaça integralmente a dívida.","Exclusão sumária e definitiva dos quadros da Ordem.","Multa sem restrição ao exercício da profissão."],1,"Art. 37, I e § 2º da Lei 8.906/94 (EAOAB): A sanção de suspensão é aplicável nos casos de não pagamento das contribuições devidas à OAB, vigorando até a efetiva satisfação da dívida."]
+  [
+    "A advogada Helena foi convidada para assumir o cargo em comissão de Secretária Municipal de Administração. Diante das regras de incompatibilidade e impedimento previstas no Estatuto da Advocacia e da OAB (Lei 8.906/94):",
+    [
+      "Helena fica sujeita ao regime de impedimento, podendo advogar livremente, exceto nas causas em que o Município que a contratou seja parte interessada.",
+      "Helena fica incompatibilizada para o exercício da advocacia durante todo o período em que ocupar o referido cargo de direção na Administração Pública.",
+      "Helena pode continuar a advogar normalmente desde que comunique formalmente o fato ao Conselho Seccional e não receba honorários sucumbenciais.",
+      "Helena necessita apenas solicitar licença temporária da OAB durante o primeiro ano de mandato, ficando liberada para advogar nos anos subsequentes."
+    ],
+    1,
+    "Art. 28, III da Lei 8.906/94 (EAOAB): O exercício de cargos ou funções de direção na Administração Pública direta ou indireta gera incompatibilidade total com o exercício da advocacia."
+  ],
+  [
+    "Carlos celebrou contrato de compra e venda de um veículo usado com João. Após 30 dias da posse, o motor do automóvel apresentou vício oculto grave que já existia ao tempo da entrega. Sabendo que João conhecia o vício e o ocultou de má-fé, assinale a afirmativa correta:",
+    [
+      "Carlos pode rejeitar a coisa, redibindo o contrato, ou pedir abatimento no preço, cabendo em qualquer das hipóteses a reparação por perdas e danos.",
+      "Carlos apenas poderá exigir a troca por outro veículo de mesmo modelo, sendo vedada pela legislação civil a resolução do contrato com perdas e danos.",
+      "A má-fé de João anula de pleno direito o contrato, ficando afastadas as regras dos vícios redibitórios e incidindo exclusivamente a tutela contratual geral.",
+      "Carlos perde o direito de reclamar se não tiver realizado vistoria técnica prévia por oficina especializada no momento da assinatura do contrato."
+    ],
+    0,
+    "Art. 443 do Código Civil: Se o alienante conhecia o vício ou defeito da coisa, restituirá o que recebeu com perdas e danos; se não o conhecia, tão-somente restituirá o valor recebido, mais as despesas do contrato."
+  ],
+  [
+    "Um grupo de Deputados Federais pretende apresentar proposta de emenda à Constituição (PEC) para alterar o sistema de voto no Brasil. À luz das normas constitucionais sobre o processo legislativo, a proposta de emenda à Constituição pode ser apresentada por:",
+    [
+      "Qualquer Deputado Federal individualmente, desde que obtenha o parecer favorável da Comissão de Constituição e Justiça e de Cidadania da Câmara.",
+      "No mínimo, um terço dos membros da Câmara dos Deputados ou do Senado Federal, além de outras hipóteses previstas no texto constitucional.",
+      "Iniciativa popular subscrita por pelo menos 1% do eleitorado nacional, distribuído por pelo menos cinco Estados com não menos de 0,3% dos eleitores de cada um.",
+      "Decisão privativa da Mesa Diretora da Câmara dos Deputados, aprovada por maioria simples em sessão plenária extraordinária convocada para este fim."
+    ],
+    1,
+    "Art. 60, I da Constituição Federal: A Constituição poderá ser emendada mediante proposta de um terço, no mínimo, dos membros da Câmara dos Deputados ou do Senado Federal."
+  ]
 ];
 
 let indiceAtual = 0;
 let respostas = {};
 let finalizado = false;
 
-// CONTADORES DE TEMPO
-let tempoGeralSegundos = 5 * 60 * 60; // 5 Horas
+let tempoGeralSegundos = 5 * 60 * 60;
 let tempoQuestaoSegundos = 0;
 let intervalGeral = null;
 let intervalQuestao = null;
@@ -362,7 +299,8 @@ function iniciarTimers() {
   intervalGeral = setInterval(() => {
     if (!finalizado && tempoGeralSegundos > 0) {
       tempoGeralSegundos--;
-      document.getElementById('timerGeral').innerText = "⏱ " + formatarTempo(tempoGeralSegundos);
+      const elemGeral = document.getElementById('timerGeral');
+      if (elemGeral) elemGeral.innerText = "⏱ " + formatarTempo(tempoGeralSegundos);
     } else if (tempoGeralSegundos === 0 && !finalizado) {
       alert("O tempo regulamentar da prova encerrou!");
       finalizar();
@@ -375,26 +313,27 @@ function iniciarTimers() {
 function reiniciarTimerQuestao() {
   clearInterval(intervalQuestao);
   tempoQuestaoSegundos = 0;
-  document.getElementById('timerQuestao').innerText = "00:00";
+  const elemQ = document.getElementById('timerQuestao');
+  if (elemQ) elemQ.innerText = "00:00";
 
   intervalQuestao = setInterval(() => {
     if (!finalizado) {
       tempoQuestaoSegundos++;
-      document.getElementById('timerQuestao').innerText = formatarTempoCurto(tempoQuestaoSegundos);
+      const elemQDynamic = document.getElementById('timerQuestao');
+      if (elemQDynamic) elemQDynamic.innerText = formatarTempoCurto(tempoQuestaoSegundos);
     }
   }, 1000);
 }
 
 function renderizar() {
-  if (Q.length === 0) return;
+  if (!Q || Q.length === 0) return;
   
   const q = Q[indiceAtual];
+  const jaRespondida = respostas[indiceAtual] !== undefined;
   
-  // Título e Enunciado da Questão
   document.getElementById('tituloQuestao').innerText = `${indiceAtual + 1}. Questão (40º Exame da OAB)`;
   document.getElementById('enunciadoQuestao').innerText = q[0];
 
-  // Atualizar Indicadores e Placar
   const totalRespondidas = Object.keys(respostas).length;
   let acertos = 0;
   Q.forEach((item, idx) => {
@@ -408,30 +347,31 @@ function renderizar() {
   document.getElementById('infoPct').innerText = `${pct}%`;
   document.getElementById('barraProgresso').style.width = `${pct}%`;
 
-  // Renderizar Alternativas
   const container = document.getElementById('alternativasContainer');
   container.innerHTML = '';
 
   q[1].forEach((altTexto, i) => {
     const selecionada = respostas[indiceAtual] === i;
-    const isCorreta = finalizado && i === q[2];
-    const isErrada = finalizado && selecionada && i !== q[2];
+    const isCorreta = i === q[2];
 
     let classeStatus = '';
-    if (selecionada) classeStatus += ' selecionada';
-    if (isCorreta) classeStatus += ' correta';
-    if (isErrada) classeStatus += ' errada';
+    if (jaRespondida || finalizado) {
+      if (isCorreta) classeStatus += ' correta';
+      else if (selecionada) classeStatus += ' errada';
+    } else if (selecionada) {
+      classeStatus += ' selecionada';
+    }
 
     const card = document.createElement('label');
     card.className = `opcao-card${classeStatus}`;
     
     card.innerHTML = `
-      <input type="radio" name="opcao" value="${i}" ${selecionada ? 'checked' : ''} ${finalizado ? 'disabled' : ''}>
+      <input type="radio" name="opcao" value="${i}" ${selecionada ? 'checked' : ''} ${jaRespondida || finalizado ? 'disabled' : ''}>
       <span class="texto-resposta">${String.fromCharCode(65 + i)}) ${altTexto}</span>
     `;
 
     card.onclick = () => {
-      if (!finalizado) {
+      if (!jaRespondida && !finalizado) {
         respostas[indiceAtual] = i;
         renderizar();
       }
@@ -440,25 +380,27 @@ function renderizar() {
     container.appendChild(card);
   });
 
-  // Exibir Comentários (Quadro Amarelo)
   const divCmt = document.getElementById('comentario');
-  if (finalizado && q[3]) {
+  if ((jaRespondida || finalizado) && q[3]) {
     divCmt.style.display = 'block';
-    divCmt.innerHTML = `<strong>💡 Fundamentação / Comentário:</strong> ${q[3]}`;
+    const acertouEsta = respostas[indiceAtual] === q[2];
+    const statusIcone = acertouEsta ? "✅ <strong>VOCÊ ACERTOU!</strong>" : "❌ <strong>VOCÊ ERROU!</strong>";
+    divCmt.innerHTML = `${statusIcone}<br><br><strong>💡 Fundamentação / Comentário:</strong> ${q[3]}`;
   } else {
     divCmt.style.display = 'none';
   }
 
-  // Renderizar Mapa de Questões (Grid FGV)
   const grid = document.getElementById('mapaGrid');
   grid.innerHTML = '';
   Q.forEach((item, index) => {
     const btn = document.createElement('button');
     let classeMapa = 'num-btn';
     if (index === indiceAtual) classeMapa += ' atual';
-    if (respostas[index] !== undefined) classeMapa += ' respondida';
-    if (finalizado && respostas[index] === item[2]) classeMapa += ' acertou';
-    if (finalizado && respostas[index] !== undefined && respostas[index] !== item[2]) classeMapa += ' errou';
+    if (respostas[index] !== undefined) {
+      classeMapa += ' respondida';
+      if (respostas[index] === item[2]) classeMapa += ' acertou';
+      else classeMapa += ' errou';
+    }
 
     btn.className = classeMapa;
     btn.innerText = index + 1;
@@ -470,7 +412,6 @@ function renderizar() {
     grid.appendChild(btn);
   });
 
-  // Atualizar Texto do Botão Próxima
   const btnProx = document.getElementById('btnProxima');
   btnProx.innerText = (indiceAtual === Q.length - 1) ? 'VOLTAR AO INÍCIO ↺' : 'PRÓXIMA ➔';
 }
@@ -503,7 +444,7 @@ function irPara() {
 }
 
 function finalizar() {
-  if (finalizado || confirm("Deseja encerrar o simulado e visualizar a correção comentada?")) {
+  if (finalizado || confirm("Deseja encerrar o simulado e visualizar o resultado final?")) {
     finalizado = true;
     clearInterval(intervalGeral);
     clearInterval(intervalQuestao);
@@ -517,7 +458,7 @@ function finalizar() {
     const resBox = document.getElementById('resultado');
     resBox.style.display = 'block';
     resBox.innerHTML = `
-      <h2>${acertos >= 40 ? '🎉 APROVADO!' : '❌ NECESSITA DE REVISÃO'}</h2>
+      <h2>${acertos >= Math.ceil(Q.length * 0.5) ? '🎉 APROVADO!' : '❌ NECESSITA DE REVISÃO'}</h2>
       <p style="font-size:18px;">Você acertou <strong>${acertos}</strong> de <strong>${Q.length}</strong> questões.</p>
       <button class="btn btn-proxima" onclick="location.reload()" style="margin-top:20px;">REFAZER SIMULADO</button>
     `;
@@ -525,9 +466,10 @@ function finalizar() {
   }
 }
 
-// Inicializar aplicação ao carregar a página
-iniciarTimers();
-renderizar();
+window.onload = function() {
+  iniciarTimers();
+  renderizar();
+};
 </script>
 
 </body>
