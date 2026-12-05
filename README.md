@@ -135,9 +135,9 @@
       <span class="badge badge-ativo">DISPONÍVEL</span>
     </a>
 
-    <a href="exame41.html" class="btn-exame em-breve">
+    <a href="exame41.html" class="btn-exame">
       <span>📚 EXAME 41</span>
-      <span class="badge badge-breve">EM BREVE</span>
+      <span class="badge badge-ativo">DISPONÍVEL</span>
     </a>
 
     <a href="exame42.html" class="btn-exame em-breve">
