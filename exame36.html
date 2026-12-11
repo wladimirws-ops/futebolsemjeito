@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>36º Exame da OAB - Simulado OAB Game & FGV</title>
+<title>Simulado OAB Game – questões de treino</title>
 <style>
   * { box-sizing: border-box; }
   body {
@@ -177,7 +177,7 @@
 <div class="quiz-container">
   <header class="header-panel">
     <div>
-      <h1 id="tituloExame">36º Exame da OAB</h1>
+      <h1 id="tituloExame">Simulado OAB Game</h1>
     </div>
     <div class="header-stats">
       <span class="badge-stat" id="placarAcertos">Acertos: 0</span>
@@ -186,7 +186,7 @@
   </header>
 
   <div class="busca-bar">
-    <input id="irInput" type="number" min="1" max="80" placeholder="Ir direto para a questão (1-80)">
+    <input id="irInput" type="number" min="1"  placeholder="Ir direto para a questão">
     <button type="button" onclick="irPara()">Ir ➜</button>
   </div>
 
@@ -387,7 +387,7 @@ const Q = [
       `A associação precisa comprovar pelo menos cinco anos de constituição e funcionamento regular para atuar em sede de mandado de segurança coletivo.`
     ],
     1,
-    `Art. 5º, LXX, b da CF e Súmula 629 do STF: A impetração de mandado de segurança coletivo por entidade de classe em favor dos associados independe da autorização destes, ainda que a pretensão veiculada interesse apenas a uma parte da respectiva categoria.`
+    `Art. 5º, LXX, b da CF e Súmulas 629 e 630 do STF: A impetração de mandado de segurança coletivo por entidade de classe em favor dos associados independe da autorização destes, ainda que a pretensão veiculada interesse apenas a uma parte da respectiva categoria.`
   ],
   [
     `No âmbito do controle concentrado de constitucionalidade, o Governador de um Estado-membro ajuizou Ação Direta de Inconstitucionalidade (ADI) perante o STF impugnando lei federal que trata da exploração de recursos minerais. Para que a ação seja conhecida, o Governador:`,
@@ -630,6 +630,42 @@ const Q = [
     ],
     1,
     `Art. 1.829, I do Código Civil e jurisprudência do STJ: No regime da separação convencional de bens, o cônjuge sobrevivente concorre com os descendentes na herança dos bens particulares.`
-  ],
-  [
-    `Em relação ao instituto da prescrição no Código Civil brasileiro, assinale a afirmativa correta
+  ]
+];
+
+const $ = id => document.getElementById(id);
+const respostas = Array(Q.length).fill(null);
+const tempos = Array(Q.length).fill(0);
+let atual = 0, encerrado = false, inicio = Date.now(), entrada = inicio;
+const limite = 5 * 3600;
+const fmt = (s, horas=false) => { s=Math.max(0,Math.floor(s)); const pad=n=>String(n).padStart(2,'0'); return (horas?pad(Math.floor(s/3600))+':':'')+pad(horas?Math.floor(s/60)%60:Math.floor(s/60))+':'+pad(s%60); };
+function acertos(){return respostas.filter((r,i)=>r===Q[i][2]).length;}
+function atualizar(){
+ const n=respostas.filter(r=>r!==null).length, pct=Math.round(100*n/Q.length);
+ $('placarAcertos').textContent=`Acertos: ${acertos()} | Erros: ${n-acertos()}`;
+ $('infoResp').textContent=`${n} de ${Q.length} respondidas`;
+ $('infoPct').textContent=pct+'%'; $('barraProgresso').style.width=pct+'%';
+ $('mapaGrid').replaceChildren();
+ Q.forEach((q,i)=>{const b=document.createElement('button'); b.type='button'; b.textContent=i+1; b.className='num-btn'+(i===atual?' atual':'')+(respostas[i]===null?'':respostas[i]===q[2]?' acertou':' errou'); b.disabled=encerrado; b.onclick=()=>navegar(i); $('mapaGrid').append(b);});
+}
+function render(){
+ const [enunciado,opcoes,gabarito,exp]=Q[atual], r=respostas[atual];
+ $('tituloQuestao').textContent=`Questão ${atual+1} de ${Q.length}`;
+ $('enunciadoQuestao').textContent=enunciado; $('alternativasContainer').replaceChildren();
+ opcoes.forEach((op,i)=>{const l=document.createElement('label'); l.className='opcao-card'+(r===null?'':i===gabarito?' correta':i===r?' errada':''); const radio=document.createElement('input'); radio.type='radio';radio.name='resposta';radio.checked=r===i;radio.disabled=r!==null||encerrado;radio.onchange=()=>responder(i);const span=document.createElement('span');span.className='texto-resposta';span.textContent=String.fromCharCode(65+i)+') '+op;l.append(radio,span);$('alternativasContainer').append(l);});
+ $('comentario').style.display=r===null?'none':'block'; $('comentario').textContent=r===null?'':(r===gabarito?'ACERTOU! ':'ERROU! ')+ 'Gabarito: '+String.fromCharCode(65+gabarito)+'. '+exp;
+ $('btnProxima').textContent=atual===Q.length-1?'FINALIZAR ➔':'PRÓXIMA ➔'; $('btnPular').disabled=r!==null; atualizar(); tick();
+}
+function responder(i){if(encerrado||respostas[atual]!==null)return; respostas[atual]=i; if('speechSynthesis' in window){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(i===Q[atual][2]?'Acertou!':'Errou!');u.lang='pt-BR';speechSynthesis.speak(u);}catch(e){}} render();}
+function navegar(i){if(encerrado||!Number.isInteger(i)||i<0||i>=Q.length)return; tempos[atual]+=Date.now()-entrada; atual=i; entrada=Date.now();render();}
+function irPara(){const i=Number($('irInput').value);if(!Number.isInteger(i)||i<1||i>Q.length){alert('Informe uma questão de 1 a '+Q.length);return;}navegar(i-1);}
+function proxima(){if(atual===Q.length-1)finalizar();else navegar(atual+1);}
+function pular(){if(atual===Q.length-1){const i=respostas.findIndex((r,j)=>r===null&&j!==atual);if(i>=0)navegar(i);else finalizar();}else navegar(atual+1);}
+function tick(){if(encerrado)return;const restante=limite-Math.floor((Date.now()-inicio)/1000);$('timerGeral').textContent='⏱ '+fmt(restante,true);$('timerQuestao').textContent=fmt((tempos[atual]+Date.now()-entrada)/1000);if(restante<=0)finalizar(true);}
+function finalizar(automatico=false){if(encerrado)return;if(!automatico&&!confirm('Deseja finalizar o simulado?'))return;encerrado=true;clearInterval(intervalo);const n=respostas.filter(r=>r!==null).length; $('areaQuestao').style.display='none';$('irInput').disabled=true;document.querySelector('.busca-bar button').disabled=true;const box=$('resultado');box.style.display='block';box.textContent=`Simulado finalizado. Acertos: ${acertos()} de ${Q.length}. Erros: ${n-acertos()}. Em branco: ${Q.length-n}. Aproveitamento total: ${(100*acertos()/Q.length).toFixed(1)}%.`;atualizar();}
+$('irInput').max=Q.length;$('irInput').placeholder=`Ir direto para a questão (1-${Q.length})`;$('irInput').addEventListener('keydown',e=>{if(e.key==='Enter')irPara();});
+const aviso=document.createElement('p');aviso.textContent=`Banco parcial: ${Q.length} questões de treino. Origem oficial FGV e gabaritos não verificados. Legislação pode estar desatualizada.`;document.querySelector('.header-panel').after(aviso);
+const intervalo=setInterval(tick,250);render();
+</script>
+</body>
+</html>
