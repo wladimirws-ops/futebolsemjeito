@@ -187,7 +187,7 @@
 
   <div class="busca-bar">
     <input id="irInput" type="number" min="1" max="80" placeholder="Ir direto para a questão (1-80)">
-    <button onclick="irPara()">Ir ➜</button>
+    <button type="button" onclick="irPara()">Ir ➜</button>
   </div>
 
   <div class="progresso-wrap">
@@ -204,7 +204,7 @@
 
   <div id="areaQuestao">
     <div class="questao-header">
-      <h2 class="titulo-questao" id="tituloQuestao"></h2>
+      <h2 class="titulo-questao" id="tituloQuestao">Carregando...</h2>
       <div class="timer-questao" title="Tempo nesta questão">
         ⏳ Nesta questão: <span id="timerQuestao">00:00</span>
       </div>
@@ -217,9 +217,9 @@
     <div id="comentario" class="comentario-box" style="display:none"></div>
 
     <div class="botoes-acoes">
-      <button class="btn btn-proxima" id="btnProxima" onclick="proxima()">PRÓXIMA ➔</button>
-      <button class="btn btn-pular" id="btnPular" onclick="pular()">⏭ PULAR SEM RESPONDER</button>
-      <button class="btn btn-finalizar" id="btnFinalizar" onclick="finalizar()">FINALIZAR SIMULADO</button>
+      <button type="button" class="btn btn-proxima" id="btnProxima" onclick="proxima()">PRÓXIMA ➔</button>
+      <button type="button" class="btn btn-pular" id="btnPular" onclick="pular()">⏭ PULAR SEM RESPONDER</button>
+      <button type="button" class="btn btn-finalizar" id="btnFinalizar" onclick="finalizar()">FINALIZAR SIMULADO</button>
     </div>
   </div>
 
@@ -235,94 +235,401 @@
 
 <script>
 const Q = [
-  // 1 a 8: Ética Profissional
   [
-    "O advogado Beto foi notificado pela OAB para prestar esclarecimentos sobre representação disciplinar instaurada contra ele por suposta captação indevida de clientes. Sobre o sigilo da representação disciplinar no âmbito da OAB:",
+    `O advogado Beto foi notificado pela OAB para prestar esclarecimentos sobre representação disciplinar instaurada contra ele por suposta captação indevida de clientes. Sobre o sigilo da representação disciplinar no âmbito da OAB:`,
     [
-      "O processo disciplinar é totalmente público desde a sua instauração, garantindo o livre acesso de qualquer cidadão interessado nos autos.",
-      "O processo disciplinar corre em sigilo até o seu encerramento, só tendo acesso a ele as partes, seus defensores e a autoridade judiciária competente.",
-      "O sigilo cessa no momento da apresentação da defesa prévia, momento em que os autos tornam-se de livre consulta pública aos inscritos na OAB.",
-      "Apenas o relator do Tribunal de Ética tem acesso aos autos durante a fase instrutória, sendo vedado o acesso direto inclusive ao representado."
+      `O processo disciplinar é totalmente público desde a sua instauração, garantindo o livre acesso de qualquer cidadão interessado nos autos.`,
+      `O processo disciplinar corre em sigilo até o seu encerramento, só tendo acesso a ele as partes, seus defensores e a autoridade judiciária competente.`,
+      `O sigilo cessa no momento da apresentação da defesa prévia, momento em que os autos tornam-se de livre consulta pública aos inscritos na OAB.`,
+      `Apenas o relator do Tribunal de Ética tem acesso aos autos durante a fase instrutória, sendo vedado o acesso direto inclusive ao representado.`
     ],
     1,
-    "Art. 72, § 2º do Estatuto da OAB (Lei 8.906/94): O processo disciplinar tramita em sigilo, até o seu término, só tendo acesso às suas informações as partes, seus defensores e a autoridade judiciária competente."
+    `Art. 72, § 2º do Estatuto da OAB (Lei 8.906/94): O processo disciplinar tramita em sigilo, até o seu término, só tendo acesso às suas informações as partes, seus defensores e a autoridade judiciária competente.`
   ],
   [
-    "A Assembleia Legislativa do Estado X aprovou lei impondo aos juízes estaduais prazo de 48 horas para apreciação de medidas cautelares sob pena de perda de cargo. A lei estadual é:",
+    `A Assembleia Legislativa do Estado X aprovou lei impondo aos juízes estaduais prazo de 48 horas para apreciação de medidas cautelares sob pena de perda de cargo. A lei estadual é:`,
     [
-      "Inconstitucional, pois a matéria é de competência legislativa privativa da União (LOMAN e Processo) e viola a autonomia do Judiciário.",
-      "Constitucional, pois foi exercida no âmbito da competência concorrente dos Estados para legislar sobre procedimentos em matéria processual.",
-      "Inconstitucional apenas se o Governador do Estado tiver apresentado veto formal ao projeto aprovado pela Assembleia Legislativa.",
-      "Constitucional, uma vez que compete aos Estados membros organizar seus próprios Poderes públicos e fixar os prazos de seus servidores."
+      `Inconstitucional, pois a matéria é de competência legislativa privativa da União (LOMAN e Processo) e viola a autonomia do Judiciário.`,
+      `Constitucional, pois foi exercida no âmbito da competência concorrente dos Estados para legislar sobre procedimentos em matéria processual.`,
+      `Inconstitucional apenas se o Governador do Estado tiver apresentado veto formal ao projeto aprovado pela Assembleia Legislativa.`,
+      `Constitucional, uma vez que compete aos Estados membros organizar seus próprios Poderes públicos e fixar os prazos de seus servidores.`
     ],
     0,
-    "Compete privativamente à União legislar sobre direito processual (Art. 22, I da CF) e sobre o Estatuto da Magistratura (Art. 93 da CF)."
+    `Compete privativamente à União legislar sobre direito processual (Art. 22, I da CF) e sobre o Estatuto da Magistratura (Art. 93 da CF).`
   ],
   [
-    "Guilherme emprestou R$ 50.000,00 a Lucas por contrato escrito com vencimento em 10/10/2022. Na data estipulada, Lucas não efetuou o pagamento. Sobre os juros moratórios e a mora:",
+    `Guilherme emprestou R$ 50.000,00 a Lucas por contrato escrito com vencimento em 10/10/2022. Na data estipulada, Lucas não efetuou o pagamento. Sobre os juros moratórios e a mora:`,
     [
-      "A mora depende de prévia interpelação judicial ou extrajudicial de Lucas para que fique formalmente constituído em inadimplemento.",
-      "Tratando-se de obrigação positiva e líquida com termo certo, a mora opera de pleno direito no vencimento (mora ex re - Art. 397 do CC).",
-      "Os juros moratórios contam-se apenas a partir da citação válida na ação de cobrança, independentemente da data de vencimento da dívida.",
-      "A mora não gera obrigação automática de pagamento de juros sem previsão contratual expressa pactuada previamente entre as partes."
+      `A mora depende de prévia interpelação judicial ou extrajudicial de Lucas para que fique formalmente constituído em inadimplemento.`,
+      `Tratando-se de obrigação positiva e líquida com termo certo, a mora opera de pleno direito no vencimento (mora ex re - Art. 397 do CC).`,
+      `Os juros moratórios contam-se apenas a partir da citação válida na ação de cobrança, independentemente da data de vencimento da dívida.`,
+      `A mora não gera obrigação automática de pagamento de juros sem previsão contratual expressa pactuada previamente entre as partes.`
     ],
     1,
-    "Art. 397 do Código Civil: O inadimplemento da obrigação, positiva e líquida, no seu termo, constitui de pleno direito em mora o devedor (mora ex re)."
+    `Art. 397 do Código Civil: O inadimplemento da obrigação, positiva e líquida, no seu termo, constitui de pleno direito em mora o devedor (mora ex re).`
   ],
   [
-    "A advogada Marina, regularmente inscrita na Seccional de São Paulo, pretende patrocinar sete causas no Estado de Minas Gerais durante o mesmo ano civil. Acerca da inscrição suplementar, assinale a afirmativa correta:",
+    `A advogada Marina, regularmente inscrita na Seccional de São Paulo, pretende patrocinar sete causas no Estado de Minas Gerais durante o mesmo ano civil. Acerca da inscrição suplementar, assinale a afirmativa correta:`,
     [
-      "Marina não precisa requerer inscrição suplementar, pois a inscrição principal permite o exercício ilimitado da advocacia em todo o território nacional.",
-      "Marina deverá requerer inscrição suplementar no Conselho Seccional de Minas Gerais, uma vez que passará a exercer com habitualidade a profissão naquele Estado (mais de cinco causas por ano).",
-      "Marina deve transferir sua inscrição principal para Minas Gerais, pois é vedada a manutenção simultânea de duas inscrições na OAB.",
-      "A inscrição suplementar somente é exigida quando o advogado atua em mais de dez processos judiciais por semestre em Estado diverso da sua inscrição principal."
+      `Marina não precisa requerer inscrição suplementar, pois a inscrição principal permite o exercício ilimitado da advocacia em todo o território nacional.`,
+      `Marina deverá requerer inscrição suplementar no Conselho Seccional de Minas Gerais, uma vez que passará a exercer com habitualidade a profissão naquele Estado (mais de cinco causas por ano).`,
+      `Marina deve transferir sua inscrição principal para Minas Gerais, pois é vedada a manutenção simultânea de duas inscrições na OAB.`,
+      `A inscrição suplementar somente é exigida quando o advogado atua em mais de dez processos judiciais por semestre em Estado diverso da sua inscrição principal.`
     ],
     1,
-    "Art. 10, § 2º do Estatuto da OAB: Além da principal, o advogado deve promover a inscrição suplementar nos Conselhos Seccionais em cujos territórios passar a exercer habitualmente a profissão, considerando-se habitualidade a intervenção judicial que exceder de cinco causas por ano."
+    `Art. 10, § 2º do Estatuto da OAB: Além da principal, o advogado deve promover a inscrição suplementar nos Conselhos Seccionais em cujos territórios passar a exercer habitualmente a profissão, considerando-se habitualidade a intervenção judicial que exceder de cinco causas por ano.`
   ],
   [
-    "Durante sessão de julgamento no Tribunal de Justiça, o advogado Carlos teve a palavra cassada pelo desembargador relator enquanto sustentava oralmente questão de ordem relevante. Diante dessa situação, nos termos do Estatuto da OAB, Carlos:",
+    `Durante sessão de julgamento no Tribunal de Justiça, o advogado Carlos teve a palavra cassada pelo desembargador relator enquanto sustentava oralmente questão de ordem relevante. Diante dessa situação, nos termos do Estatuto da OAB, Carlos:`,
     [
-      "Deverá aguardar o término da sessão para protocolar reclamação escrita, pois não lhe é permitido interromper o magistrado durante o julgamento.",
-      "Tem o direito de usar da palavra, pela ordem, mediante intervenção sumária, para esclarecer equívoco ou dúvida surgida em relação a fatos, documentos ou afirmações que influam no julgamento.",
-      "Só poderá fazer uso da palavra pela ordem se obtiver autorização prévia do representante do Ministério Público presente na sessão.",
-      "Poderá requerer a suspensão imediata da sessão por 24 horas para apresentar memoriais escritos substituindo a sustentação oral interrompida."
+      `Deverá aguardar o término da sessão para protocolar reclamação escrita, pois não lhe é permitido interromper o magistrado durante o julgamento.`,
+      `Tem o direito de usar da palavra, pela ordem, mediante intervenção sumária, para esclarecer equívoco ou dúvida surgida em relação a fatos, documentos ou afirmações que influam no julgamento.`,
+      `Só poderá fazer uso da palavra pela ordem se obtiver autorização prévia do representante do Ministério Público presente na sessão.`,
+      `Poderá requerer a suspensão imediata da sessão por 24 horas para apresentar memoriais escritos substituindo a sustentação oral interrompida.`
     ],
     1,
-    "Art. 7º, X do Estatuto da OAB: São direitos do advogado usar da palavra, pela ordem, em qualquer juízo ou tribunal, mediante intervenção sumária, para esclarecer equívoco ou dúvida surgida em relação a fatos, documentos ou afirmações que influam no julgamento."
+    `Art. 7º, X do Estatuto da OAB: São direitos do advogado usar da palavra, pela ordem, em qualquer juízo ou tribunal, mediante intervenção sumária, para esclarecer equívoco ou dúvida surgida em relação a fatos, documentos ou afirmações que influam no julgamento.`
   ],
   [
-    "Três advogados pretendem constituir uma sociedade simples de prestação de serviços de advocacia denominada 'Silva & Associados Advocacia e Consultoria'. Sobre a sociedade de advogados, assinale a opção correta:",
+    `Três advogados pretendem constituir uma sociedade simples de prestação de serviços de advocacia denominada Silva & Associados Advocacia e Consultoria. Sobre a sociedade de advogados, assinale a opção correta:`,
     [
-      "A sociedade de advogados adquire personalidade jurídica com o registro aprovado dos seus atos constitutivos na Junta Comercial do respectivo Estado.",
-      "É permitido o registro de sociedade de advogados que adote nome fantasia, desde que conste o nome completo de pelo menos um dos sócios.",
-      "A sociedade de advogados adquire personalidade jurídica com o registro aprovado dos seus atos constitutivos no Conselho Seccional da OAB em cuja base territorial tiver sede.",
-      "Um advogado pode integrar simultaneamente duas sociedades de advogados na mesma área territorial do respectivo Conselho Seccional."
+      `A sociedade de advogados adquire personalidade jurídica com o registro aprovado dos seus atos constitutivos na Junta Comercial do respectivo Estado.`,
+      `É permitido o registro de sociedade de advogados que adote nome fantasia, desde que conste o nome completo de pelo menos um dos sócios.`,
+      `A sociedade de advogados adquire personalidade jurídica com o registro aprovado dos seus atos constitutivos no Conselho Seccional da OAB em cuja base territorial tiver sede.`,
+      `Um advogado pode integrar simultaneamente duas sociedades de advogados na mesma área territorial do respectivo Conselho Seccional.`
     ],
     2,
-    "Art. 15, § 1º do Estatuto da OAB: A sociedade de advogados e a sociedade unipessoal de advocacia adquirem personalidade jurídica com o registro aprovado dos seus atos constitutivos no Conselho Seccional da OAB em cuja base territorial tiverem sede."
+    `Art. 15, § 1º do Estatuto da OAB: A sociedade de advogados e a sociedade unipessoal de advocacia adquirem personalidade jurídica com o registro aprovado dos seus atos constitutivos no Conselho Seccional da OAB em cuja base territorial tiverem sede.`
   ],
   [
-    "O advogado Rodrigo recebeu valores pertencentes ao seu cliente em razão de levantamento de alvará judicial, mas recusou-se injustificadamente a prestar contas e a repassar a quantia devida. Essa conduta configura infração disciplinar punível com:",
+    `O advogado Rodrigo recebeu valores pertencentes ao seu cliente em razão de levantamento de alvará judicial, mas recusou-se injustificadamente a prestar contas e a repassar a quantia devida. Essa conduta configura infração disciplinar punível com:`,
     [
-      "Censura, conversível em advertência em ofício reservado, sem registro nos assentamentos do inscrito, por ser infração leve.",
-      "Suspensão do exercício profissional, que perdurará até que Rodrigo satisfaça integralmente a dívida, inclusive com correção monetária.",
-      "Exclusão imediata dos quadros da OAB, independentemente de reincidência ou de processo disciplinar prévio.",
-      "Multa pecuniária isolada no valor máximo de duas anuidades, sem prejuízo da execução civil do valor retido."
+      `Censura, conversível em advertência em ofício reservado, sem registro nos assentamentos do inscrito, por ser infração leve.`,
+      `Suspensão do exercício profissional, que perdurará até que Rodrigo satisfaça integralmente a dívida, inclusive com correção monetária.`,
+      `Exclusão imediata dos quadros da OAB, independentemente de reincidência ou de processo disciplinar prévio.`,
+      `Multa pecuniária isolada no valor máximo de duas anuidades, sem prejuízo da execução civil do valor retido.`
     ],
     1,
-    "Art. 34, XXI c/c Art. 37, I e § 2º do Estatuto da OAB: Recusar-se, injustificadamente, a prestar contas ao cliente de quantias recebidas dele ou de terceiros por conta dele acarreta suspensão, que perdura até satisfazer integralmente a dívida."
+    `Art. 34, XXI c/c Art. 37, I e § 2º do Estatuto da OAB: Recusar-se, injustificadamente, a prestar contas ao cliente de quantias recebidas dele ou de terceiros por conta dele acarreta suspensão, que perdura até satisfazer integralmente a dívida.`
   ],
   [
-    "Acerca da publicidade profissional na advocacia, prevista no Código de Ética e Disciplina da OAB e no Provimento 205/2021 do Conselho Federal, assinale a afirmativa correta:",
+    `Acerca da publicidade profissional na advocacia, prevista no Código de Ética e Disciplina da OAB e no Provimento 205/2021 do Conselho Federal, assinale a afirmativa correta:`,
     [
-      "É permitido o patrocínio de postagens em redes sociais (impulsionamento), desde que não se trate de publicidade contendo oferta de serviços jurídicos com mercantilização ou captação de clientela.",
-      "O advogado pode divulgar listas de seus clientes e os valores obtidos nas condenações judiciais como forma de comprovar sua eficiência técnica.",
-      "É lícita a divulgação conjunta da advocacia com atividade de corretagem de imóveis no mesmo cartão de visitas e no mesmo espaço físico.",
-      "A participação do advogado em programas de televisão ou rádio é livre para responder habitualmente a consultas jurídicas gratuitas ao público."
+      `É permitido o patrocínio de postagens em redes sociais (impulsionamento), desde que não se trate de publicidade contendo oferta de serviços jurídicos com mercantilização ou captação de clientela.`,
+      `O advogado pode divulgar listas de seus clientes e os valores obtidos nas condenações judiciais como forma de comprovar sua eficiência técnica.`,
+      `É lícita a divulgação conjunta da advocacia com atividade de corretagem de imóveis no mesmo cartão de visitas e no mesmo espaço físico.`,
+      `A participação do advogado em programas de televisão ou rádio é livre para responder habitualmente a consultas jurídicas gratuitas ao público.`
     ],
     0,
-    "Art. 4º do Provimento 205/2021 do CFOAB: É permitido o impulsionamento de conteúdo nas redes sociais, desde que respeitadas as regras éticas de sobriedade, caráter informativo e ausência de mercantilização."
+    `Art. 4º do Provimento 205/2021 do CFOAB: É permitido o impulsionamento de conteúdo nas redes sociais, desde que respeitadas as regras éticas de sobriedade, caráter informativo e ausência de mercantilização.`
   ],
-
-  // 9 e 10: Filosofia do
+  [
+    `Na obra Teoria Pura do Direito, Hans Kelsen estabelece a distinção fundamental entre o mundo do ser (Sein) e o mundo do dever-ser (Sollen), fundamentando a validade de todo o ordenamento jurídico em um pressuposto lógico-transcendental denominado:`,
+    [
+      `Regra de reconhecimento social, baseada na aceitação moral da comunidade política.`,
+      `Norma fundamental (Grundnorm), pressuposta como condição lógico-transcendental de validade da primeira Constituição histórica.`,
+      `Direito natural imutável, derivado da natureza racional do ser humano e superior às leis positivas.`,
+      `Vontade geral soberana, expressa diretamente pelo legislador democrático no contrato social.`
+    ],
+    1,
+    `Para Hans Kelsen, a Norma Fundamental (Grundnorm) não é uma norma posta, mas pressuposta lógico-transcendentalmente para conferir validade objetiva à Constituição e às normas dela derivadas.`
+  ],
+  [
+    `Em O Conceito de Direito, Herbert L. A. Hart critica o modelo imperativista de John Austin e propõe que um sistema jurídico desenvolvido caracteriza-se pela união entre:`,
+    [
+      `Normas morais absolutas e sanções religiosas aplicadas pelo Estado soberano.`,
+      `Regras primárias, que impõem deveres ou obrigações, e regras secundárias (de reconhecimento, alteração e julgamento), que conferem poderes.`,
+      `Princípios constitucionais implícitos e regras de equidade aplicadas discricionariamente pelos juízes.`,
+      `Costumes imemoriais e decretos executivos emanados do poder constituinte originário.`
+    ],
+    1,
+    `Herbert Hart define o Direito como a união de regras primárias (de obrigação) e regras secundárias (reconhecimento, alteração e julgamento), superando a visão de simples ordens baseadas em ameaças.`
+  ],
+  [
+    `Determinado Município editou lei proibindo a instalação de novos estabelecimentos comerciais do mesmo ramo a menos de 500 metros de distância entre si, sob o argumento de organizar o trânsito urbano. À luz da jurisprudência sumulada do STF, tal lei municipal é:`,
+    [
+      `Constitucional, pois compete aos Municípios legislar sobre assuntos de interesse local e ordenamento territorial.`,
+      `Inconstitucional, pois ofende o princípio da livre concorrência.`,
+      `Constitucional, desde que aprovada por maioria absoluta da Câmara Municipal e homologada pelo CADE.`,
+      `Inconstitucional apenas se houver lei estadual dispondo em sentido contrário sobre zoneamento comercial.`
+    ],
+    1,
+    `Súmula Vinculante 49 do STF: Ofende o princípio da livre concorrência lei municipal que impede a instalação de estabelecimentos comerciais do mesmo ramo em determinada área.`
+  ],
+  [
+    `O Presidente da República editou Medida Provisória dispondo sobre normas gerais de Direito Penal para tipificar nova conduta criminosa contra a administração pública. Sobre a validade formal dessa Medida Provisória:`,
+    [
+      `É válida, desde que convertida em lei pelo Congresso Nacional no prazo improrrogável de sessenta dias.`,
+      `É inconstitucional, pois a Constituição Federal veda expressamente a edição de medida provisória sobre matéria relativa a direito penal.`,
+      `É válida apenas se houver declaração prévia de estado de defesa ou estado de sítio.`,
+      `É inconstitucional apenas quanto à cominação de pena privativa de liberdade, sendo válida para penas de multa.`
+    ],
+    1,
+    `Art. 62, § 1º, I, b da Constituição Federal: É vedada a edição de medidas provisórias sobre matéria relativa a direito penal, processual penal e processual civil.`
+  ],
+  [
+    `João, brasileiro nato, adquiriu voluntariamente outra nacionalidade em razão de exigência da lei estrangeira como condição para permanência em território estrangeiro e exercício de direitos civis. Nesse caso, João:`,
+    [
+      `Perderá automaticamente a nacionalidade brasileira, tornando-se brasileiro naturalizado caso retorne ao país.`,
+      `Não perderá a nacionalidade brasileira, pois se enquadra na exceção constitucional de imposição de naturalização como condição para permanência ou exercício de direitos civis.`,
+      `Terá seus direitos políticos suspensos até que renuncie formalmente à nacionalidade estrangeira perante o consulado brasileiro.`,
+      `Perderá a nacionalidade brasileira mediante decreto do Presidente da República, independentemente de processo administrativo.`
+    ],
+    1,
+    `Art. 12, § 4º, II, b da CF/88: Não ocorre a perda da nacionalidade brasileira no caso de imposição de naturalização, pela norma estrangeira, ao brasileiro residente em estado estrangeiro, como condição para permanência em seu território ou para o exercício de direitos civis.`
+  ],
+  [
+    `Uma associação civil legalmente constituída há dois anos pretende ajuizar Mandado de Segurança Coletivo para defender direitos líquidos e certos de apenas parte de seus associados. De acordo com a Constituição Federal e a jurisprudência do STF:`,
+    [
+      `A associação não possui legitimidade, pois a impetração exige autorização expressa de todos os associados em assembleia geral.`,
+      `A associação possui legitimidade ativa para impetrar o mandado de segurança coletivo em defesa dos interesses de seus membros ou associados, independentemente de autorização especial, mesmo que a pretensão diga respeito a apenas parte da categoria.`,
+      `Somente sindicatos e partidos políticos possuem legitimidade para impetrar mandado de segurança coletivo, cabendo às associações apenas a ação civil pública.`,
+      `A associação precisa comprovar pelo menos cinco anos de constituição e funcionamento regular para atuar em sede de mandado de segurança coletivo.`
+    ],
+    1,
+    `Art. 5º, LXX, b da CF e Súmula 629 do STF: A impetração de mandado de segurança coletivo por entidade de classe em favor dos associados independe da autorização destes, ainda que a pretensão veiculada interesse apenas a uma parte da respectiva categoria.`
+  ],
+  [
+    `No âmbito do controle concentrado de constitucionalidade, o Governador de um Estado-membro ajuizou Ação Direta de Inconstitucionalidade (ADI) perante o STF impugnando lei federal que trata da exploração de recursos minerais. Para que a ação seja conhecida, o Governador:`,
+    [
+      `Dispensa a demonstração de pertinência temática, por ser legitimado universal previsto na Constituição Federal.`,
+      `Deverá demonstrar a pertinência temática entre o conteúdo da norma impugnada e os interesses específicos do respectivo Estado-membro.`,
+      `Deverá obter autorização prévia da Assembleia Legislativa estadual para propor ações perante o Supremo Tribunal Federal.`,
+      `Não possui legitimidade para impugnar leis federais, podendo ajuizar ADI apenas contra leis do próprio Estado.`
+    ],
+    1,
+    `Governadores de Estado e Mesas de Assembleias Legislativas são legitimados especiais no controle concentrado (Art. 103, IV e V da CF), exigindo-se a demonstração de pertinência temática.`
+  ],
+  [
+    `Acerca das Comissões Parlamentares de Inquérito (CPIs) criadas no âmbito do Congresso Nacional, assinale a afirmativa correta:`,
+    [
+      `Possuem poderes de investigação próprios das autoridades judiciais, podendo determinar a quebra de sigilo bancário e fiscal por decisão fundamentada, mas não podem decretar prisão preventiva.`,
+      `Podem decretar a interceptação telefônica de investigados e determinar a indisponibilidade de seus bens imóveis por maioria simples.`,
+      `Não podem convocar particulares para prestar depoimento na condição de testemunhas, restringindo-se à oitiva de agentes públicos.`,
+      `Suas conclusões possuem força de sentença condenatória, dispensando o encaminhamento ao Ministério Público para promoção da responsabilidade civil ou criminal.`
+    ],
+    0,
+    `Art. 58, § 3º da CF e jurisprudência do STF: CPIs têm poderes próprios de autoridades judiciais (quebra de sigilo bancário, fiscal e de dados), mas não alcançam matérias submetidas à reserva de jurisdição (prisão preventiva, busca domiciliar, interceptação telefônica).`
+  ],
+  [
+    `De acordo com a Convenção Americana sobre Direitos Humanos (Pacto de San José da Costa Rica), caso um indivíduo tenha seus direitos violados por um Estado-parte, poderá apresentar petição contendo denúncia ou queixa diretamente:`,
+    [
+      `À Corte Interamericana de Direitos Humanos, que possui competência originária para receber petições individuais.`,
+      `À Comissão Interamericana de Direitos Humanos, após o esgotamento dos recursos da jurisdição interna, salvo exceções previstas na Convenção.`,
+      `Ao Conselho de Segurança da ONU, que encaminhará o caso ao Tribunal Penal Internacional.`,
+      `Ao Supremo Tribunal Federal do país denunciado, atuando como órgão delegado do Sistema Interamericano.`
+    ],
+    1,
+    `Art. 44 do Pacto de San José da Costa Rica: Qualquer pessoa ou grupo de pessoas pode apresentar à Comissão Interamericana de Direitos Humanos petições que contenham denúncias ou queixas de violação da Convenção por um Estado-parte.`
+  ],
+  [
+    `Sobre a incorporação dos tratados internacionais de direitos humanos ao ordenamento jurídico brasileiro, nos termos do Art. 5º, § 3º da Constituição Federal e da jurisprudência do STF:`,
+    [
+      `Todos os tratados internacionais de direitos humanos ratificados pelo Brasil possuem automaticamente status de emenda constitucional.`,
+      `Os tratados de direitos humanos aprovados em cada Casa do Congresso Nacional, em dois turnos, por três quintos dos votos dos respectivos membros, serão equivalentes às emendas constitucionais.`,
+      `Os tratados de direitos humanos aprovados pelo rito ordinário possuem hierarquia inferior às leis ordinárias federais.`,
+      `Os tratados internacionais de direitos humanos não necessitam de aprovação do Congresso Nacional, bastando a ratificação pelo Presidente da República.`
+    ],
+    1,
+    `Art. 5º, § 3º da CF/88: Os tratados e convenções internacionais sobre direitos humanos que forem aprovados, em cada Casa do Congresso Nacional, em dois turnos, por três quintos dos votos dos respectivos membros, serão equivalentes às emendas constitucionais. Os demais têm status supralegal (STF).`
+  ],
+  [
+    `Um cidadão estrangeiro residente no Brasil cometeu crime comum em seu país de origem, o qual solicitou ao Brasil a sua extradição. Sabe-se que esse estrangeiro possui filho brasileiro sob sua guarda e dependência econômica. Segundo a jurisprudência consolidada do STF (Súmula 421):`,
+    [
+      `A existência de filho brasileiro sob guarda e dependência econômica impede absolutamente a extradição do estrangeiro.`,
+      `Não impede a extradição a circunstância de ser o extraditando casado com brasileira ou ter filho brasileiro.`,
+      `A extradição somente será concedida se o filho brasileiro atingir a maioridade civil antes do julgamento pelo STF.`,
+      `O estrangeiro será naturalizado automaticamente em razão da paternidade de filho brasileiro, tornando-se inextraditável.`
+    ],
+    1,
+    `Súmula 421 do STF: Não impede a extradição a circunstância de ser o extraditando casado com brasileira ou ter filho brasileiro.`
+  ],
+  [
+    `Uma empresa sediada na França firmou contrato internacional de prestação de serviços com empresa brasileira, elegendo expressamente o foro de Paris para dirimir eventuais litígios. Posteriormente, a empresa brasileira ajuizou ação no Brasil discutindo o contrato. Nos termos do CPC/2015:`,
+    [
+      `A cláusula de eleição de foro exclusivo estrangeiro é nula de pleno direito no ordenamento jurídico brasileiro.`,
+      `Não compete à autoridade judiciária brasileira o processamento e o julgamento da ação quando houver cláusula de eleição de foro exclusivo estrangeiro em contrato internacional, arguida pelo réu na contestação.`,
+      `A Justiça brasileira sempre terá competência concorrente absoluta, não podendo ser afastada pela vontade das partes em contratos internacionais.`,
+      `O juiz brasileiro deve declinar de ofício da competência para a Justiça francesa antes mesmo da citação do réu.`
+    ],
+    1,
+    `Art. 25 do CPC/2015: Não compete à autoridade judiciária brasileira o processamento e o julgamento da ação quando houver cláusula de eleição de foro exclusivo estrangeiro em contrato internacional, arguida pelo réu na contestação.`
+  ],
+  [
+    `Determinado Município instituiu taxa de limpeza pública destinada a custear o serviço de varrição e limpeza de ruas e praças públicas, calculada com base na área construída dos imóveis urbanos. Tal taxa é:`,
+    [
+      `Constitucional, pois o serviço de limpeza urbana beneficia diretamente todos os proprietários de imóveis do Município.`,
+      `Inconstitucional, pois o serviço de limpeza de logradouros públicos é universal e indivisível (uti universi), não podendo ser remunerado por taxa, além de utilizar base de cálculo própria de imposto (IPTU).`,
+      `Constitucional, desde que instituída por lei complementar municipal e respeitado o princípio da anterioridade nonagesimal.`,
+      `Inconstitucional apenas quanto à alíquota progressiva, sendo válida a cobrança de valor fixo por metro quadrado.`
+    ],
+    1,
+    `Súmula Vinculante 19 e 29 do STF: Taxa de limpeza de logradouros públicos remunera serviço indivisível (uti universi), o que viola o art. 145, II da CF.`
+  ],
+  [
+    `A União majorou, por meio de decreto presidencial, as alíquotas do Imposto sobre Produtos Industrializados (IPI) e do Imposto sobre Operações Financeiras (IOF), determinando sua cobrança imediata no dia seguinte à publicação. Sobre a exigência imediata desses tributos:`,
+    [
+      `Ambos os impostos podem ser cobrados imediatamente, pois são exceções tanto à anterioridade anual quanto à anterioridade nonagesimal.`,
+      `O IOF pode ser cobrado imediatamente (exceção a ambas as anterioridades), mas a majoração do IPI deve respeitar a anterioridade nonagesimal (90 dias).`,
+      `Nenhum dos dois impostos pode ter sua alíquota majorada por decreto, exigindo-se lei ordinária em sentido estrito.`,
+      `O IPI pode ser cobrado imediatamente, enquanto o IOF deve aguardar o exercício financeiro seguinte.`
+    ],
+    1,
+    `Art. 150, § 1º da CF/88: O IOF é exceção à anterioridade anual e à nonagesimal. O IPI é exceção apenas à anterioridade anual, devendo observar a noventena.`
+  ],
+  [
+    `A sociedade empresária Alfa Ltda. declarou o débito de ICMS ao Fisco estadual por meio de guia própria (GIA), mas não efetuou o pagamento no vencimento. Nesse caso, para constituir definitivamente o crédito tributário e ajuizar execução fiscal, o Fisco:`,
+    [
+      `Deverá instaurar processo administrativo fiscal e notificar o contribuinte para impugnação antes de inscrever o débito em dívida ativa.`,
+      `Dispensa qualquer outra providência, pois a entrega de declaração pelo contribuinte reconhecendo o débito fiscal constitui o crédito tributário.`,
+      `Deverá realizar lançamento de ofício mediante auto de infração no prazo decadencial de cinco anos.`,
+      `Somente poderá inscrever o débito em dívida ativa após decisão judicial transitada em julgado.`
+    ],
+    1,
+    `Súmula 436 do STJ: A entrega de declaração pelo contribuinte reconhecendo débito fiscal constitui o crédito tributário, dispensada qualquer outra providência por parte do fisco.`
+  ],
+  [
+    `Em relação às causas de suspensão da exigibilidade do crédito tributário previstas no Art. 151 do Código Tributário Nacional (CTN), assinale a alternativa que apresenta hipótese que suspende a exigibilidade do crédito:`,
+    [
+      `A compensação tributária requerida administrativamente pelo contribuinte antes do trânsito em julgado.`,
+      `O parcelamento do débito tributário e o depósito do seu montante integral.`,
+      `A penhora de bens suficientes realizada nos autos da execução fiscal.`,
+      `A remissão concedida por despacho fundamentado da autoridade administrativa.`
+    ],
+    1,
+    `Art. 151 do CTN: Suspendem a exigibilidade do crédito tributário: I - moratória; II - o depósito do seu montante integral; III - as reclamações e os recursos administrativos; IV - a concessão de medida liminar em mandado de segurança; V - liminar ou tutela antecipada; VI - o parcelamento.`
+  ],
+  [
+    `Determinada instituição de educação sem fins lucrativos, que atende integralmente aos requisitos do Art. 14 do CTN, é proprietária de um imóvel urbano que se encontra alugado a terceiros, sendo o valor dos aluguéis integralmente aplicado nas suas atividades educacionais essenciais. Sobre a incidência de IPTU nesse imóvel:`,
+    [
+      `Incide normalmente o IPTU, pois a imunidade tributária recai apenas sobre os imóveis diretamente utilizados como salas de aula.`,
+      `O imóvel permanece imune ao IPTU, desde que o valor dos aluguéis seja aplicado nas atividades para as quais a entidade foi constituída.`,
+      `A imunidade é afastada, mas o Município pode conceder isenção parcial de 50% mediante decreto.`,
+      `Incide IPTU sobre o proprietário, mas a responsabilidade tributária é transferida ao locatário por força de lei.`
+    ],
+    1,
+    `Súmula Vinculante 52 do STF: Ainda quando alugado a terceiros, permanece imune ao IPTU o imóvel pertencente a qualquer das entidades referidas pelo art. 150, VI, c, da Constituição Federal, desde que o valor dos aluguéis seja aplicado nas atividades para as quais tais entidades foram constituídas.`
+  ],
+  [
+    `Um servidor público federal estável foi demitido após processo administrativo disciplinar. Posteriormente, sua demissão foi invalidada por sentença judicial transitada em julgado. Sobre o retorno desse servidor ao cargo anteriormente ocupado:`,
+    [
+      `Ocorrerá por meio de readaptação, ficando o eventual ocupante da vaga em disponibilidade remunerada.`,
+      `Ocorrerá por meio de reintegração, e o eventual ocupante da vaga, se estável, será reconduzido ao cargo de origem, sem direito a indenização, aproveitado em outro cargo ou posto em disponibilidade.`,
+      `Ocorrerá por meio de reversão, desde que o servidor não tenha completado 70 anos de idade.`,
+      `Ocorrerá por meio de aproveitamento em qualquer cargo vago de nível equivalente, vedado o retorno ao cargo original.`
+    ],
+    1,
+    `Art. 41, § 2º da CF/88: Invalidada por sentença judicial a demissão do servidor estável, será ele reintegrado, e o eventual ocupante da vaga, se estável, reconduzido ao cargo de origem, sem direito a indenização, aproveitado em outro cargo ou posto em disponibilidade com remuneração proporcional ao tempo de serviço.`
+  ],
+  [
+    `A Administração Pública constatou que concedeu licença para construir em área de preservação permanente em flagrante violação à legislação ambiental vigente. Diante desse vício de legalidade, a Administração:`,
+    [
+      `Deverá revogar o ato administrativo por motivo de conveniência e oportunidade, produzindo efeitos ex nunc.`,
+      `Deverá anular o ato administrativo ilegal, produzindo efeitos ex tunc, respeitado o devido processo legal e o prazo decadencial.`,
+      `Não poderá rever o próprio ato, devendo ajuizar ação anulatória perante o Poder Judiciário.`,
+      `Poderá convalidar o ato administrativo mediante pagamento de multa compensatória pelo particular.`
+    ],
+    1,
+    `Súmula 473 do STF: A administração pode anular seus próprios atos, quando eivados de vícios que os tornam ilegais, porque deles não se originam direitos (efeitos ex tunc); ou revogá-los, por motivo de conveniência ou oportunidade (efeitos ex nunc).`
+  ],
+  [
+    `Durante perseguição policial a assaltantes em via pública, uma viatura da Polícia Militar colidiu com o veículo particular de Pedro, que estava regularmente estacionado, causando-lhe prejuízos materiais. Sobre a responsabilidade civil do Estado nesse caso:`,
+    [
+      `O Estado responde objetivamente pelos danos causados, com base na teoria do risco administrativo, cabendo ação regressiva contra o policial caso comprovado dolo ou culpa.`,
+      `O Estado não responde pelos danos, pois a perseguição policial configura excludente de ilicitude no estrito cumprimento do dever legal.`,
+      `Pedro deverá comprovar a culpa grave ou o dolo do motorista da viatura policial para obter indenização do Estado.`,
+      `A responsabilidade do Estado é subjetiva por omissão, devendo Pedro acionar diretamente o servidor público causador do acidente.`
+    ],
+    0,
+    `Art. 37, § 6º da CF/88: As pessoas jurídicas de direito público responderão pelos danos que seus agentes, nessa qualidade, causarem a terceiros (responsabilidade objetiva), assegurado o direito de regresso contra o responsável nos casos de dolo ou culpa.`
+  ],
+  [
+    `De acordo com a Nova Lei de Licitações e Contratos Administrativos (Lei nº 14.133/2021), qual é a modalidade de licitação obrigatória para aquisição de bens e serviços comuns, cujo critério de julgamento poderá ser o de menor preço ou o de maior desconto?`,
+    [
+      `Concorrência.`,
+      `Pregão.`,
+      `Leilão.`,
+      `Diálogo competitivo.`
+    ],
+    1,
+    `Art. 6º, XLI da Lei 14.133/2021: Pregão é a modalidade de licitação obrigatória para aquisição de bens e serviços comuns, cujo critério de julgamento poderá ser o de menor preço ou o de maior desconto.`
+  ],
+  [
+    `Um prefeito municipal ordenou o pagamento de despesas públicas sem observância das normas financeiras pertinentes, agindo por mero erro grosseiro e negligência administrativa, sem qualquer intenção deliberada de causar lesão ao erário ou obter vantagem ilícita. À luz da Lei de Improbidade Administrativa (Lei nº 8.429/1992, com as alterações da Lei nº 14.230/2021):`,
+    [
+      `O prefeito responderá por ato de improbidade administrativa que causa prejuízo ao erário na modalidade culposa.`,
+      `Não há configuração de ato de improbidade administrativa, pois o sistema atual exige a comprovação de dolo específico para todas as modalidades de improbidade, não bastando a mera voluntariedade ou culpa.`,
+      `O prefeito responderá por ato de improbidade que atenta contra os princípios da Administração Pública, punível a título de culpa grave.`,
+      `A improbidade administrativa prescinde da análise do elemento subjetivo quando houver dano efetivo aos cofres públicos.`
+    ],
+    1,
+    `Art. 1º, §§ 1º e 2º da Lei 8.429/92 (alterada pela Lei 14.230/2021): Consideram-se atos de improbidade administrativa as condutas dolosas tipificadas nos arts. 9º, 10 e 11 desta Lei, ressalvados tipos previstos em leis especiais, exigindo-se vontade livre e consciente de alcançar o resultado ilícito.`
+  ],
+  [
+    `Uma indústria química causou vazamento de resíduos tóxicos em um rio, provocando mortandade de peixes e contaminação da água. Posteriormente, o imóvel industrial foi vendido a um novo proprietário, que não participou do evento poluidor. Sobre a obrigação de reparar o dano ambiental:`,
+    [
+      `O novo proprietário não tem responsabilidade pela reparação ambiental, pois o dano ocorreu antes da aquisição do imóvel.`,
+      `A obrigação de reparar o dano ambiental tem natureza propter rem, transmitindo-se ao novo proprietário do imóvel, sendo a responsabilidade civil ambiental objetiva e solidária.`,
+      `A responsabilidade civil ambiental é subjetiva, exigindo prova de culpa do adquirente para que seja compelido a recuperar a área degradada.`,
+      `O novo proprietário responde apenas subsidiariamente, após esgotado o patrimônio do antigo poluidor direto.`
+    ],
+    1,
+    `Súmula 623 do STJ: As obrigações ambientais possuem natureza propter rem, sendo admissível cobrá-las do proprietário ou possuidor atual e/ou dos anteriores, à escolha do credor.`
+  ],
+  [
+    `Sobre o Sistema Nacional de Unidades de Conservação da Natureza (SNUC - Lei nº 9.985/2000), assinale a afirmativa correta acerca das Unidades de Proteção Integral:`,
+    [
+      `Admitem a exploração comercial direta de recursos madeireiros e a permanência de populações residentes em seu interior.`,
+      `Têm como objetivo básico preservar a natureza, sendo admitido apenas o uso indireto dos seus recursos naturais, com exceção dos casos previstos na lei.`,
+      `São constituídas exclusivamente por áreas particulares desapropriadas pelos Municípios, como as Áreas de Proteção Ambiental (APAs).`,
+      `Dispensam a elaboração de plano de manejo e a existência de zona de amortecimento.`
+    ],
+    1,
+    `Art. 7º, § 1º da Lei 9.985/2000: O objetivo básico das Unidades de Proteção Integral é preservar a natureza, sendo admitido apenas o uso indireto dos seus recursos naturais, com exceção dos casos previstos nesta Lei.`
+  ],
+  [
+    `Marcos, maior e capaz, vendeu um apartamento de sua propriedade a Ricardo mediante instrumento particular de compra e venda no valor de R$ 400.000,00, entregando-lhe as chaves. Entretanto, o contrato não foi levado a registro no Cartório de Registro de Imóveis. De acordo com o Código Civil:`,
+    [
+      `Ricardo tornou-se proprietário do imóvel no momento da assinatura do contrato e da entrega das chaves (tradição).`,
+      `O negócio jurídico é nulo de pleno direito por vício de forma, uma vez que a compra e venda de imóvel de valor superior a trinta salários mínimos exige escritura pública.`,
+      `A propriedade do imóvel já foi transferida, servindo o registro apenas para dar publicidade perante terceiros.`,
+      `O contrato particular gera apenas obrigação pessoal, mas não transfere a propriedade imobiliária, que exige escritura pública e registro.`
+    ],
+    1,
+    `Art. 108 do Código Civil: Não dispondo a lei em contrário, a escritura pública é essencial à validade dos negócios jurídicos que visem à constituição, transferência, modificação ou renúncia de direitos reais sobre imóveis de valor superior a trinta vezes o maior salário mínimo vigente no País.`
+  ],
+  [
+    `Durante forte tempestade com ventos de 130 km/h, uma árvore saudável situada no quintal da casa de Fernando caiu sobre o veículo de seu vizinho, Júlio, que estava estacionado na rua. Considerando que Fernando mantinha a árvore devidamente podada e cuidada, sobre o dever de indenizar:`,
+    [
+      `Fernando deverá indenizar Júlio objetivamente, pelo simples fato de ser o proprietário da árvore.`,
+      `Fernando não responderá pelos danos, pois o evento configura caso fortuito ou força maior, rompendo o nexo de causalidade.`,
+      `Fernando responderá por metade dos prejuízos com base na equidade prevista no Código Civil.`,
+      `O Município responderá solidariamente com Fernando por não ter recolhido a árvore antes da tempestade.`
+    ],
+    1,
+    `Art. 393 do Código Civil: O devedor não responde pelos prejuízos resultantes de caso fortuito ou força maior, se expressamente não se houver por eles responsabilizado.`
+  ],
+  [
+    `Cláudia e Rafael são casados sob o regime da comunhão parcial de bens. Durante a constância do casamento, Cláudia recebeu, por doação exclusiva de seu pai, um terreno urbano, e também adquiriu com o salário do seu trabalho um automóvel. Em caso de divórcio do casal:`,
+    [
+      `Tanto o terreno quanto o automóvel entram na partilha, pois foram adquiridos na constância do casamento.`,
+      `Apenas o automóvel entra na partilha, excluindo-se da comunhão o terreno recebido por Cláudia a título de doação.`,
+      `Apenas o terreno entra na partilha, excluindo-se o automóvel adquirido com o produto do trabalho pessoal de Cláudia.`,
+      `Nenhum dos dois bens entra na partilha, pois no regime da comunhão parcial apenas bens adquiridos em nome conjunto são partilháveis.`
+    ],
+    1,
+    `Art. 1.659, I e Art. 1.660, I do Código Civil: Excluem-se da comunhão parcial os bens que cada cônjuge possuir ao casar, e os que lhe sobrevierem, na constância do casamento, por doação ou sucessão; entram na comunhão os bens adquiridos na constância do casamento por título oneroso, ainda que só em nome de um dos cônjuges.`
+  ],
+  [
+    `Antônio faleceu sem deixar testamento, deixando vivos sua esposa (com quem era casado sob o regime da separação convencional de bens) e dois filhos comuns. Antônio deixou patrimônio particular exclusivo. Sobre a sucessão legítima de Antônio:`,
+    [
+      `Os dois filhos herdarão a totalidade dos bens, não concorrendo a esposa por ser casada sob o regime da separação convencional.`,
+      `A esposa concorrerá com os dois filhos na herança dos bens particulares, cabendo a cada um deles 1/3 do patrimônio.`,
+      `A esposa terá direito à metade da herança como meação, dividindo-se a outra metade entre os filhos.`,
+      `A esposa terá direito apenas ao usufruto vidual da quarta parte dos bens deixados por Antônio.`
+    ],
+    1,
+    `Art. 1.829, I do Código Civil e jurisprudência do STJ: No regime da separação convencional de bens, o cônjuge sobrevivente concorre com os descendentes na herança dos bens particulares.`
+  ],
+  [
+    `Em relação ao instituto da prescrição no Código Civil brasileiro, assinale a afirmativa correta
